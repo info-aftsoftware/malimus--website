@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# next.js local build output
+.next/
+out/
+
+# environment files
+.env
+.env.*
+!.env.example
+
+# logs and local runtime artifacts
+*.log
+dev.log
+nul
+
+# TypeScript cache
+*.tsbuildinfo
+
+# editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local assistant/tooling state
+.claude/

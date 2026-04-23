@@ -1,0 +1,17 @@
+{
+  "name": "Ar-Ge & Teknokent Mali Müşavirlik",
+  "short_name": "Teknokent SMMM",
+  "description": "Teknokent, Ar-Ge ve teknoloji firmalarına özel mali müşavirlik ve vergi danışmanlığı.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0A1628",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
