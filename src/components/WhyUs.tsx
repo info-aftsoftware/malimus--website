@@ -305,7 +305,7 @@ export default function WhyUs() {
               {/* CTA — outlined white button on dark bg */}
               <div className="mt-8 border-t border-white/10 pt-7">
                 <a
-                  href="#iletisim"
+                  href="/iletisim"
                   className="inline-flex items-center justify-center gap-2 rounded-xl
                              border border-white/20 px-6 py-3 text-sm font-semibold
                              text-white backdrop-blur-sm
@@ -468,7 +468,7 @@ export default function WhyUs() {
 
             {/* Right: CTA button */}
             <a
-              href="#iletisim"
+              href="/iletisim"
               className="btn-gold flex-shrink-0 whitespace-nowrap px-7 py-3.5"
             >
               Hemen Randevu Al

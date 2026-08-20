@@ -19,9 +19,28 @@ export const metadata: Metadata = {
     template: "%s | Ar-Ge & Teknokent Mali Müşavirlik",
   },
   description:
-    "4691 ve 5746 Sayılı Kanunlar kapsamında teknokent, Ar-Ge ve tasarım merkezi firmalarına özel vergi teşvikleri, SGK avantajları ve mali müşavirlik hizmetleri.",
+    "Teknopark mali müşavir, teknokent muhasebeci ve TEKMER firmalarına özel danışmanlık. 4691 ve 5746 Sayılı Kanunlar kapsamında vergi teşvikleri, SGK avantajları, hibe ve destek programları (TÜBİTAK, KOSGEB, IPARD) için uzman mali müşavirlik hizmetleri.",
   keywords: [
+    "teknopark mali müşavir",
     "teknokent mali müşavir",
+    "teknokent muhasebeci",
+    "teknopark muhasebeci",
+    "teknopark",
+    "teknokent",
+    "tekmer",
+    "tekmer mali müşavir",
+    "ar-ge mali müşavir",
+    "ar-ge muhasebeci",
+    "hibe",
+    "hibe danışmanlığı",
+    "hibe programları",
+    "destek",
+    "devlet destekleri",
+    "ar-ge destekleri",
+    "kosgeb destekleri",
+    "tübitak destekleri",
+    "ipard destekleri",
+    "tarım destekleri",
     "ar-ge vergi teşviki",
     "4691 sayılı kanun",
     "5746 sayılı kanun",
@@ -31,14 +50,12 @@ export const metadata: Metadata = {
     "teknoparklar muhasebe",
     "sgk ar-ge desteği",
     "tubitak mali rapor",
+    "antalya teknopark mali müşavir",
+    "antalya teknokent muhasebeci",
   ],
   authors: [{ name: "Ar-Ge & Teknokent Mali Müşavirlik" }],
   creator: "Ar-Ge & Teknokent Mali Müşavirlik",
   manifest: "/site.webmanifest",
-  icons: {
-    icon: "/favicon.svg",
-    apple: "/logo.png",
-  },
   openGraph: {
     type: "website",
     locale: "tr_TR",
@@ -65,9 +82,64 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "your-google-verification-code",
+  alternates: {
+    canonical: "/",
   },
+};
+
+const ORGANIZATION_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "AccountingService", "LocalBusiness"],
+  name: "Ar-Ge & Teknokent Mali Müşavirlik",
+  alternateName: [
+    "Teknopark Mali Müşavirlik",
+    "Teknokent Muhasebeci",
+    "Antalya Teknopark Mali Müşavir",
+  ],
+  url: "https://argeteknoparkmalimusavirlik.com",
+  logo: "https://argeteknoparkmalimusavirlik.com/logo.png",
+  image: "https://argeteknoparkmalimusavirlik.com/logo.png",
+  description:
+    "Teknopark, teknokent, TEKMER, Ar-Ge ve tasarım merkezi firmalarına yönelik mali müşavirlik, vergi teşviki, hibe ve destek danışmanlığı.",
+  founder: {
+    "@type": "Person",
+    name: "Saadet Durukan",
+    jobTitle: "Serbest Muhasebeci Mali Müşavir (SMMM)",
+  },
+  areaServed: { "@type": "Country", name: "Türkiye" },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress:
+      "Öğretmen Evleri Mah. 922 Sokak No:10, Duran Plaza Kat 2 Daire 12",
+    addressLocality: "Konyaaltı",
+    addressRegion: "Antalya",
+    addressCountry: "TR",
+  },
+  telephone: "+90 533 613 3485",
+  email: "info@teknomusavir.com",
+  knowsAbout: [
+    "Teknopark mali müşavirlik",
+    "Teknokent muhasebeci",
+    "TEKMER danışmanlığı",
+    "4691 sayılı kanun",
+    "5746 sayılı kanun",
+    "Ar-Ge vergi istisnası",
+    "Tasarım merkezi teşvikleri",
+    "TÜBİTAK hibe ve destekleri",
+    "KOSGEB destekleri",
+    "IPARD ve TKDK destekleri",
+    "Tarım destekleri",
+    "Hibe danışmanlığı",
+  ],
+  sameAs: ["https://argeteknoparkmalimusavirlik.com"],
+};
+
+const WEBSITE_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Ar-Ge & Teknokent Mali Müşavirlik",
+  url: "https://argeteknoparkmalimusavirlik.com",
+  inLanguage: "tr-TR",
 };
 
 export default function RootLayout({
@@ -85,8 +157,19 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="manifest" href="/site.webmanifest" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(ORGANIZATION_JSONLD),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(WEBSITE_JSONLD),
+          }}
+        />
       </head>
       <body
         className={`${inter.className} antialiased bg-white text-slate-900 selection:bg-navy-100 selection:text-navy-800`}

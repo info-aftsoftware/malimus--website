@@ -5,12 +5,8 @@ import {
   ArrowRight,
   Phone,
   CheckCircle2,
-  Shield,
   Award,
-  TrendingUp,
   Star,
-  Users,
-  Zap,
 } from "lucide-react";
 
 /* ─── Animation Variants ─────────────────────────────────── */
@@ -56,37 +52,21 @@ const scaleIn = {
 
 /* ─── Data ───────────────────────────────────────────────── */
 
-const cardStats: {
-  value: string;
-  label: string;
-  Icon: React.ElementType;
-  color: string;
-  bg: string;
-  border: string;
+const team: {
+  name: string;
+  role: string;
+  img: string;
+  dot: string;
+  tag: string;
+  tagCls: string;
 }[] = [
   {
-    value: "50+",
-    label: "Aktif Firma",
-    Icon: Users,
-    color: "text-navy-600",
-    bg: "bg-navy-50",
-    border: "border-navy-100",
-  },
-  {
-    value: "%100",
-    label: "Vergi Uyumu",
-    Icon: Shield,
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
-    border: "border-emerald-100",
-  },
-  {
-    value: "23",
-    label: "Yıl Tecrübe",
-    Icon: Award,
-    color: "text-amber-600",
-    bg: "bg-amber-50",
-    border: "border-amber-100",
+    name: "Saadet Durukan",
+    role: "Kurucu · Mali Müşavir",
+    img: "/saadet-durukan-new.jpg",
+    dot: "#C8A84B",
+    tag: "23 Yıl Deneyim",
+    tagCls: "bg-gold-50 text-gold-700 border-gold-200",
   },
 ];
 
@@ -164,7 +144,7 @@ export default function Hero() {
   return (
     <section
       id="anasayfa"
-      className="relative min-h-screen flex flex-col overflow-hidden"
+      className="relative flex flex-col overflow-hidden"
       style={{
         background:
           "linear-gradient(150deg, #EEF4FF 0%, #F3F7FF 30%, #F8FAFF 65%, #FFFFFF 100%)",
@@ -204,10 +184,10 @@ export default function Hero() {
       />
 
       {/* ── Main Content ── */}
-      <div className="section-container relative z-10 flex-1 flex flex-col justify-center pt-24 pb-10 lg:pt-32 lg:pb-12">
-        <div className="grid lg:grid-cols-5 gap-12 xl:gap-20 items-center">
+      <div className="section-container relative z-10 flex flex-col justify-center pt-20 pb-12 sm:pt-24 sm:pb-16 lg:min-h-screen lg:pt-32 lg:pb-28">
+        <div className="grid gap-8 sm:gap-10 lg:grid-cols-5 lg:gap-12 xl:gap-20 items-center">
           {/* ════════ LEFT COLUMN (60%) ════════ */}
-          <div className="lg:col-span-3 flex flex-col gap-7">
+          <div className="lg:col-span-3 flex flex-col items-center gap-5 text-center sm:gap-6 lg:items-start lg:text-left lg:gap-7">
             {/* Badge */}
             <motion.div
               variants={fadeUp}
@@ -215,7 +195,7 @@ export default function Hero() {
               animate="visible"
               custom={0}
             >
-              <span className="badge-navy inline-flex items-center gap-2 py-1.5 px-4 text-xs">
+              <span className="badge-navy inline-flex max-w-full items-center justify-center gap-2 py-1.5 px-3 text-[11px] sm:px-4 sm:text-xs">
                 <Award
                   className="w-3.5 h-3.5 flex-shrink-0"
                   style={{ color: "#C8A84B" }}
@@ -238,8 +218,8 @@ export default function Hero() {
               custom={0.1}
             >
               <h1
-                className="font-extrabold tracking-tight leading-[1.08] text-balance text-slate-900"
-                style={{ fontSize: "clamp(2.1rem, 4.8vw, 3.6rem)" }}
+                className="mx-auto max-w-[18ch] font-extrabold tracking-tight leading-[1.08] text-balance text-slate-900 sm:max-w-[20ch] lg:mx-0 lg:max-w-none"
+                style={{ fontSize: "clamp(1.95rem, 9vw, 3.6rem)" }}
               >
                 Teknokent &amp; Ar-Ge
                 <br />
@@ -267,7 +247,7 @@ export default function Hero() {
               initial="hidden"
               animate="visible"
               custom={0.2}
-              className="text-base sm:text-lg leading-relaxed text-slate-500 max-w-[580px]"
+              className="max-w-[580px] text-base leading-relaxed text-slate-500 sm:text-lg"
             >
               Teknoloji Geliştirme Bölgelerindeki ve Ar-Ge Merkezlerindeki
               firmalara özel{" "}
@@ -291,11 +271,11 @@ export default function Hero() {
               initial="hidden"
               animate="visible"
               custom={0.3}
-              className="flex flex-col sm:flex-row gap-3 sm:items-center"
+              className="flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:items-center lg:w-auto"
             >
               <a
                 href="/iletisim"
-                className="btn-primary group gap-2.5 px-7 py-3.5 text-sm sm:text-base"
+                className="btn-primary group w-full justify-center gap-2.5 px-5 py-3.5 text-sm sm:w-auto sm:px-7 sm:text-base"
                 style={{ boxShadow: "0 6px 28px -6px rgba(30,58,138,0.52)" }}
               >
                 <Phone className="w-4 h-4 flex-shrink-0" />
@@ -305,7 +285,7 @@ export default function Hero() {
 
               <a
                 href="/hizmetler"
-                className="btn-secondary gap-2 px-7 py-3.5 text-sm sm:text-base"
+                className="btn-secondary w-full justify-center gap-2 px-5 py-3.5 text-sm sm:w-auto sm:px-7 sm:text-base"
               >
                 Hizmetlerimizi Keşfedin
                 <ArrowRight className="w-4 h-4 flex-shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
@@ -318,7 +298,7 @@ export default function Hero() {
               initial="hidden"
               animate="visible"
               custom={0.42}
-              className="flex flex-wrap gap-x-6 gap-y-2.5"
+              className="flex flex-wrap justify-center gap-x-4 gap-y-2.5 sm:gap-x-6 lg:justify-start"
             >
               {trustBadges.map((label) => (
                 <div key={label} className="flex items-center gap-2">
@@ -336,12 +316,15 @@ export default function Hero() {
             variants={slideInRight}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-2 relative flex items-center justify-center min-h-[480px] sm:min-h-[520px]"
+            className="lg:col-span-2 relative flex items-center justify-center min-h-[340px] sm:min-h-[430px] lg:min-h-[520px]"
           >
             {/* Morphing decorative blob */}
             <div
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[360px] sm:h-[360px] pointer-events-none"
+              className="absolute w-[250px] h-[250px] sm:w-[330px] sm:h-[330px] lg:w-[360px] lg:h-[360px] pointer-events-none"
               style={{
+                left: "50%",
+                top: "50%",
+                transform: "translate(-50%, -50%)",
                 background:
                   "linear-gradient(145deg, #0A1628 0%, #1B3478 45%, #1E3A8A 70%, #3B4F9E 100%)",
                 borderRadius: "62% 38% 70% 30% / 52% 61% 39% 48%",
@@ -353,8 +336,11 @@ export default function Hero() {
 
             {/* Secondary inner glow */}
             <div
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] sm:w-[300px] sm:h-[300px] pointer-events-none"
+              className="absolute w-[205px] h-[205px] sm:w-[270px] sm:h-[270px] lg:w-[300px] lg:h-[300px] pointer-events-none"
               style={{
+                left: "50%",
+                top: "50%",
+                transform: "translate(-50%, -50%)",
                 background:
                   "linear-gradient(145deg, #1E3A8A 0%, #C8A84B22 100%)",
                 borderRadius: "38% 62% 45% 55% / 58% 42% 58% 42%",
@@ -382,89 +368,75 @@ export default function Hero() {
               />
             ))}
 
-            {/* ── Main Glass Card ── */}
-            <motion.div
-              animate={{ y: [0, -12, 0] }}
-              transition={{
-                duration: 5.5,
-                ease: "easeInOut",
-                repeat: Infinity,
-              }}
-              className="glass relative z-10 rounded-2xl shadow-card-hover border border-white/60 w-full max-w-[310px]"
-              style={{
-                boxShadow:
-                  "0 20px 60px -12px rgba(10,22,40,0.20), 0 4px 16px rgba(10,22,40,0.08)",
-              }}
-            >
-              {/* Card header */}
-              <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-slate-100/80">
-                <div className="flex items-center gap-2.5">
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+            {/* ── Founder Duo — Side by Side ── */}
+            <div className="relative z-10 w-full max-w-[320px] sm:max-w-[400px]">
+              {/* Credential pill */}
+              <motion.div
+                variants={scaleIn}
+                initial="hidden"
+                animate="visible"
+                custom={0.3}
+                className="glass mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-white/60 px-3 py-2 sm:mb-6 sm:px-4"
+                style={{ boxShadow: "0 8px 24px -8px rgba(10,22,40,0.20)" }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-[11px] font-semibold text-slate-600">
+                  Kurucu · TÜRMOB Onaylı
+                </span>
+              </motion.div>
+
+              <div className="flex items-start justify-center gap-3 min-[360px]:gap-4 sm:gap-5">
+                {/* Founder */}
+                <motion.div
+                  variants={scaleIn}
+                  initial="hidden"
+                  animate="visible"
+                  custom={0.4}
+                  className="w-[200px] flex-shrink-0 min-[360px]:w-[220px] sm:w-[260px]"
+                >
+                  <motion.div
+                    animate={{ y: [0, -11, 0] }}
+                    transition={{
+                      duration: 5.5,
+                      ease: "easeInOut",
+                      repeat: Infinity,
+                    }}
+                    className="relative overflow-hidden rounded-2xl border border-white/70"
                     style={{
-                      background: "linear-gradient(135deg,#1E3A8A,#3B4F9E)",
+                      aspectRatio: "3 / 4",
+                      boxShadow: "0 22px 54px -14px rgba(10,22,40,0.32)",
                     }}
                   >
-                    <TrendingUp className="w-4 h-4 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-slate-700 leading-none">
-                      Portföy Özeti
-                    </p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">
-                      Canlı Veri
-                    </p>
-                  </div>
-                </div>
-                <span className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Aktif
-                </span>
-              </div>
-
-              {/* Stats rows */}
-              <div className="px-5 py-4 space-y-2.5">
-                {cardStats.map((stat, i) => (
-                  <motion.div
-                    key={stat.label}
-                    variants={scaleIn}
-                    initial="hidden"
-                    animate="visible"
-                    custom={0.5 + i * 0.1}
-                    className={`flex items-center justify-between p-3 rounded-xl bg-white/75 border ${stat.border}`}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center ${stat.bg} border ${stat.border} flex-shrink-0`}
-                      >
-                        <stat.Icon className={`w-4 h-4 ${stat.color}`} />
-                      </div>
-                      <span className="text-xs font-medium text-slate-500">
-                        {stat.label}
-                      </span>
+                    <img
+                      src={team[0].img}
+                      alt={team[0].name}
+                      className="h-full w-full object-cover"
+                      style={{ objectPosition: "center top" }}
+                    />
+                    <div
+                      aria-hidden
+                      className="absolute inset-x-0 bottom-0 h-1/2"
+                      style={{
+                        background:
+                          "linear-gradient(to top, rgba(10,22,40,0.92) 0%, rgba(10,22,40,0.35) 45%, transparent 100%)",
+                      }}
+                    />
+                    <div
+                      aria-hidden
+                      className="absolute top-3 right-3 h-6 w-6 rounded-tr-lg border-t-2 border-r-2 border-gold-400/80"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-3.5">
+                      <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gold-300">
+                        Kurucu · SMMM
+                      </p>
+                      <p className="mt-0.5 text-base font-extrabold leading-tight text-white">
+                        {team[0].name}
+                      </p>
                     </div>
-                    <span
-                      className={`text-xl font-extrabold tracking-tight ${stat.color}`}
-                    >
-                      {stat.value}
-                    </span>
                   </motion.div>
-                ))}
+                </motion.div>
               </div>
-
-              {/* Card footer */}
-              <div className="px-5 pb-5 pt-1">
-                <div className="flex items-center gap-2 bg-slate-50/80 rounded-xl px-3 py-2.5 border border-slate-100">
-                  <Zap
-                    className="w-3.5 h-3.5 flex-shrink-0"
-                    style={{ color: "#C8A84B" }}
-                  />
-                  <span className="text-[11px] font-medium text-slate-500">
-                    TÜRMOB Onaylı &amp; Lisanslı Danışmanlık
-                  </span>
-                </div>
-              </div>
-            </motion.div>
+            </div>
 
           </motion.div>
         </div>
@@ -495,7 +467,7 @@ export default function Hero() {
           style={{ borderTop: "1px solid rgba(255,255,255,0.9)" }}
         >
           <div className="section-container py-6 sm:py-7">
-            <div className="grid grid-cols-3 gap-6 lg:gap-0">
+            <div className="grid grid-cols-3 gap-2 sm:gap-6 lg:gap-0">
               {bottomStats.map((stat, i) => (
                 <motion.div
                   key={stat.label}

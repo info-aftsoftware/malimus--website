@@ -1,22 +1,49 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Calendar, Clock, ArrowRight, BookOpen, Tag } from "lucide-react";
+import {
+  Calendar,
+  Clock,
+  ArrowRight,
+  BookOpen,
+  Tag,
+  PlayCircle,
+  ExternalLink,
+} from "lucide-react";
 import { makaleler, type KategoriType } from "@/data/makaleler";
+import VideoEmbed from "@/components/VideoEmbed";
 
 /* ── SEO ──────────────────────────────────────────────────────────────────── */
 export const metadata: Metadata = {
   title: "Makaleler",
   description:
-    "Teknokent ve Ar-Ge alanındaki vergi teşvikleri, mevzuat değişiklikleri ve mali danışmanlık konularında uzman makaleler. 4691 ve 5746 sayılı kanunlar kapsamında kapsamlı rehberler.",
+    "Teknopark, teknokent, TEKMER, Ar-Ge ve tasarım merkezi firmaları için vergi teşvikleri, hibe ve destek programları, mevzuat değişiklikleri ve mali danışmanlık konularında uzman makaleler.",
   keywords: [
+    "teknopark makaleler",
     "teknokent makaleler",
+    "tekmer makaleler",
     "ar-ge vergi teşviki rehber",
+    "hibe rehberi",
+    "destek programları",
+    "tübitak destekleri",
+    "kosgeb destekleri",
+    "ipard destekleri",
+    "tarım destekleri",
     "4691 sayılı kanun",
     "5746 sayılı kanun",
     "kurumlar vergisi istisnası",
     "sgk prim desteği",
-    "tubitak destekleri",
   ],
+  alternates: { canonical: "/makaleler" },
+};
+
+/* ── Öne çıkan konferans kaydı ────────────────────────────────────────── */
+const KONFERANS = {
+  id: "wgb6Ok0UjFk",
+  baslik:
+    "Ar-Ge’den Satışa: Teknokent’te Ticarileşme ve Teşvik Yönetimi Eğitimi",
+  kurum: "FIRAT TGB",
+  aciklama:
+    "Teknokent bünyesinde ticarileşme süreçleri ve teşvik yönetiminin uygulamalı olarak ele alındığı konferans kaydı.",
 };
 
 /* ── Constants ────────────────────────────────────────────────────────────── */
@@ -125,6 +152,7 @@ export default function MakalelerPage() {
               {[
                 { value: makaleler.length, label: "Makale" },
                 { value: KATEGORILER.length, label: "Konu Alanı" },
+                { value: 1, label: "Konferans" },
               ].map(({ value, label }) => (
                 <div key={label} className="text-center">
                   <p className="text-3xl font-bold text-navy-700">{value}</p>
@@ -205,75 +233,133 @@ export default function MakalelerPage() {
           MAIN CONTENT
       ════════════════════════════════════════════════════════════════ */}
       <div className="section-container py-12 lg:py-16">
-        {/* ── FEATURED ARTICLE ─────────────────────────────────────── */}
+        {/* ── FEATURED ARTICLE + VIDEO ─────────────────────────────── */}
         {featuredMakale && (
-          <div className="mb-12">
-            <div
-              className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${featuredMakale.kapakRenk} shadow-navy`}
-            >
-              {/* Decorative circles */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 55% 70% at 90% 40%, rgba(255,255,255,0.07) 0%, transparent 60%)," +
-                    "radial-gradient(ellipse 40% 60% at 5% 80%, rgba(0,0,0,0.12) 0%, transparent 55%)",
-                }}
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-white/[0.04]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute right-32 -bottom-8 w-48 h-48 rounded-full bg-white/[0.03]"
-              />
+          <div className="mb-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* ── KONFERANS KAYDI (sol · baskın kart) ─────────────── */}
+            <aside className="lg:col-span-6">
+              <div className="relative h-full">
+                {/* Altın hale */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-3 rounded-[2.25rem] bg-gold-500/15 blur-2xl"
+                />
 
-              <div className="relative z-10 flex flex-col lg:flex-row">
-                {/* Left decorative panel */}
-                <div className="lg:w-5/12 p-10 lg:p-14 flex flex-col justify-between min-h-[220px]">
-                  {/* "Featured" pill */}
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold-400/40 bg-gold-400/10 w-fit">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse-slow" />
-                    <span className="text-gold-300 text-xs font-bold tracking-widest uppercase">
-                      Öne Çıkan Makale
+                <div className="relative h-full flex flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 ring-2 ring-gold-400/50 shadow-gold">
+                  {/* Üst gradyan çizgi */}
+                  <div className="h-1.5 flex-shrink-0 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-300" />
+
+                  <div className="flex flex-1 flex-col p-6 sm:p-8">
+                    {/* Etiket */}
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500 shadow-gold">
+                        <PlayCircle
+                          className="w-3.5 h-3.5 text-white"
+                          strokeWidth={2.4}
+                        />
+                        <span className="text-white text-xs font-bold tracking-widest uppercase">
+                          Konferans
+                        </span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-white/15 bg-white/10 text-white/70">
+                        <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse-slow" />
+                        Kayıt
+                      </span>
+                    </div>
+
+                    {/* Oynatıcı */}
+                    <div className="mt-5">
+                      <VideoEmbed
+                        videoId={KONFERANS.id}
+                        title={KONFERANS.baslik}
+                        etiket="Konferans"
+                        showTitle={false}
+                      />
+                    </div>
+
+                    {/* Başlık */}
+                    <h3 className="mt-5 text-lg sm:text-xl font-bold text-white leading-snug tracking-tight">
+                      {KONFERANS.baslik}
+                    </h3>
+
+                    {/* Açıklama */}
+                    <p className="mt-2.5 flex-1 text-sm text-white/60 leading-relaxed">
+                      {KONFERANS.aciklama}
+                    </p>
+
+                    {/* Alt satır */}
+                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-white/40 truncate">
+                        {KONFERANS.kurum}
+                      </span>
+                      <a
+                        href={`https://www.youtube.com/watch?v=${KONFERANS.id}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex flex-shrink-0 items-center gap-1.5 text-sm font-semibold text-gold-300 transition-colors hover:text-gold-200"
+                      >
+                        YouTube&apos;da izle
+                        <ExternalLink
+                          className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
+                          strokeWidth={2.2}
+                        />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            {/* ── ÖNE ÇIKAN MAKALE (sağ) ──────────────────────────── */}
+            <div className="lg:col-span-6">
+              <div
+                className={`relative h-full overflow-hidden rounded-3xl bg-gradient-to-br ${featuredMakale.kapakRenk} border border-white/10 shadow-card`}
+              >
+                {/* Dekoratif katmanlar */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 55% 70% at 90% 40%, rgba(255,255,255,0.07) 0%, transparent 60%)," +
+                      "radial-gradient(ellipse 40% 60% at 5% 80%, rgba(0,0,0,0.12) 0%, transparent 55%)",
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-white/[0.04]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute right-32 -bottom-8 w-48 h-48 rounded-full bg-white/[0.03]"
+                />
+
+                <div className="relative z-10 flex h-full flex-col justify-center p-7 sm:p-9 lg:p-10">
+                  {/* Öne çıkan rozeti + kategori */}
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold-400/40 bg-gold-400/10">
+                      <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse-slow" />
+                      <span className="text-gold-300 text-xs font-bold tracking-widest uppercase">
+                        Öne Çıkan Makale
+                      </span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-white/20 bg-white/10 text-white/90">
+                      <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
+                      {featuredMakale.kategori}
                     </span>
                   </div>
 
-                  {/* Large decorative watermark */}
-                  <div
-                    className="mt-auto pt-8 hidden lg:block select-none"
-                    aria-hidden="true"
-                  >
-                    <p className="text-white/[0.07] font-black text-8xl leading-none tracking-tight">
-                      AR-GE
-                    </p>
-                    <p className="text-white/[0.04] font-black text-6xl leading-none tracking-tight -mt-1">
-                      VERGİ
-                    </p>
-                  </div>
-                </div>
-
-                {/* Right content panel */}
-                <div className="lg:w-7/12 bg-black/[0.08] backdrop-blur-sm p-10 lg:p-14 flex flex-col justify-center">
-                  {/* Category badge */}
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-white/20 bg-white/10 text-white/90 w-fit">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
-                    {featuredMakale.kategori}
-                  </span>
-
-                  {/* Title */}
-                  <h2 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight tracking-tight">
+                  {/* Başlık */}
+                  <h2 className="mt-5 text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight tracking-tight text-balance">
                     {featuredMakale.baslik}
                   </h2>
 
-                  {/* Excerpt */}
-                  <p className="mt-4 text-white/70 text-base leading-relaxed line-clamp-3">
+                  {/* Özet */}
+                  <p className="mt-3.5 text-white/60 text-sm sm:text-base leading-relaxed line-clamp-3">
                     {featuredMakale.ozet}
                   </p>
 
-                  {/* Tags */}
+                  {/* Etiketler */}
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {featuredMakale.etiketler.slice(0, 3).map((tag) => (
                       <span
@@ -301,7 +387,7 @@ export default function MakalelerPage() {
 
                     <Link
                       href={`/makaleler/${featuredMakale.slug}`}
-                      className="btn-gold sm:ml-auto flex-shrink-0 group"
+                      className="btn-secondary sm:ml-auto flex-shrink-0 group"
                     >
                       Makaleyi Oku
                       <ArrowRight

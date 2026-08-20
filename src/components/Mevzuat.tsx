@@ -410,7 +410,17 @@ function LawCard({ card }: LawCardProps) {
 
 // ─── Mevzuat Section ──────────────────────────────────────────────────────────
 
-export default function Mevzuat() {
+/**
+ * `headingLevel` — bileşen alt sayfada tek başına kullanıldığında 'h1',
+ * ana sayfada bir bölüm olarak kullanıldığında (varsayılan) 'h2' olur.
+ */
+export default function Mevzuat({
+  headingLevel = "h2",
+}: {
+  headingLevel?: "h1" | "h2";
+} = {}) {
+  const Heading = headingLevel === "h1" ? motion.h1 : motion.h2;
+
   return (
     <section
       id="mevzuat"
@@ -466,8 +476,8 @@ export default function Mevzuat() {
             </span>
           </motion.div>
 
-          {/* H2 */}
-          <motion.h2
+          {/* Ana başlık */}
+          <Heading
             id="mevzuat-heading"
             variants={fadeUpVariants}
             className="section-title mt-5 max-w-3xl text-balance"
@@ -476,7 +486,7 @@ export default function Mevzuat() {
             <span className="gradient-text">
               Yüzlerce Firmanın Mali Geleceği
             </span>
-          </motion.h2>
+          </Heading>
 
           {/* Gold accent divider */}
           <motion.div variants={fadeUpVariants} className="mt-5">
@@ -488,7 +498,7 @@ export default function Mevzuat() {
             variants={fadeUpVariants}
             className="section-subtitle mx-auto mt-1 text-center"
           >
-            Türkiye'de teknoloji firmaları için tasarlanmış iki temel mevzuat; onlarca
+            Türkiye&apos;de teknoloji firmaları için tasarlanmış iki temel mevzuat; onlarca
             vergi istisnası ve teşvik kalemi barındırıyor. Hangi teşvikten ne kadar
             yararlandığınız, doğru yapılanma ve uzman danışmanlıkla doğru orantılıdır.
           </motion.p>

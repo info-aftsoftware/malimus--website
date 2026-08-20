@@ -228,7 +228,17 @@ function ServiceCard({ service }: ServiceCardProps) {
 
 // ─── Services Section ─────────────────────────────────────────────────────────
 
-export default function Services() {
+/**
+ * `headingLevel` — bileşen alt sayfada tek başına kullanıldığında 'h1',
+ * ana sayfada bir bölüm olarak kullanıldığında (varsayılan) 'h2' olur.
+ */
+export default function Services({
+  headingLevel = "h2",
+}: {
+  headingLevel?: "h1" | "h2";
+} = {}) {
+  const Heading = headingLevel === "h1" ? motion.h1 : motion.h2;
+
   return (
     <section
       id="hizmetler"
@@ -277,15 +287,15 @@ export default function Services() {
             <span className="badge-gold">Hizmetlerimiz</span>
           </motion.div>
 
-          {/* H2 heading */}
-          <motion.h2
+          {/* Ana başlık */}
+          <Heading
             id="services-heading"
             variants={fadeUpVariants}
             className="section-title mt-5 max-w-3xl text-balance"
           >
             Teknoloji Firmalarına Özel{" "}
             <span className="gradient-text">Kapsamlı Mali Çözümler</span>
-          </motion.h2>
+          </Heading>
 
           {/* Gold accent divider */}
           <motion.div variants={fadeUpVariants} className="mt-5">
@@ -348,7 +358,7 @@ export default function Services() {
             Sizi dinleyip doğru yönlendirmekten memnuniyet duyarız.
           </p>
 
-          <a href="#iletisim" className="btn-primary mt-1">
+          <a href="/iletisim" className="btn-primary mt-1">
             Ücretsiz Ön Görüşme Talep Edin
             <ArrowRight size={15} aria-hidden />
           </a>

@@ -27,115 +27,7 @@ const NAV_LINKS: NavLink[] = [
 
 const PHONE_DISPLAY = "0 533 613 3485";
 const PHONE_HREF = "tel:05336133485";
-const NAV_HEIGHT = 64; // px — height of the fixed header
 
-/* ─────────────────────────────────────────────────────────────── */
-/*  Logo SVG – hex badge with building / circuit icon              */
-/* ─────────────────────────────────────────────────────────────── */
-
-function LogoIcon() {
-  return (
-    <svg
-      width="40"
-      height="40"
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className="flex-shrink-0 transition-transform duration-300 ease-out group-hover:scale-105"
-    >
-      {/* ── Hex body ── */}
-      <path
-        d="M20 2.5 L35.5 11.25 L35.5 28.75 L20 37.5 L4.5 28.75 L4.5 11.25 Z"
-        fill="#1E3A8A"
-      />
-      {/* ── Hex inner ring (gold accent) ── */}
-      <path
-        d="M20 6.5 L32 13.5 L32 27.5 L20 34.5 L8 27.5 L8 13.5 Z"
-        fill="none"
-        stroke="#C8A84B"
-        strokeWidth="0.9"
-        strokeOpacity="0.65"
-      />
-      {/* ── Pediment / triangle roof ── */}
-      <path d="M20 10.5 L27 17 L13 17 Z" fill="#EEF2FF" fillOpacity="0.92" />
-      {/* ── Roof ridge accent ── */}
-      <line
-        x1="13"
-        y1="17"
-        x2="27"
-        y2="17"
-        stroke="#C8A84B"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-      />
-      {/* ── Left pillar ── */}
-      <rect
-        x="13"
-        y="17.5"
-        width="3"
-        height="8.5"
-        rx="0.4"
-        fill="#EEF2FF"
-        fillOpacity="0.85"
-      />
-      {/* ── Centre pillar – gold, taller ── */}
-      <rect x="18.5" y="14.5" width="3" height="11.5" rx="0.4" fill="#C8A84B" />
-      {/* ── Right pillar ── */}
-      <rect
-        x="24"
-        y="17.5"
-        width="3"
-        height="8.5"
-        rx="0.4"
-        fill="#EEF2FF"
-        fillOpacity="0.85"
-      />
-      {/* ── Window dots on outer pillars ── */}
-      <rect
-        x="14"
-        y="19.5"
-        width="1.8"
-        height="1.8"
-        rx="0.3"
-        fill="#C8A84B"
-        fillOpacity="0.75"
-      />
-      <rect
-        x="24.2"
-        y="19.5"
-        width="1.8"
-        height="1.8"
-        rx="0.3"
-        fill="#C8A84B"
-        fillOpacity="0.75"
-      />
-      {/* ── Centre spark ── */}
-      <rect
-        x="19.2"
-        y="17"
-        width="1.6"
-        height="1.6"
-        rx="0.3"
-        fill="#EEF2FF"
-        fillOpacity="0.9"
-      />
-      {/* ── Ground line ── */}
-      <line
-        x1="11.5"
-        y1="26.5"
-        x2="28.5"
-        y2="26.5"
-        stroke="#EEF2FF"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        strokeOpacity="0.8"
-      />
-      {/* ── Circuit node on gold pillar ── */}
-      <circle cx="20" cy="22.5" r="0.9" fill="#EEF2FF" fillOpacity="0.9" />
-    </svg>
-  );
-}
 
 /* ─────────────────────────────────────────────────────────────── */
 /*  Framer Motion variants                                         */
@@ -212,9 +104,6 @@ export default function Navbar() {
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  /** Empty string = at top of home page (Ana Sayfa active).
-   *  Otherwise holds the id of the visible section, e.g. 'hizmetler'. */
-  const [activeSection, setActiveSection] = useState<string>("");
 
   /* ─── Scroll → shadow / blur ─────────────────────────────── */
   useEffect(() => {
@@ -240,41 +129,6 @@ export default function Navbar() {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
-
-  /* ─── Track active section via scroll (home page only) ──── */
-  useEffect(() => {
-    // On non-home pages there are no in-page sections to track.
-    if (pathname !== "/") {
-      setActiveSection("");
-      return;
-    }
-
-    // Collect the section ids coming from hash-style nav links.
-    const sectionIds = NAV_LINKS.filter((l) => l.href.startsWith("/#")).map(
-      (l) => l.href.slice(2),
-    ); // '/#hizmetler' → 'hizmetler'
-
-    const updateActive = () => {
-      // The "active" section is the last one whose top edge has
-      // been crossed by 35 % of the viewport height.
-      const viewMid = window.scrollY + window.innerHeight * 0.35;
-      let current = "";
-
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const sectionTop = el.getBoundingClientRect().top + window.scrollY;
-        if (viewMid >= sectionTop) current = id;
-      }
-
-      setActiveSection(current);
-    };
-
-    window.addEventListener("scroll", updateActive, { passive: true });
-    updateActive(); // run once on mount / pathname change
-
-    return () => window.removeEventListener("scroll", updateActive);
-  }, [pathname]);
 
   /* ─── Active-link helper ─────────────────────────────────── */
   const isActive = useCallback(
@@ -339,9 +193,17 @@ export default function Navbar() {
                 alt="Ar-Ge & Teknokent Mali Müşavirlik Logo"
                 width={280}
                 height={140}
-                className="flex-shrink-0 h-20 w-auto"
+                className="flex-shrink-0 h-14 w-auto sm:h-16"
                 priority
               />
+              <span className="ml-3 hidden flex-col leading-tight sm:flex">
+                <span className="text-[15px] font-extrabold tracking-tight text-navy-800">
+                  Ar-Ge &amp; Teknokent
+                </span>
+                <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-600">
+                  Mali Müşavirlik
+                </span>
+              </span>
             </Link>
 
             {/* ── DESKTOP NAV ───────────────────────────────── */}
@@ -416,7 +278,7 @@ export default function Navbar() {
 
               {/* CTA – navigates to dedicated appointment page */}
               <Link
-                href="/randevu"
+                href="/iletisim"
                 className="btn-primary !text-[13px] !px-5 !py-2.5 !rounded-lg"
               >
                 Randevu Al
@@ -575,7 +437,7 @@ export default function Navbar() {
 
                   {/* CTA */}
                   <Link
-                    href="/randevu"
+                    href="/iletisim"
                     onClick={() => setMobileOpen(false)}
                     className="btn-primary w-full !text-sm !py-3 !rounded-xl justify-center"
                   >

@@ -168,12 +168,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: makale.baslik,
     description: makale.ozet,
-    keywords: makale.etiketler,
+    keywords: [
+      ...makale.etiketler,
+      "teknopark mali müşavir",
+      "teknokent muhasebeci",
+      "hibe danışmanlığı",
+      "destek",
+    ],
+    alternates: { canonical: `/makaleler/${makale.slug}` },
     openGraph: {
       title: makale.baslik,
       description: makale.ozet,
       type: "article",
       publishedTime: makale.tarihISO,
+      authors: [makale.yazar],
+      tags: makale.etiketler,
+      url: `https://argeteknoparkmalimusavirlik.com/makaleler/${makale.slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: makale.baslik,
+      description: makale.ozet,
     },
   };
 }
@@ -202,8 +217,37 @@ export default async function MakaleDetayPage({ params }: Props) {
   /* TOC: heading2 blocks only */
   const tocItems = makale.icerik.filter((b) => b.type === "heading2");
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: makale.baslik,
+    description: makale.ozet,
+    author: { "@type": "Person", name: makale.yazar },
+    datePublished: makale.tarihISO,
+    dateModified: makale.tarihISO,
+    keywords: makale.etiketler.join(", "),
+    articleSection: makale.kategori,
+    inLanguage: "tr-TR",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://argeteknoparkmalimusavirlik.com/makaleler/${makale.slug}`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Ar-Ge & Teknokent Mali Müşavirlik",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://argeteknoparkmalimusavirlik.com/logo.png",
+      },
+    },
+  };
+
   return (
     <div className="bg-slate-50 min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       {/* Top category color bar */}
       <div className={`h-1.5 w-full bg-gradient-to-r ${makale.kapakRenk}`} />
 
@@ -411,7 +455,7 @@ export default async function MakaleDetayPage({ params }: Props) {
                 </p>
 
                 <Link
-                  href="/randevu"
+                  href="/iletisim"
                   className="btn-gold w-full justify-center text-sm"
                 >
                   Randevu Al →

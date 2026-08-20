@@ -35,14 +35,6 @@ const slideInLeft = {
   },
 };
 
-const slideInRight = {
-  hidden: { opacity: 0, x: 36 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.85, ease: EASE, delay: 0.25 },
-  },
-};
 
 const staggerContainer = {
   hidden: {},
@@ -65,17 +57,23 @@ const cardReveal = {
 const PHONE_DISPLAY = '0 533 613 3485';
 const PHONE_HREF    = 'tel:05336133485';
 const WHATSAPP_HREF = 'https://wa.me/905336133485';
-const EMAIL         = 'saadet.durukan@argeteknoparkmalimusavirlik.com';
+const EMAIL         = 'info@teknomusavir.com';
 const CONTACT_ENDPOINT =
-  process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? '/contact.php';
+  process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ??
+  (process.env.NODE_ENV === 'development' ? '/api/contact/' : '/contact.php');
 const ADDRESS_L1    = 'Öğretmen Evleri Mah. 922 Sokak No:10,';
 const ADDRESS_L2    = 'Duran Plaza Kat 2 Daire 12, Konyaaltı / Antalya';
 
 const SUBJECT_OPTIONS = [
   'Teknokent Danışmanlığı',
   'Ar-Ge Merkezi',
+  'Genel Mali Müşavirlik',
+  'Muhasebe ve Defter Tutma',
+  'Şirket Kuruluşu',
   'Vergi Planlaması',
+  'Beyanname ve Vergi Takibi',
   'Bordrolama',
+  'SGK ve Personel İşlemleri',
   'TÜBİTAK/KOSGEB',
   'Diğer',
 ] as const;
@@ -126,7 +124,17 @@ function FieldLabel({
 
 /* ─── Contact Component ──────────────────────────────────────────────────── */
 
-export default function Contact() {
+/**
+ * `headingLevel` — bileşen alt sayfada tek başına kullanıldığında 'h1',
+ * ana sayfada bir bölüm olarak kullanıldığında (varsayılan) 'h2' olur.
+ */
+export default function Contact({
+  headingLevel = 'h2',
+}: {
+  headingLevel?: 'h1' | 'h2';
+} = {}) {
+  const Heading = headingLevel === 'h1' ? motion.h1 : motion.h2;
+
   const [form,    setForm]    = useState<FormState>(INITIAL_FORM);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -182,10 +190,10 @@ export default function Contact() {
             İletişim
           </motion.span>
 
-          <motion.h2 variants={fadeUp} custom={0.1} className="section-title mt-3">
+          <Heading variants={fadeUp} custom={0.1} className="section-title mt-3">
             Teknokent Firmanız İçin{' '}
             <span className="gradient-text-gold">Ücretsiz Ön Görüşme</span>
-          </motion.h2>
+          </Heading>
 
           <motion.p variants={fadeUp} custom={0.2} className="section-subtitle mx-auto">
             Vergi teşviklerinizi maksimize etmek için bugün iletişime geçin.
@@ -298,7 +306,7 @@ export default function Contact() {
                         type="tel"
                         required
                         autoComplete="tel"
-                        placeholder="Telefon Numarası"
+                        placeholder="05xx xxx xx xx"
                         value={form.phone}
                         onChange={handleChange}
                         className="input-field"
@@ -312,7 +320,7 @@ export default function Contact() {
                         type="email"
                         required
                         autoComplete="email"
-                        placeholder="E-posta Adresi"
+                        placeholder="ornek@firma.com"
                         value={form.email}
                         onChange={handleChange}
                         className="input-field"

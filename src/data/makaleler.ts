@@ -1144,6 +1144,135 @@ export const makaleler: Makale[] = [
       },
     ],
   },
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     14. IPARD III Destekleri: Tarım ve Kırsal Kalkınma Yatırımları
+  ───────────────────────────────────────────────────────────────────────── */
+  {
+    slug: "ipard-iii-destekleri-tarim-kirsal-kalkinma",
+    baslik: "IPARD III Destekleri: Tarım ve Kırsal Kalkınma Yatırımlarında Hibe Rehberi",
+    ozet: "Avrupa Birliği ve Tarım ve Orman Bakanlığı ortaklığında yürütülen IPARD III programı, tarımsal işletmeler ile kırsal alandaki KOBİ'lere %50–%70 oranında geri ödemesiz hibe sağlamaktadır. Uygun yatırım konuları, başvuru süreci, mali kontrol noktaları ve TKDK denetiminde dikkat edilmesi gereken pratik unsurlar.",
+    kategori: "Mevzuat",
+    tarih: "10 Haziran 2026",
+    tarihISO: "2026-06-10",
+    okumaSuresi: 10,
+    yazar: "Saadet Durukan",
+    etiketler: ["IPARD", "tarım", "kırsal kalkınma", "TKDK", "hibe"],
+    kapakRenk: "from-emerald-700 to-green-600",
+    icerik: [
+      {
+        type: "paragraph",
+        text: "IPARD (Instrument for Pre-Accession Assistance for Rural Development), Avrupa Birliği'nin aday ve potansiyel aday ülkelerin tarım ve kırsal kalkınma sektörünü AB standartlarına uyumlu hâle getirmek amacıyla finanse ettiği bir destek aracıdır. Türkiye'de program, Tarım ve Kırsal Kalkınmayı Destekleme Kurumu (TKDK) tarafından yürütülmekte olup 2021–2027 dönemini kapsayan IPARD III, toplam 430 milyon Avro'yu aşan bir bütçeyle 42 ilde uygulanmaktadır.",
+      },
+      {
+        type: "heading2",
+        text: "IPARD III'ün Hukuki ve Mali Çerçevesi",
+      },
+      {
+        type: "paragraph",
+        text: "Program, AB-Türkiye Çerçeve Anlaşması, Sektörel Anlaşma ve Tarım ve Orman Bakanlığı tarafından yayımlanan Uygulama Tebliğleri çerçevesinde işletilmektedir. Hibe oranları yatırım konusuna, başvuru sahibinin niteliğine (genç çiftçi, kadın girişimci, dağlık alan vb.) ve yatırımın yapılacağı ile göre %50 ile %70 arasında değişmektedir. Genç çiftçi (40 yaş altı) ve kadın başvuru sahiplerine 5 puan ilave destek uygulanmaktadır.",
+      },
+      {
+        type: "heading2",
+        text: "Destek Kapsamındaki Tedbirler",
+      },
+      {
+        type: "list",
+        items: [
+          "Tedbir 1: Tarımsal İşletmelerin Fiziki Varlıklarına Yönelik Yatırımlar (süt, et, yumurta, su ürünleri üretimi)",
+          "Tedbir 3: Tarım ve Balıkçılık Ürünlerinin İşlenmesi ve Pazarlanması ile İlgili Fiziki Varlıklara Yönelik Yatırımlar",
+          "Tedbir 4: Tarım-Çevre, İklim ve Organik Tarım Tedbiri",
+          "Tedbir 5: LEADER Yaklaşımı (Yerel Eylem Grupları aracılığıyla)",
+          "Tedbir 7: Çiftlik Faaliyetlerinin Çeşitlendirilmesi ve İş Geliştirme (kırsal turizm, el sanatları, makine parkları, yenilenebilir enerji)",
+          "Tedbir 9: Teknik Yardım",
+        ],
+      },
+      {
+        type: "heading2",
+        text: "Hibe Oranları ve Üst Limitler",
+      },
+      {
+        type: "paragraph",
+        text: "Tedbir 1 kapsamında süt sığırcılığında uygun harcamaların %50–%65'i; et sığırcılığında %50–%70'i hibe olarak karşılanmaktadır. Tedbir 3 kapsamındaki gıda işleme yatırımlarında üst limit 3 milyon Avro'ya kadar çıkabilmektedir. Tedbir 7 kapsamında kırsal turizm ve çiftlik faaliyeti çeşitlendirme yatırımlarında hibe oranı %65'e ulaşabilmektedir. Tüm tedbirlerde yatırım tutarı KDV hariç ve uygun harcamalar üzerinden hesaplanmaktadır; arazi alımı, ikinci el ekipman ve faiz giderleri kural olarak uygun maliyet sayılmamaktadır.",
+      },
+      {
+        type: "callout",
+        variant: "info",
+        text: "ÖNEMLİ: IPARD III destekleri 'önce yatırım, sonra ödeme' prensibiyle çalışır. Başvuru sahibi yatırımın tamamını kendi öz kaynağı veya banka kredisi ile finanse eder; hibe, yatırımın tamamlanıp TKDK kontrollerinin başarıyla geçilmesinden sonra ödenir. Bu nedenle nakit akış planlaması projenin başarısı için kritik öneme sahiptir.",
+      },
+      {
+        type: "heading2",
+        text: "Başvuru Sürecinde Mali Yapı Hazırlığı",
+      },
+      {
+        type: "orderedList",
+        items: [
+          "İşletme türü ve hukuki yapı analizi (gerçek kişi, şahıs şirketi, limited, anonim, kooperatif) — IPARD bazı tedbirlerde belirli hukuki yapı şartı koşmaktadır",
+          "Vergi mükellefiyeti tesisi ve uygun NACE kodlarının kontrolü",
+          "Mevcut işletmenin son üç yıllık mali tablolarının analizi ve borç-öz kaynak dengesi değerlendirmesi",
+          "Yatırım tutarının uygun-uygun olmayan harcama ayrımına göre tasnifi",
+          "İş Planı ve Mali Fizibilite raporu (5 yıllık nakit akış, kâr-zarar projeksiyonu, geri ödeme kapasitesi)",
+          "Banka teyit yazısı veya öz kaynak ispatı — başvuru sırasında zorunludur",
+        ],
+      },
+      {
+        type: "heading2",
+        text: "Uygun ve Uygun Olmayan Harcamalar",
+      },
+      {
+        type: "paragraph",
+        text: "Uygun harcamalar; inşaat işleri, yeni makine ve ekipman alımı, bilgisayar yazılımı, hizmet alımları (mimari proje, iş planı hazırlama, danışmanlık) ve görünürlük giderlerini kapsar. Hizmet alımları toplam uygun harcamaların %12'sini geçemez. Uygun olmayan harcamalar arasında ise arazi alımı, ikinci el makine, kira giderleri, KDV, banka komisyonları, kur farkları, idari para cezaları ve başvuru tarihinden önce yapılan harcamalar yer alır.",
+      },
+      {
+        type: "callout",
+        variant: "warning",
+        text: "YAYGIN HATA: Başvuru tarihinden önce sipariş verilen veya fatura kesilen ekipmanlar 'uygunsuz harcama' kabul edilir ve hibe dışında kalır. Üretici/satıcı ile yapılacak ön anlaşmaların, bağlayıcı sipariş niteliği taşımayacak biçimde düzenlenmesi gerekir.",
+      },
+      {
+        type: "heading2",
+        text: "Satın Alma Kuralları ve Belge Düzeni",
+      },
+      {
+        type: "paragraph",
+        text: "IPARD projelerinde her bir harcama kalemi için en az üç adet teklif alınması zorunludur. Teklifler aynı tarih aralığında, aynı teknik şartnameye karşı ve birbirinden bağımsız tedarikçilerden temin edilmelidir. En düşük teklif yerine en uygun teklifin seçilmesi mümkündür; ancak gerekçesinin yazılı olarak belgelendirilmesi gerekir. TKDK denetiminde sıkça karşılaşılan ret nedenleri arasında ilişkili kişilerden alınan teklifler, tarih tutarsızlıkları ve aynı IP adresinden gönderilen teklifler yer almaktadır.",
+      },
+      {
+        type: "heading2",
+        text: "Ödeme Talep Dosyası ve TKDK Kontrolleri",
+      },
+      {
+        type: "list",
+        items: [
+          "Faturaların proje uygulama dönemi içinde düzenlenmesi ve ödemelerin banka kanalıyla yapılması zorunludur",
+          "Her fatura için ödeme dekontu, banka hesap ekstresi ve karşılık kayıt belgeleri tam olarak sunulmalıdır",
+          "Sabit kıymet kayıtları ve amortisman cetvelleri, hibeye konu ekipmanlar için ayrı izlenmelidir",
+          "Görünürlük yükümlülükleri (tabela, plaka, bilgilendirme materyalleri) yatırım süresince ve sonrasında 5 yıl boyunca sürdürülmelidir",
+          "Yatırım tamamlandıktan sonra 5 yıl boyunca devir, satış veya kullanım amacı değişikliği kural olarak yasaktır",
+        ],
+      },
+      {
+        type: "heading2",
+        text: "Vergisel Boyut: Hibenin Muhasebeleştirilmesi",
+      },
+      {
+        type: "paragraph",
+        text: "IPARD kapsamında alınan hibeler, Vergi Usul Kanunu'nun 328. maddesi ve Tek Düzen Hesap Planı çerçevesinde 'Özel Fonlar' hesabında izlenmektedir. Sabit kıymet alımına yönelik hibeler ilgili sabit kıymetin maliyetinden düşülerek amortismana tabi tutulur; bu yaklaşım hem kurumlar vergisi matrahını doğru hesaplamak hem de gelecek dönemlerde vergisel sürpriz yaşamamak için kritiktir. Hibe gelirinin doğrudan gelir olarak kaydedilmesi yaygın bir muhasebe hatasıdır ve cezalı tarhiyata yol açabilir.",
+      },
+      {
+        type: "callout",
+        variant: "tip",
+        text: "UYGULAMA NOTU: IPARD yatırımlarında en başarılı sonuçlar; teknik proje, mali fizibilite ve mali müşavirlik desteğinin başvuru aşamasından önce eş zamanlı planlandığı projelerde alınmaktadır. Yatırım kararı verildikten sonra başvuruya hazırlanmak yerine, başvuru takvimi açıklanmadan önce evrak ve fizibilitenin tamamlanmış olması başvuru başarısını belirgin biçimde artırır.",
+      },
+      {
+        type: "heading2",
+        text: "Sonuç",
+      },
+      {
+        type: "paragraph",
+        text: "IPARD III, kırsal alandaki üretici ve yatırımcılar için son derece avantajlı bir hibe mekanizmasıdır; ancak süreç, doğru hukuki yapı, disiplinli mali raporlama ve tedarik kurallarına eksiksiz uyumu zorunlu kılar. Tarım sektörü deneyimimiz ve TKDK uygulama pratiğine hakimiyetimizle; başvuru, uygulama ve ödeme talebi süreçlerinin tamamında mali danışmanlık desteği sağlıyoruz.",
+      },
+    ],
+  },
 ];
 
 export const makaleBySlug = (slug: string) =>
