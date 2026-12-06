@@ -186,19 +186,19 @@ export default function Navbar() {
                          focus-visible:outline-none focus-visible:ring-2
                          focus-visible:ring-gold-500 focus-visible:ring-offset-2
                          rounded-lg py-1"
-              aria-label="Ana sayfaya git – Ar-Ge & Teknokent Mali Müşavirlik"
+              aria-label="Ana sayfaya git – ARGE TEKNOMÜŞAVİR Mali Müşavirlik"
             >
               <Image
                 src="/logo.png"
-                alt="Ar-Ge & Teknokent Mali Müşavirlik Logo"
+                alt="ARGE TEKNOMÜŞAVİR Mali Müşavirlik Logo"
                 width={280}
                 height={140}
-                className="flex-shrink-0 h-14 w-auto sm:h-16"
+                className="flex-shrink-0 h-11 w-auto sm:h-12"
                 priority
               />
               <span className="ml-3 hidden flex-col leading-tight sm:flex">
                 <span className="text-[15px] font-extrabold tracking-tight text-navy-800">
-                  Ar-Ge &amp; Teknokent
+                  ARGE TEKNOMÜŞAVİR
                 </span>
                 <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-600">
                   Mali Müşavirlik

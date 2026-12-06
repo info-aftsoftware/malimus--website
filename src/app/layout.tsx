@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://argeteknoparkmalimusavirlik.com"),
   title: {
     default:
-      "Ar-Ge & Teknokent Mali Müşavirlik | Teknoloji Firmalarının Mali Danışmanı",
-    template: "%s | Ar-Ge & Teknokent Mali Müşavirlik",
+      "ARGE TEKNOMÜŞAVİR Mali Müşavirlik | Teknoloji Firmalarının Mali Danışmanı",
+    template: "%s | ARGE TEKNOMÜŞAVİR Mali Müşavirlik",
   },
   description:
     "Teknopark mali müşavir, teknokent muhasebeci ve TEKMER firmalarına özel danışmanlık. 4691 ve 5746 Sayılı Kanunlar kapsamında vergi teşvikleri, SGK avantajları, hibe ve destek programları (TÜBİTAK, KOSGEB, IPARD) için uzman mali müşavirlik hizmetleri.",
@@ -53,21 +53,21 @@ export const metadata: Metadata = {
     "antalya teknopark mali müşavir",
     "antalya teknokent muhasebeci",
   ],
-  authors: [{ name: "Ar-Ge & Teknokent Mali Müşavirlik" }],
-  creator: "Ar-Ge & Teknokent Mali Müşavirlik",
+  authors: [{ name: "ARGE TEKNOMÜŞAVİR Mali Müşavirlik" }],
+  creator: "ARGE TEKNOMÜŞAVİR Mali Müşavirlik",
   manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    title: "Ar-Ge & Teknokent Mali Müşavirlik",
+    title: "ARGE TEKNOMÜŞAVİR Mali Müşavirlik",
     description:
       "Teknoloji firmalarının güvenilir mali ortağı. 4691 ve 5746 Sayılı Kanunlar kapsamında uzman danışmanlık.",
-    siteName: "Ar-Ge & Teknokent Mali Müşavirlik",
+    siteName: "ARGE TEKNOMÜŞAVİR Mali Müşavirlik",
     images: ["/logo.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ar-Ge & Teknokent Mali Müşavirlik",
+    title: "ARGE TEKNOMÜŞAVİR Mali Müşavirlik",
     description:
       "Teknoloji firmalarının güvenilir mali ortağı. 4691 ve 5746 Sayılı Kanunlar kapsamında uzman danışmanlık.",
   },
@@ -90,7 +90,10 @@ export const metadata: Metadata = {
 const ORGANIZATION_JSONLD = {
   "@context": "https://schema.org",
   "@type": ["Organization", "AccountingService", "LocalBusiness"],
-  name: "Ar-Ge & Teknokent Mali Müşavirlik",
+  name: "ARGE TEKNOMÜŞAVİR Mali Müşavirlik",
+  legalName: "ARGE TEKNOMÜŞAVİR S.M. Mali Müşavirlik Ltd. Şti.",
+  hasMap:
+    "https://www.google.com/maps/search/?api=1&query=The%20Meidan%20Plaza%2C%20K%C4%B1z%C4%B1ltoprak%20Mah.%20Aspendos%20Bulvar%C4%B1%20No%3A15B%2C%20Muratpa%C5%9Fa%2C%20Antalya",
   alternateName: [
     "Teknopark Mali Müşavirlik",
     "Teknokent Muhasebeci",
@@ -101,17 +104,24 @@ const ORGANIZATION_JSONLD = {
   image: "https://argeteknoparkmalimusavirlik.com/logo.png",
   description:
     "Teknopark, teknokent, TEKMER, Ar-Ge ve tasarım merkezi firmalarına yönelik mali müşavirlik, vergi teşviki, hibe ve destek danışmanlığı.",
-  founder: {
-    "@type": "Person",
-    name: "Saadet Durukan",
-    jobTitle: "Serbest Muhasebeci Mali Müşavir (SMMM)",
-  },
+  founder: [
+    {
+      "@type": "Person",
+      name: "Saadet Durukan",
+      jobTitle: "Kurucu & Yönetici Ortak, Serbest Muhasebeci Mali Müşavir (SMMM)",
+    },
+    {
+      "@type": "Person",
+      name: "Kemal Kökden",
+      jobTitle: "Kurucu Ortak, Serbest Muhasebeci Mali Müşavir (SMMM)",
+    },
+  ],
   areaServed: { "@type": "Country", name: "Türkiye" },
   address: {
     "@type": "PostalAddress",
     streetAddress:
-      "Öğretmen Evleri Mah. 922 Sokak No:10, Duran Plaza Kat 2 Daire 12",
-    addressLocality: "Konyaaltı",
+      "The Meidan Plaza, Kızıltoprak Mah. Aspendos Bulvarı No:15B, Kat:2 Daire:21",
+    addressLocality: "Muratpaşa",
     addressRegion: "Antalya",
     addressCountry: "TR",
   },
@@ -137,7 +147,7 @@ const ORGANIZATION_JSONLD = {
 const WEBSITE_JSONLD = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Ar-Ge & Teknokent Mali Müşavirlik",
+  name: "ARGE TEKNOMÜŞAVİR Mali Müşavirlik",
   url: "https://argeteknoparkmalimusavirlik.com",
   inLanguage: "tr-TR",
 };

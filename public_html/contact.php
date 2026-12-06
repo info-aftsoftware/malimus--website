@@ -4,7 +4,7 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=UTF-8');
 header('X-Content-Type-Options: nosniff');
 
-const SITE_NAME = 'Ar-Ge & Teknokent Mali Müşavirlik';
+const SITE_NAME = 'ARGE TEKNOMÜŞAVİR Mali Müşavirlik';
 
 $smtpConfig = [
     'host' => getenv('SMTP_HOST') ?: 'smtp.hostinger.com',

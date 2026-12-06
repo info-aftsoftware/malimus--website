@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   Send,
   Loader2,
+  Navigation,
 } from 'lucide-react';
 
 /* ─── Animation Variants ─────────────────────────────────────────────────── */
@@ -61,8 +62,12 @@ const EMAIL         = 'info@teknomusavir.com';
 const CONTACT_ENDPOINT =
   process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ??
   (process.env.NODE_ENV === 'development' ? '/api/contact/' : '/contact.php');
-const ADDRESS_L1    = 'Öğretmen Evleri Mah. 922 Sokak No:10,';
-const ADDRESS_L2    = 'Duran Plaza Kat 2 Daire 12, Konyaaltı / Antalya';
+const ADDRESS_L1    = 'The Meidan Plaza, Kızıltoprak Mah. Aspendos Bulvarı No:15B,';
+const ADDRESS_L2    = 'Kat:2 Daire:21, Muratpaşa / Antalya';
+const COMPANY_LEGAL_NAME = 'ARGE TEKNOMÜŞAVİR S.M. Mali Müşavirlik Ltd. Şti.';
+const DIRECTIONS_HREF =
+  'https://www.google.com/maps/dir/?api=1&destination=' +
+  encodeURIComponent('The Meidan Plaza, Kızıltoprak Mah. Aspendos Bulvarı No:15B, Muratpaşa, Antalya');
 
 const SUBJECT_OPTIONS = [
   'Teknokent Danışmanlığı',
@@ -503,6 +508,9 @@ export default function Contact({
                 <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-0.5">
                   Adres
                 </p>
+                <p className="text-sm font-bold text-navy-800 mb-1">
+                  {COMPANY_LEGAL_NAME}
+                </p>
                 <p className="text-sm font-semibold text-slate-900 leading-relaxed">
                   {ADDRESS_L1}
                   <br />
@@ -535,17 +543,29 @@ export default function Contact({
               className="relative w-full h-52 rounded-2xl overflow-hidden shadow-card"
             >
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3189.4!2d30.6886!3d36.8841!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzbCsDUzJzAyLjgiTiAzMMKwNDEnMTkuMCJF!5e0!3m2!1str!2str!4v1"
+                src="https://maps.google.com/maps?q=The%20Meidan%20Plaza%2C%20K%C4%B1z%C4%B1ltoprak%20Mah.%20Aspendos%20Bulvar%C4%B1%20No%3A15B%2C%20Muratpa%C5%9Fa%2C%20Antalya&hl=tr&z=16&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Ofis Konumu - Öğretmen Evleri Mah. Konyaaltı Antalya"
+                title="Ofis Konumu - The Meidan Plaza, Kızıltoprak Mah. Muratpaşa Antalya"
                 className="absolute inset-0 w-full h-full"
               />
             </motion.div>
+
+            <motion.a
+              variants={cardReveal}
+              href={DIRECTIONS_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl font-semibold text-sm text-white shadow-card transition-opacity hover:opacity-90"
+              style={{ backgroundColor: '#0A1628' }}
+            >
+              <Navigation className="w-4 h-4" />
+              Google Maps ile Yol Tarifi Al
+            </motion.a>
           </motion.div>
           {/* end right column */}
 

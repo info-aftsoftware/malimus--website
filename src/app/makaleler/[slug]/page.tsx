@@ -234,7 +234,7 @@ export default async function MakaleDetayPage({ params }: Props) {
     },
     publisher: {
       "@type": "Organization",
-      name: "Ar-Ge & Teknokent Mali Müşavirlik",
+      name: "ARGE TEKNOMÜŞAVİR Mali Müşavirlik",
       logo: {
         "@type": "ImageObject",
         url: "https://argeteknoparkmalimusavirlik.com/logo.png",

@@ -105,14 +105,14 @@ export default function Footer() {
             <Link href="/" className="inline-flex items-center group">
               <Image
                 src="/logo.png"
-                alt="Ar-Ge & Teknokent Mali Müşavirlik Logo"
+                alt="ARGE TEKNOMÜŞAVİR Mali Müşavirlik Logo"
                 width={280}
                 height={140}
-                className="flex-shrink-0 h-16 w-auto"
+                className="flex-shrink-0 h-12 w-auto"
               />
               <span className="ml-3 flex flex-col leading-tight">
                 <span className="text-[15px] font-extrabold tracking-tight text-white">
-                  Ar-Ge &amp; Teknokent
+                  ARGE TEKNOMÜŞAVİR
                 </span>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
                   Mali Müşavirlik
@@ -210,9 +210,18 @@ export default function Footer() {
                   strokeWidth={2}
                 />
                 <span className="text-sm text-white/55 leading-relaxed">
-                  Öğretmen Evleri Mah. 922 Sokak No:10,
+                  The Meidan Plaza, Kızıltoprak Mah. Aspendos Bulvarı No:15B,
                   <br />
-                  Duran Plaza Kat 2 Daire 12, Konyaaltı / Antalya
+                  Kat:2 Daire:21, Muratpaşa / Antalya
+                  <br />
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&destination=The%20Meidan%20Plaza%2C%20K%C4%B1z%C4%B1ltoprak%20Mah.%20Aspendos%20Bulvar%C4%B1%20No%3A15B%2C%20Muratpa%C5%9Fa%2C%20Antalya"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gold-500 hover:text-gold-400 transition-colors"
+                  >
+                    Yol tarifi al →
+                  </a>
                 </span>
               </li>
             </ul>
@@ -243,7 +252,7 @@ export default function Footer() {
         >
           <div className="flex flex-col gap-1.5 text-center sm:text-left">
             <p className="text-white/70 text-sm">
-              {`© ${year} Ar-Ge & Teknokent Mali Müşavirlik. Tüm hakları saklıdır.`}
+              {`© ${year} ARGE TEKNOMÜŞAVİR S.M. Mali Müşavirlik Ltd. Şti. Tüm hakları saklıdır.`}
             </p>
             <p className="text-white/70 text-sm">
               Bu web sitesi{" "}

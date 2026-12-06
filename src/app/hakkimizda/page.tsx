@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     "teknokent muhasebeci",
     "antalya mali müşavir",
     "saadet durukan",
+    "kemal kökden",
     "hibe danışmanı",
     "tarım destekleri",
     "ar-ge destekleri",
