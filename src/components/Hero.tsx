@@ -168,7 +168,7 @@ export default function Hero() {
           >
             <div className="mx-auto grid w-full max-w-[540px] grid-cols-[1.25fr_1fr] items-end gap-4 sm:gap-6 lg:mr-0">
               <Portrait
-                src="/saadet-durukan-2026-dikey.jpg"
+                src="/saadet-durukan-hero.jpg"
                 name="Saadet DURUKAN"
                 title="Kurucu & Yönetici ORTAK"
                 aspect="4 / 5"
