@@ -166,12 +166,12 @@ export default function Hero() {
             custom={0.15}
             className="lg:col-span-6"
           >
-            <div className="mx-auto grid w-full max-w-[540px] grid-cols-[1.25fr_1fr] items-end gap-4 sm:gap-6 lg:mr-0">
+            <div className="mx-auto grid w-full max-w-[600px] grid-cols-[1.4fr_1fr] items-end gap-4 sm:gap-6 lg:mr-0">
               <Portrait
-                src="/saadet-durukan-hero.jpg"
+                src="/saadet-durukan-2026.jpg"
                 name="Saadet DURUKAN"
                 title="Kurucu & Yönetici ORTAK"
-                aspect="4 / 5"
+                aspect="1 / 1"
               />
               <Portrait
                 src="/kemal-kokden.webp"
