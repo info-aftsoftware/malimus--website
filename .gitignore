@@ -4,6 +4,8 @@ node_modules/
 # next.js local build output
 .next/
 out/
+# derlenmiş site; GitHub Actions kaynaktan derleyip Hostinger'a yüklüyor
+public_html/
 
 # environment files
 .env

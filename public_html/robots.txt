@@ -1,5 +1,0 @@
-User-Agent: *
-Allow: /
-
-Host: https://argeteknoparkmalimusavirlik.com
-Sitemap: https://argeteknoparkmalimusavirlik.com/sitemap.xml

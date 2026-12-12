@@ -1,0 +1,61 @@
+# main dalına her gönderimde siteyi derler ve teknomusavir.com'a (Hostinger) FTP ile yükler.
+# Gerekli secret'lar (GitHub → Settings → Secrets and variables → Actions):
+#   FTP_SERVER    Hostinger FTP sunucusu (hPanel → Dosyalar → FTP Hesapları'ndaki "FTP IP")
+#   FTP_USERNAME  Yalnızca teknomusavir.com/public_html klasörünü gören FTP hesabı
+#   FTP_PASSWORD  O hesabın şifresi
+# Secret'lar tanımlı değilse site yine derlenir ama yüklenmez.
+
+name: Siteyi yayınla
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yayin
+  cancel-in-progress: false
+
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v5
+
+      # pnpm sürümü package.json'daki packageManager alanından okunur
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Bağımlılıkları kur
+        run: pnpm install --frozen-lockfile
+
+      - name: Siteyi derle
+        run: pnpm build
+
+      - name: Hostinger .htaccess dosyasını ekle
+        run: cp hostinger.htaccess out/.htaccess
+
+      - name: FTP bilgileri eksik
+        if: env.FTP_SERVER == ''
+        run: echo "::warning::FTP_SERVER, FTP_USERNAME ve FTP_PASSWORD secret'ları tanımlı değil; site derlendi ama yüklenmedi."
+
+      - name: teknomusavir.com'a yükle
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          local-dir: ./out/
+          server-dir: ./
