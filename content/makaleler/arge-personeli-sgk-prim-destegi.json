@@ -1,22 +1,7 @@
 {
-  "baslik": "Ar-Ge Personelinin SGK Prim Desteği: Hesaplama Rehberi",
-  "slug": "arge-personeli-sgk-prim-destegi",
-  "ozet": "5746 ve 4691 sayılı kanunlar kapsamında Ar-Ge ve tasarım merkezi personeline uygulanan %50 SGK işveren hissesi desteği, kimler yararlanır, nasıl hesaplanır, başvuru süreci ve somut örnek hesaplama.",
-  "kategori": "sgk",
-  "tarih": "2025-02-15",
   "yazar": "Uzman Ekibimiz",
-  "okumaSuresi": 7,
-  "etiketler": [
-    "sgk",
-    "prim desteği",
-    "5746",
-    "4691",
-    "ar-ge merkezi",
-    "işveren hissesi"
-  ],
-  "oneCikan": false,
-  "yayinda": true,
-  "kapakRengi": "zumrut",
+  "tarih": "2025-02-15",
+  "kategori": "sgk",
   "icerik": [
     {
       "tur": "paragraf",
@@ -77,5 +62,20 @@
       "metin": "BELGELENDİRME ZORUNLULUĞU: SGK denetimlerinde prim desteği uygulanan her çalışan için şu belgeler hazır bulundurulmalıdır:\n(1) İmzalı iş sözleşmesi\n(2) Ar-Ge projesine ait yazılı görevlendirme belgesi\n(3) Aylık onaylı timesheet (çalışılan saat ve proje kodu bazında)\n(4) Bölgede ya da Ar-Ge merkezinde fiilen çalışıldığını kanıtlayan giriş-çıkış kaydı veya görev belgesi",
       "stil": "info"
     }
-  ]
+  ],
+  "slug": "arge-personeli-sgk-prim-destegi",
+  "oneCikan": false,
+  "yayinda": true,
+  "okumaSuresi": 8,
+  "kapakRengi": "zumrut",
+  "etiketler": [
+    "sgk",
+    "prim desteği",
+    "5746",
+    "4691",
+    "ar-ge merkezi",
+    "işveren hissesi"
+  ],
+  "baslik": "Ar-Ge Personelinin SGK Prim Desteği: Hesaplama Rehberi",
+  "ozet": "5746 ve 4691 sayılı kanunlar kapsamında Ar-Ge ve tasarım merkezi personeline uygulanan %50 SGK işveren hissesi desteği, kimler yararlanır, nasıl hesaplanır, başvuru süreci ve somut örnek hesaplama."
 }
