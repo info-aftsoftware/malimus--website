@@ -6,7 +6,7 @@
     "baslik": "Hızlı Danışma",
     "metin": "Bu konuda uzman desteğe ihtiyacınız mı? Ekibimiz size özel çözümler sunar.",
     "butonMetni": "Randevu Al →",
-    "butonBaglantisi": "javascript:alert(1)",
+    "butonBaglantisi": "/iletisim",
     "altNot": "Gizlilik Garantisi"
   },
   "altBanner": {
