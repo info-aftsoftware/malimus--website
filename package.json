@@ -5,11 +5,20 @@
   "packageManager": "pnpm@10.28.1",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/icerik-dogrula.mjs && next build && node scripts/yayin-dogrula.mjs",
     "start": "next start",
     "lint": "eslint .",
     "clean": "rm -rf .next out",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "icerik:dogrula": "node scripts/icerik-dogrula.mjs",
+    "cms:yerel": "node scripts/cms-yerel.mjs",
+    "cms:yerel-kurulum": "node scripts/yerel-kurulum.mjs",
+    "cms:sema": "node scripts/cms-sema.mjs",
+    "cms:kullanici": "php scripts/panel-kullanici.php",
+    "php:lint": "find public/cms-api scripts -name '*.php' -exec php -l {} \\;",
+    "cms:decap-guncelle": "node scripts/decap-guncelle.mjs",
+    "cms:ikonlar": "node scripts/panel-ikonlari.mjs",
+    "yayin:dogrula": "node scripts/yayin-dogrula.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -30,6 +39,7 @@
     "autoprefixer": "^10.0.1",
     "eslint": "^9",
     "eslint-config-next": "^16.2.2",
+    "js-yaml": "4.1.1",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"

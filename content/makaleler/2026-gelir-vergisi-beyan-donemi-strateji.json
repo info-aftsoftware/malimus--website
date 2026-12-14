@@ -1,0 +1,78 @@
+{
+  "baslik": "2026 Gelir Vergisi Beyan Dönemi: Görünmez İade Hakları ve Optimizasyon",
+  "slug": "2026-gelir-vergisi-beyan-donemi-strateji",
+  "ozet": "Mart 2026 sadece bir takvim yaprağı değil; 2025 yılında harcadığınız emeğin mali bilançosunu çıkarma dönemidir. Ücret geliri, kira gelirleri, Eurobond faizi, değer artış kazançları - hepsi ayrı uzmanlık, tek bir beyanname. Görünmez iade haklarını bulun ve ödemediğiniz vergileri geri alın.",
+  "kategori": "vergi",
+  "tarih": "2025-01-20",
+  "yazar": "Saadet Durukan",
+  "okumaSuresi": 9,
+  "etiketler": [
+    "gelir vergisi",
+    "2026",
+    "iade",
+    "eğitim",
+    "sağlık"
+  ],
+  "oneCikan": false,
+  "yayinda": true,
+  "kapakRengi": "turkuaz",
+  "icerik": [
+    {
+      "tur": "paragraf",
+      "metin": "Mart 2026 gelir vergisi beyan dönemi, 2025 yılında harcadığınız emeğin, yaptığınız yatırımların ve aldığınız risklerin mali bilançosunu çıkarma dönemidir. Birçok mükellef, yasal hakları olan indirimleri doğru yönetemediği için fazladan vergi yüküyle karşılaşmakta veya iade haklarını kaçırmaktadır."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Neleri Sorgulamalıyız?"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Birden fazla işverenden alınan ücretlerin kümülatif analizi yapıldı mı?",
+        "Kira gelirlerinde 'Gerçek Gider' yöntemiyle ne kadar tasarruf edilebilir?",
+        "Eurobond ve menkul kıymet gelirlerinde istisna sınırları nasıl optimize edilir?",
+        "Eğitim ve sağlık harcamaları sadece gider midir? Yoksa vergi iadesine giden yol mudur?"
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Eğitim ve Sağlık Harcamalarında Gizli İade Hakkı"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Eğitim ve sağlık harcamaları sadece gider değildir. Doğru yönetildiğinde vergi İadesine giden yoldur. Ancak %10 sınırı ve yerellik şartlarını doğru analiz etmeniz gerekir."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Kira Gelirlerinde: Götürü mü, Gerçek mi?"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Kira gelirlerinde stratejik karar %15-20 fark yaratabilir. Götürü gider kolaydır, ancak Gerçek Gider kazandırır. Amortisman, faiz ve onarım giderlerinizi optimize ettiniz mi?"
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "YANLIŞ BİLİNEN DOĞRULAR: Okul faturasındaki yemek kalemini 'içtihat' ile indirim konusu yapabileceğinizi biliyor muydunuz? Ancak dikkat: 2027'nin erken kaydını bugün indirmeye çalışmak bir mali risk yönetimi hatasıdır!",
+      "stil": "warning"
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Beyan Döneminde Yapılacaklar (Check-List)"
+    },
+    {
+      "tur": "numarali",
+      "maddeler": [
+        "Tüm gelir kaynaklarınızı analiz edin (ücret, kira, faiz, değer artışı vb.)",
+        "Her gelir unsuru için ayrı vergi muamelesi araştırın",
+        "Harcamaların %10 sınırına uyup uymadığını kontrol edin",
+        "Geçmiş yıllardan kalan zarar varsa bu yıla mahsup edin",
+        "Uyumlu mükellef indiriminden yararlanabilir misiniz kontrol edin",
+        "Mali müşavirinizle birlikte stratejik bir iade planı oluşturun"
+      ]
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Vergi süreçlerinde başarı; beyan döneminde değil, yıl boyu süren veri yönetimiyle mümkündür. Şimdi başlayın, Mart'ında hazır olun."
+    }
+  ]
+}

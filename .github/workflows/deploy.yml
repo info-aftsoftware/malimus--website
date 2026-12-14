@@ -1,9 +1,43 @@
-# main dalına her gönderimde siteyi derler ve teknomusavir.com'a (Hostinger) FTP ile yükler.
-# Gerekli secret'lar (GitHub → Settings → Secrets and variables → Actions):
-#   FTP_SERVER    Hostinger FTP sunucusu (hPanel → Dosyalar → FTP Hesapları'ndaki "FTP IP")
-#   FTP_USERNAME  Yalnızca teknomusavir.com/public_html klasörünü gören FTP hesabı
+# main dalına her gönderimde siteyi derler ve Hostinger'a FTPS ile yükler.
+# GitHub Free + özel depo ile çalışır: ücretli plan gerektiren Environments, environment
+# secret'ları, deployment branch kuralları ve branch protection KULLANILMAZ.
+#
+# İKİ AYRI İŞ:
+#   derle    → gizli bilgi YOK. Kapsam denetimi, bağımlılık kurulumu, içerik doğrulama,
+#              derleme ve yayın denetimi burada çalışır. Sonuç (out/) bir "artifact" olarak saklanır.
+#   yayinla  → yalnızca "derle" başarılıysa ve yalnızca main dalında çalışır. Depoyu indirmez,
+#              depodaki hiçbir betiği ve bağımlılığı çalıştırmaz; yalnızca hazır out/ klasörünü
+#              yükler. FTP bilgileri YALNIZCA bu işte kullanılır.
+# Doğrulama veya derleme başarısız olursa yükleme yapılmaz; canlı site önceki hâliyle kalır.
+#
+# EŞ ZAMANLI YAYIN VE SÜRÜM SIRASI
+#   - "concurrency: yayin" → aynı anda tek yayın çalışır; bekleyen eski yayın, daha yenisi
+#     gelince iptal edilir (yeni commit eskisinin içeriğini de içerir).
+#   - Canlı sitede public_html/.yayin-surumu dosyası, TAMAMLANMIŞ son yüklemenin commit'ini tutar.
+#     Yüklemeden önce bu commit ile yüklenecek commit karşılaştırılır: yüklenecek olan daha
+#     ESKİYSE (ör. eski bir çalışmanın "Re-run" edilmesi) yükleme yapılmaz.
+#   - İşaret dosyası yalnızca yükleme eksiksiz bittikten sonra güncellenir.
+#
+# YARIDA KALAN / BAŞARISIZ YÜKLEME
+#   - Yükleme bir kez otomatik yeniden denenir (FTP eşitlemesi kaldığı yerden tamamlar).
+#   - Yine başarısızsa: Actions → bu çalışma → "Re-run failed jobs" (aynı derleme yeniden yüklenir).
+#   - Önceki sürüme dönmek için: Actions → "Siteyi yayınla" → Run workflow → "geri_al" alanına
+#     canlıdaki son sağlam commit'i (veya daha eski bir main commit'ini) yazın. Ayrıntı: YONETIM-PANELI.md.
+#
+# Gerekli secret'lar (GitHub → Settings → Secrets and variables → Actions → Repository secrets):
+#   FTP_SERVER    Hostinger FTP sunucusunun ADI (sertifikadaki adla eşleşmeli; IP adresi değil)
+#   FTP_USERNAME  Yalnızca <alan-adi>/public_html klasörünü gören FTP hesabı
 #   FTP_PASSWORD  O hesabın şifresi
 # Secret'lar tanımlı değilse site yine derlenir ama yüklenmez.
+# FTPS sertifikası doğrulanır (security: strict); doğrulanamazsa yükleme yapılmaz.
+#
+# Panel güvenliği (GitHub → Settings → Secrets and variables → Actions → Variables):
+#   YONETICILER  Kod ve ayar değiştirmesine izin verilen GitHub kullanıcı adları (geliştiriciler),
+#                virgülle ayrılmış. Bu listede OLMAYAN herkesin — panelin GitHub App'i
+#                ("<app-adı>[bot]") dahil — gönderimi YALNIZCA içerik (content/*.json) ve
+#                public/uploads/ görsellerini değiştirebilir; başka bir dosya değişmişse yayın durur.
+#                Değişken tanımlı değilse kimse kod değiştiremez (güvenli varsayılan).
+#                Panelin GitHub App'inin "Workflows" yetkisi yoktur; bu dosyayı değiştiremez.
 
 name: Siteyi yayınla
 
@@ -11,21 +45,102 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      geri_al:
+        description: "Geri alma: yayınlanacak ESKİ main commit'i (40 karakter). Boş = main'in son hâli."
+        required: false
+        default: ""
 
 permissions:
   contents: read
+  actions: read # son başarılı yayını bulmak için (panel değişikliği denetimi)
 
 concurrency:
   group: yayin
   cancel-in-progress: false
 
 jobs:
-  yayinla:
+  derle:
+    name: Derle ve doğrula
     runs-on: ubuntu-latest
-    env:
-      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    # Bu işte hiçbir secret kullanılmaz.
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      commit: ${{ steps.hedef.outputs.commit }}
+      geri_al: ${{ steps.hedef.outputs.geri_al }}
     steps:
+      - name: Yayınlanacak commit'i belirle
+        id: hedef
+        env:
+          GERI_AL: ${{ github.event_name == 'workflow_dispatch' && inputs.geri_al || '' }}
+        run: |
+          set -euo pipefail
+          if [ -n "$GERI_AL" ]; then
+            [[ "$GERI_AL" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::geri_al 40 karakterlik bir commit kimliği olmalı."; exit 1; }
+            echo "commit=$GERI_AL" >> "$GITHUB_OUTPUT"; echo "geri_al=evet" >> "$GITHUB_OUTPUT"
+            echo "::warning::GERİ ALMA: $GERI_AL yayınlanacak."
+          else
+            echo "commit=$GITHUB_SHA" >> "$GITHUB_OUTPUT"; echo "geri_al=hayir" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.hedef.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Commit main dalında mı
+        env:
+          HEDEF: ${{ steps.hedef.outputs.commit }}
+        run: |
+          set -euo pipefail
+          # fetch-depth: 0 tüm dalları getirir (origin/main dahil); ek kimlik bilgisi gerekmez.
+          git merge-base --is-ancestor "$HEDEF" origin/main || { echo "::error::$HEDEF main dalında değil; yayınlanmadı."; exit 1; }
+
+      # Bağımlılıklar kurulmadan ve depodaki hiçbir betik çalıştırılmadan ÖNCE çalışır.
+      - name: Panel değişikliklerinin kapsamını denetle
+        env:
+          YONETICILER: ${{ vars.YONETICILER }}
+          AKTOR: ${{ github.actor }}
+          ONCEKI: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Yönetici listesinde olmayan herkes "panel kullanıcısı" sayılır (yalnızca içerik).
+          panel=true
+          kucuk() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
+          IFS=',' read -ra liste <<< "${YONETICILER:-}"
+          for k in "${liste[@]+"${liste[@]}"}"; do
+            k="$(echo "$k" | xargs)"
+            if [ -n "$k" ] && [ "$(kucuk "$k")" = "$(kucuk "$AKTOR")" ]; then panel=false; fi
+          done
+          # Karşılaştırma tabanı: son başarılı yayının commit'i (yoksa bu gönderimden önceki commit).
+          son=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/runs?status=success&branch=main&per_page=1" \
+            --jq '.workflow_runs[0].head_sha // empty' 2>/dev/null || true)
+          taban="${son:-${ONCEKI:-}}"
+          if [ -z "$taban" ] || ! git cat-file -e "${taban}^{commit}" 2>/dev/null; then
+            if [ "$panel" = true ]; then
+              echo "::error::Karşılaştırılacak önceki yayın bulunamadı; panel gönderimi güvenlik nedeniyle yayınlanmadı. Yöneticinin yayını elle başlatması gerekir."
+              exit 1
+            fi
+            echo "Önceki yayın bulunamadı; yönetici gönderimi olduğu için denetim atlandı."
+            exit 0
+          fi
+          izinli='^(content/([^./][^/]*/)?[^./][^/]*\.json|public/uploads/[^./][^/]*\.(jpe?g|png|webp|gif|avif))$'
+          yasak=$(git diff --name-only "$taban" HEAD | { grep -Ev "$izinli" || true; })
+          if [ -n "$yasak" ]; then
+            if [ "$panel" = true ]; then
+              echo "::error::$AKTOR yönetici listesinde (YONETICILER) değil ve içerik/görsel dışındaki dosyaları değiştirdi; yayın durduruldu:"
+              echo "$yasak"
+              echo "Bu değişikliği bir yönetici incelemeli ve gerekirse geri almalıdır."
+              exit 1
+            fi
+            echo "::warning::Son yayından bu yana kod/ayar dosyaları değişti (yönetici gönderimi: $AKTOR). Değişiklikleri kontrol edin:"
+            echo "$yasak"
+          fi
+          echo "✓ Değişiklik kapsamı denetlendi (taban: ${taban:0:7}, panel kullanıcısı: $panel)."
 
       # pnpm sürümü package.json'daki packageManager alanından okunur
       - uses: pnpm/action-setup@v4
@@ -38,24 +153,154 @@ jobs:
       - name: Bağımlılıkları kur
         run: pnpm install --frozen-lockfile
 
+      # Panelden gelen içerik hatalıysa (eksik alan, bozuk bağlantı, olmayan görsel...)
+      # yayın burada durur ve canlı site olduğu gibi kalır.
+      - name: İçeriği doğrula
+        run: pnpm icerik:dogrula
+
+      # Derleme, sonunda güvenlik yapılandırmasını da doğrular (scripts/yayin-dogrula.mjs):
+      # yükleme klasöründeki .htaccess eksik/zayıfsa site yüklenmez.
       - name: Siteyi derle
         run: pnpm build
 
-      - name: Hostinger .htaccess dosyasını ekle
-        run: cp hostinger.htaccess out/.htaccess
+      - name: Hostinger .htaccess dosyasını ve sürüm işaretini ekle
+        env:
+          HEDEF: ${{ steps.hedef.outputs.commit }}
+        run: |
+          cp hostinger.htaccess out/.htaccess
+          printf '%s\n' "$HEDEF" > out/.yayin-surumu
+
+      # .htaccess dosyaları gizli dosya sayılır; açıkça dahil edilmezse yüklenmez.
+      - name: Derlenmiş siteyi sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
+
+  yayinla:
+    name: Hostinger'a yükle
+    needs: derle
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Depo kodu indirilmez. Okuma izni yalnızca commit sırasını karşılaştırmak içindir.
+    permissions:
+      contents: read
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - name: Derlenmiş siteyi al
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: out/
+
+      - name: Yüklenecek paketi son kez denetle
+        env:
+          HEDEF: ${{ needs.derle.outputs.commit }}
+        run: |
+          set -euo pipefail
+          for f in index.html .htaccess .yayin-surumu uploads/.htaccess cms-api/index.php cms-api/.htaccess cms-api/_lib/.htaccess; do
+            [ -f "out/$f" ] || { echo "::error::out/$f eksik; yükleme yapılmadı."; exit 1; }
+          done
+          if find out -name '*.pem' -o -name 'cms-api-config.php' -o -name 'kullanicilar.json' -o -name '.env*' | grep -q .; then
+            echo "::error::Pakette gizli bilgi içerebilecek dosya var; yükleme yapılmadı."; exit 1
+          fi
+          [ "$(cat out/.yayin-surumu)" = "$HEDEF" ] || { echo "::error::Paket beklenen commit'e ait değil; yükleme yapılmadı."; exit 1; }
+          # İşaret dosyası eşitlemeye dahil edilmez; yükleme eksiksiz bitince ayrıca yazılır.
+          mv out/.yayin-surumu "$RUNNER_TEMP/yayin-surumu"
 
       - name: FTP bilgileri eksik
         if: env.FTP_SERVER == ''
         run: echo "::warning::FTP_SERVER, FTP_USERNAME ve FTP_PASSWORD secret'ları tanımlı değil; site derlendi ama yüklenmedi."
 
-      - name: teknomusavir.com'a yükle
+      # Şifre komut satırına ve günlüğe yazılmaz (yalnızca bu işin geçici klasöründe, 600 izinli).
+      - name: Canlıdaki sürümle karşılaştır
+        id: sira
         if: env.FTP_SERVER != ''
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          HEDEF: ${{ needs.derle.outputs.commit }}
+          GERI_AL: ${{ needs.derle.outputs.geri_al }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf 'machine %s login %s password %s\n' "$FTP_SERVER" "$FTP_USERNAME" "$FTP_PASSWORD" > "$RUNNER_TEMP/netrc"
+          set +e
+          canli=$(curl --silent --show-error --ssl-reqd --netrc-file "$RUNNER_TEMP/netrc" --max-time 60 "ftp://${FTP_SERVER}/.yayin-surumu")
+          kod=$?
+          set -e
+          if [ $kod -eq 78 ]; then
+            echo "Canlıda sürüm işareti yok (ilk yayın); karşılaştırma yapılmadı."
+            echo "yukle=evet" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          [ $kod -eq 0 ] || { echo "::error::Canlı sürüm okunamadı (curl $kod; FTPS sertifikası veya bağlantı). Yükleme yapılmadı."; exit 1; }
+          canli=$(printf '%s' "$canli" | tr -d '[:space:]')
+          [[ "$canli" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Canlıdaki sürüm işareti bozuk; yükleme yapılmadı. Yönetici kontrol etmeli."; exit 1; }
+          # status: identical | ahead (HEDEF daha yeni) | behind (HEDEF daha eski) | diverged
+          durum=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${canli}...${HEDEF}" --jq '.status')
+          echo "Canlı: ${canli:0:7} → yüklenecek: ${HEDEF:0:7} ($durum)"
+          case "$durum" in
+            identical|ahead) echo "yukle=evet" >> "$GITHUB_OUTPUT" ;;
+            behind)
+              if [ "$GERI_AL" = "evet" ]; then
+                echo "::warning::Geri alma: canlıdaki ${canli:0:7} yerine daha eski ${HEDEF:0:7} yükleniyor."
+                echo "yukle=evet" >> "$GITHUB_OUTPUT"
+              else
+                echo "::notice::Canlıda daha yeni bir sürüm (${canli:0:7}) var; bu eski derleme yüklenmedi."
+                echo "yukle=hayir" >> "$GITHUB_OUTPUT"
+              fi ;;
+            *) echo "::error::Canlı sürüm ile yüklenecek sürüm aynı geçmişte değil ($durum); yükleme yapılmadı."; exit 1 ;;
+          esac
+
+      - name: Hostinger'a yükle
+        id: yukle1
+        if: env.FTP_SERVER != '' && steps.sira.outputs.yukle == 'evet'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5 (commit kimliğine sabitlendi)
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          security: loose
+          security: strict
           local-dir: ./out/
           server-dir: ./
+
+      # Yarıda kalan yükleme: eşitleme durum dosyası yalnızca başarıda yazıldığından, ikinci
+      # deneme eksik kalan dosyaları yeniden yükler.
+      - name: Hostinger'a yükle (2. deneme)
+        id: yukle2
+        if: env.FTP_SERVER != '' && steps.sira.outputs.yukle == 'evet' && steps.yukle1.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5 (commit kimliğine sabitlendi)
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: strict
+          local-dir: ./out/
+          server-dir: ./
+
+      - name: Sürüm işaretini güncelle
+        if: env.FTP_SERVER != '' && steps.sira.outputs.yukle == 'evet'
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --ssl-reqd --netrc-file "$RUNNER_TEMP/netrc" --max-time 60 \
+            -T "$RUNNER_TEMP/yayin-surumu" "ftp://${FTP_SERVER}/.yayin-surumu.yeni" \
+            -Q "-RNFR .yayin-surumu.yeni" -Q "-RNTO .yayin-surumu"
+          echo "✓ Canlı sürüm: $(cut -c1-7 "$RUNNER_TEMP/yayin-surumu")"
+
+      - name: Geçici FTP bilgilerini sil
+        if: always()
+        run: rm -f "$RUNNER_TEMP/netrc"
+
+      - name: Yükleme başarısızsa yapılacaklar
+        if: failure()
+        run: |
+          echo "::error::Yükleme tamamlanamadı; site kısmen güncellenmiş olabilir. Bu çalışmada 'Re-run failed jobs' ile yeniden deneyin."
+          echo "::error::Önceki sürüme dönmek için: Run workflow → geri_al = canlıdaki son sağlam commit (YONETIM-PANELI.md → Geri alma)."

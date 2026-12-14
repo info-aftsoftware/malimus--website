@@ -1,0 +1,10 @@
+{
+  "kategoriler": [
+    { "id": "vergi", "ad": "Vergi", "renk": "amber" },
+    { "id": "teknokent", "ad": "Teknokent", "renk": "mavi" },
+    { "id": "ar-ge", "ad": "Ar-Ge", "renk": "zumrut" },
+    { "id": "sgk", "ad": "SGK", "renk": "turkuaz" },
+    { "id": "tubitak", "ad": "TÜBİTAK", "renk": "mor" },
+    { "id": "mevzuat", "ad": "Mevzuat", "renk": "gri" }
+  ]
+}

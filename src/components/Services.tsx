@@ -1,16 +1,11 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import {
-  Rocket,
-  FlaskConical,
-  FileText,
-  Users,
-  Award,
-  Building2,
-  ArrowRight,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, type LucideIcon } from "lucide-react";
+import { CokSatirli, Vurgulu, TireyiKoru } from "@/components/cms/Metin";
+import { ikonBul } from "@/lib/cms-haritalari";
+import { guvenliBaglanti } from "@/lib/icerik-yardimcilari";
+import type { HizmetlerSayfasi } from "@/lib/icerik-turleri";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -23,74 +18,6 @@ interface Service {
   title: string;
   description: string;
 }
-
-// ─── Data ─────────────────────────────────────────────────────────────────────
-
-const SERVICES: Service[] = [
-  {
-    id: 1,
-    icon: Rocket,
-    variant: "navy",
-    title: "Teknokent Danışmanlığı",
-    description:
-      "4691 Sayılı Teknoloji Geliştirme Bölgeleri Kanunu kapsamında firmanızın tüm vergi " +
-      "istisnalarından ve teşviklerden tam anlamıyla yararlanmasını sağlıyoruz. Bölge içi " +
-      "faaliyetlerin doğru muhasebeleştirilmesinden beyanname süreçlerine kadar eksiksiz " +
-      "destek sunuyoruz.",
-  },
-  {
-    id: 2,
-    icon: FlaskConical,
-    variant: "gold",
-    title: "Ar-Ge & Tasarım Merkezi Danışmanlığı",
-    description:
-      "5746 Sayılı Kanun kapsamındaki Ar-Ge ve Tasarım merkezlerinize özel vergi " +
-      "indirimleri, harcama destekleri ve teşvik hesaplamalarını uzman ekibimizle " +
-      "yönetiyoruz. Merkez açılışından kapsamlı raporlamaya kadar tüm süreçlerde " +
-      "yanınızdayız.",
-  },
-  {
-    id: 3,
-    icon: FileText,
-    variant: "navy",
-    title: "Vergi Planlaması & İstisnaları",
-    description:
-      "Kurumlar vergisi istisnası, KDV muafiyeti ve damga vergisi istisnası gibi teknokent " +
-      "firmalarına özel vergi avantajlarını eksiksiz değerlendirmeniz için stratejik vergi " +
-      "planlaması yapıyoruz. Yasal değişiklikleri takip ederek firmanızı daima güncel " +
-      "tutuyoruz.",
-  },
-  {
-    id: 4,
-    icon: Users,
-    variant: "gold",
-    title: "Ar-Ge Bordrosu & SGK Teşvikleri",
-    description:
-      "Ar-Ge personelinin bordrolarında %80-%100 gelir vergisi stopajı muafiyeti ve SGK " +
-      "işveren payı teşviklerinin doğru uygulanmasını sağlıyoruz. Hatalı bordrolama " +
-      "riskini ortadan kaldırarak firmanızı koruyoruz.",
-  },
-  {
-    id: 5,
-    icon: Award,
-    variant: "navy",
-    title: "TÜBİTAK / KOSGEB Proje Desteği",
-    description:
-      "TÜBİTAK ve KOSGEB hibe projelerinizin mali raporlarını mevzuata uygun şekilde " +
-      "hazırlıyor, denetim süreçlerinde yanınızda yer alıyoruz. Proje bütçe yönetiminden " +
-      "harcama belgelerine kadar tam destek sağlıyoruz.",
-  },
-  {
-    id: 6,
-    icon: Building2,
-    variant: "gold",
-    title: "Şirket Kuruluşu & Yapılandırma",
-    description:
-      "Teknokente girecek firmaların kuruluş süreçlerini, bölge içi yapılanma " +
-      "gerekliliklerini ve vergi avantajlarından yararlanmaya başlama adımlarını hızlı ve " +
-      "doğru şekilde yönetiyoruz. Sıfırdan doğru yapıyla başlamanızı sağlıyoruz.",
-  },
-];
 
 // ─── Animation Variants ───────────────────────────────────────────────────────
 
@@ -133,9 +60,11 @@ const cardEntryVariants: Variants = {
 
 interface ServiceCardProps {
   service: Service;
+  linkText: string;
+  linkHref: string;
 }
 
-function ServiceCard({ service }: ServiceCardProps) {
+function ServiceCard({ service, linkText, linkHref }: ServiceCardProps) {
   const Icon = service.icon;
   const isGold = service.variant === "gold";
   const paddedId = String(service.id).padStart(2, "0");
@@ -196,14 +125,14 @@ function ServiceCard({ service }: ServiceCardProps) {
           {service.title}
         </h3>
         <p className="flex-1 text-sm leading-relaxed text-slate-500">
-          {service.description}
+          <TireyiKoru metin={service.description} />
         </p>
       </div>
 
       {/* ── Footer link ── */}
       <div className="border-t border-slate-100 pt-5">
         <a
-          href="/iletisim"
+          href={guvenliBaglanti(linkHref)}
           className={[
             "group/link inline-flex w-fit items-center gap-1.5",
             "rounded text-sm font-semibold text-navy-600",
@@ -213,7 +142,7 @@ function ServiceCard({ service }: ServiceCardProps) {
           ].join(" ")}
           aria-label={`${service.title} hakkında detaylı bilgi alın`}
         >
-          Detaylı Bilgi
+          {linkText}
           <ArrowRight
             size={14}
             strokeWidth={2.25}
@@ -234,10 +163,19 @@ function ServiceCard({ service }: ServiceCardProps) {
  */
 export default function Services({
   headingLevel = "h2",
+  icerik,
 }: {
   headingLevel?: "h1" | "h2";
-} = {}) {
+  icerik: HizmetlerSayfasi;
+}) {
   const Heading = headingLevel === "h1" ? motion.h1 : motion.h2;
+  const services: Service[] = icerik.hizmetler.map((h, i) => ({
+    id: i + 1,
+    icon: ikonBul(h.ikon),
+    variant: h.renk === "gold" ? "gold" : "navy",
+    title: h.baslik,
+    description: h.aciklama,
+  }));
 
   return (
     <section
@@ -284,7 +222,7 @@ export default function Services({
         >
           {/* Gold badge */}
           <motion.div variants={fadeUpVariants}>
-            <span className="badge-gold">Hizmetlerimiz</span>
+            <span className="badge-gold">{icerik.rozet}</span>
           </motion.div>
 
           {/* Ana başlık */}
@@ -293,8 +231,7 @@ export default function Services({
             variants={fadeUpVariants}
             className="section-title mt-5 max-w-3xl text-balance"
           >
-            Teknoloji Firmalarına Özel{" "}
-            <span className="gradient-text">Kapsamlı Mali Çözümler</span>
+            <Vurgulu metin={icerik.baslik} />
           </Heading>
 
           {/* Gold accent divider */}
@@ -307,10 +244,7 @@ export default function Services({
             variants={fadeUpVariants}
             className="section-subtitle mx-auto mt-1 text-center"
           >
-            4691 ve 5746 Sayılı Kanunlar kapsamında teknokent, Ar-Ge ve Tasarım
-            merkezi firmalarına özel; vergi istisnasından SGK teşviklerine, hibe
-            projelerinden şirket yapılandırmasına kadar uçtan uca mali
-            danışmanlık hizmetleri sunuyoruz.
+            <TireyiKoru metin={icerik.aciklama} />
           </motion.p>
         </motion.div>
 
@@ -324,8 +258,13 @@ export default function Services({
           viewport={{ once: true, margin: "-60px" }}
           variants={gridContainerVariants}
         >
-          {SERVICES.map((service) => (
-            <ServiceCard key={service.id} service={service} />
+          {services.map((service) => (
+            <ServiceCard
+              key={service.id}
+              service={service}
+              linkText={icerik.kartButonMetni}
+              linkHref={icerik.kartButonBaglantisi}
+            />
           ))}
         </motion.div>
 
@@ -347,19 +286,20 @@ export default function Services({
           <div className="mb-2 flex w-full max-w-xs items-center gap-4">
             <div className="h-px flex-1 bg-slate-200" />
             <span className="text-xs font-medium uppercase tracking-widest text-slate-400">
-              Hemen Başlayın
+              {icerik.altBolum.ustBaslik}
             </span>
             <div className="h-px flex-1 bg-slate-200" />
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-slate-500">
-            Hangi hizmete ihtiyaç duyduğunuzdan emin değil misiniz?
-            <br />
-            Sizi dinleyip doğru yönlendirmekten memnuniyet duyarız.
+            <CokSatirli metin={icerik.altBolum.metin} />
           </p>
 
-          <a href="/iletisim" className="btn-primary mt-1">
-            Ücretsiz Ön Görüşme Talep Edin
+          <a
+            href={guvenliBaglanti(icerik.altBolum.butonBaglantisi)}
+            className="btn-primary mt-1"
+          >
+            {icerik.altBolum.butonMetni}
             <ArrowRight size={15} aria-hidden />
           </a>
         </motion.div>

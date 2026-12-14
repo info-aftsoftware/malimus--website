@@ -1,0 +1,101 @@
+{
+  "baslik": "TÜBİTAK BİGG Programı: 1.350.000 TL Yatırım ile Girişimi Kuruştur",
+  "slug": "tubitak-bigg-1-350-000-tl-yatirim-mali-disiplin",
+  "ozet": "TÜBİTAK 1812 BİGG Programı, teknolojik girişimcilere %3 hisse karşılığında 1.350.000 TL yatırım desteği sağlar. Program kapsamı, hakemler tarafından aranan 'Sihirli Anahtar Kelimeler', mali yönetim kuralları ve başvuru stratejileri hakkında uzman rehberi.",
+  "kategori": "tubitak",
+  "tarih": "2025-02-05",
+  "yazar": "Saadet Durukan",
+  "okumaSuresi": 11,
+  "etiketler": [
+    "TÜBİTAK BİGG",
+    "1812",
+    "girişim",
+    "yatırım",
+    "mali yönetim"
+  ],
+  "oneCikan": false,
+  "yayinda": true,
+  "kapakRengi": "hardal",
+  "icerik": [
+    {
+      "tur": "paragraf",
+      "metin": "TÜBİTAK BİGG (Birinci Aşama Girişim Geliştirme) Programı 1812, teknolojik girişimcilerin hayallerini gerçeğe dönüştürmek için 1.350.000 TL yatırım desteği sağlamaktadır."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Program Özeti ve Kimler Başvurabilir?"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Yatırım Miktarı: %3 hisse karşılığında 1.350.000 TL",
+        "Temiz Teknoloji Bonus: GCIP kapsamındaki enerji/su verimliliği projelerine 2.250.000 TL'ye kadar ek destek",
+        "Hedef Kitle: Öğrenciler, mezunlar ve henüz şirket ortağı olmayan vizyoner girişimciler",
+        "Son Başvuru Tarihi: 20 Mart 2026"
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Hakemler Tarafından Aranan 'Sihirli Anahtar Kelimeler'"
+    },
+    {
+      "tur": "baslik3",
+      "metin": "1. Teknik Derinlik ve Yenilikçilik"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Özgün Algoritma: Mevcut çözümlerden matematiksel/yapısal farkinizi vurgulayın.",
+        "İthal İkamesi: 'Yurt dışından alınan X ürününü yerli imkanlarla üreteceğiz' - Altın değerindedir!",
+        "Disiplinler Arası Yaklaşım: Projenin yazılım + donanım + temel bilimlerle bağını kurun."
+      ]
+    },
+    {
+      "tur": "baslik3",
+      "metin": "2. Ticarileşme ve Pazar Analizi"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Ölçeklenebilirlik: 'Bu model Türkiye'de değil, küresel pazarda da büyüyebilir.'",
+        "Giriş Bariyeri: 'Rakiplerimizin bizi kopyalaması zordur çünkü [Patent/Know-how] sahibiyiz.'",
+        "MVP (Minimum Uygulanabilir Ürün): 'İlk 6 ayda MVP'yi çıkartıp ilk siparişi almayı hedefliyoruz.'",
+        "Pazar Doğrulama: 'Potansiyel 10 müşteri ile görüştük, 3'ünden niyet mektubu aldık.' (%50 öne çıkarır)"
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Mali ve Operasyonel Gerçekçilik"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Maliyet Etkinlik: Bütçe kalemleri piyasa rayiç bedelleri gözetilerek hazırlanmış olmalıdır.",
+        "Risk Yönetimi: Teknik ve mali riskler öngörülmüş, B planları oluşturulmuştur.",
+        "Nitelikli İstihdam: Yatırım ile X adet yüksek lisans/doktora mezunu Ar-Ge personeli istihdam edilecektir."
+      ]
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "HAKEMLERİN KIRMIZI ÇİZGİSİ: 'Rakibimiz yok' derseniz pazarın olmadığını gösterirsiniz. 'Her şeyi biz yapacağız' derseniz inandırıcılığı kaybedersiniz. Belirsiz bütçe yazarsanız onay alamazsınız.",
+      "stil": "warning"
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Mali Yönetim: Parayı Almak Yetmez, Yönetmek Gerekir"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Yatırımı aldığınız gün, aslında profesyonel bir Mali Yönetim sürecine girmiş olursunuz. TÜBİTAK'ın ortağınız olduğu bu yolda harcamaların şeffaf raporlanması zorunludur."
+    },
+    {
+      "tur": "numarali",
+      "maddeler": [
+        "Şirketleşme: Mükemmeliyet mührü sonrası hızla şirket kurulumu",
+        "Mali Müşavir Seçimi: SMMM/YMM seçimi ve anlaşması",
+        "Harcama Disiplini: Her kuruşun fatura ve banka dekontu ile eşleşmesi",
+        "AGY 500 Formları: Günlük harcama kayıtları"
+      ]
+    }
+  ]
+}

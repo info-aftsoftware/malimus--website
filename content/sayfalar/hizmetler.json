@@ -1,0 +1,57 @@
+{
+  "rozet": "Hizmetlerimiz",
+  "baslik": "Teknoloji Firmalarına Özel [[Kapsamlı Mali Çözümler]]",
+  "aciklama": "4691 ve 5746 Sayılı Kanunlar kapsamında teknokent, Ar-Ge ve Tasarım merkezi firmalarına özel; vergi istisnasından SGK teşviklerine, hibe projelerinden şirket yapılandırmasına kadar uçtan uca mali danışmanlık hizmetleri sunuyoruz.",
+  "kartButonMetni": "Detaylı Bilgi",
+  "kartButonBaglantisi": "/iletisim",
+  "hizmetler": [
+    {
+      "baslik": "Teknokent Danışmanlığı",
+      "kisaAd": "Teknokent Danışmanlığı",
+      "aciklama": "4691 Sayılı Teknoloji Geliştirme Bölgeleri Kanunu kapsamında firmanızın tüm vergi istisnalarından ve teşviklerden tam anlamıyla yararlanmasını sağlıyoruz. Bölge içi faaliyetlerin doğru muhasebeleştirilmesinden beyanname süreçlerine kadar eksiksiz destek sunuyoruz.",
+      "ikon": "Rocket",
+      "renk": "navy"
+    },
+    {
+      "baslik": "Ar-Ge & Tasarım Merkezi Danışmanlığı",
+      "kisaAd": "Ar-Ge Merkezi Danışmanlığı",
+      "aciklama": "5746 Sayılı Kanun kapsamındaki Ar-Ge ve Tasarım merkezlerinize özel vergi indirimleri, harcama destekleri ve teşvik hesaplamalarını uzman ekibimizle yönetiyoruz. Merkez açılışından kapsamlı raporlamaya kadar tüm süreçlerde yanınızdayız.",
+      "ikon": "FlaskConical",
+      "renk": "gold"
+    },
+    {
+      "baslik": "Vergi Planlaması & İstisnaları",
+      "kisaAd": "Vergi Planlaması",
+      "aciklama": "Kurumlar vergisi istisnası, KDV muafiyeti ve damga vergisi istisnası gibi teknokent firmalarına özel vergi avantajlarını eksiksiz değerlendirmeniz için stratejik vergi planlaması yapıyoruz. Yasal değişiklikleri takip ederek firmanızı daima güncel tutuyoruz.",
+      "ikon": "FileText",
+      "renk": "navy"
+    },
+    {
+      "baslik": "Ar-Ge Bordrosu & SGK Teşvikleri",
+      "kisaAd": "Bordrolama & SGK",
+      "aciklama": "Ar-Ge personelinin bordrolarında %80-%100 gelir vergisi stopajı muafiyeti ve SGK işveren payı teşviklerinin doğru uygulanmasını sağlıyoruz. Hatalı bordrolama riskini ortadan kaldırarak firmanızı koruyoruz.",
+      "ikon": "Users",
+      "renk": "gold"
+    },
+    {
+      "baslik": "TÜBİTAK / KOSGEB Proje Desteği",
+      "kisaAd": "TÜBİTAK Danışmanlığı",
+      "aciklama": "TÜBİTAK ve KOSGEB hibe projelerinizin mali raporlarını mevzuata uygun şekilde hazırlıyor, denetim süreçlerinde yanınızda yer alıyoruz. Proje bütçe yönetiminden harcama belgelerine kadar tam destek sağlıyoruz.",
+      "ikon": "Award",
+      "renk": "navy"
+    },
+    {
+      "baslik": "Şirket Kuruluşu & Yapılandırma",
+      "kisaAd": "Şirket Kuruluşu",
+      "aciklama": "Teknokente girecek firmaların kuruluş süreçlerini, bölge içi yapılanma gerekliliklerini ve vergi avantajlarından yararlanmaya başlama adımlarını hızlı ve doğru şekilde yönetiyoruz. Sıfırdan doğru yapıyla başlamanızı sağlıyoruz.",
+      "ikon": "Building2",
+      "renk": "gold"
+    }
+  ],
+  "altBolum": {
+    "ustBaslik": "Hemen Başlayın",
+    "metin": "Hangi hizmete ihtiyaç duyduğunuzdan emin değil misiniz?\nSizi dinleyip doğru yönlendirmekten memnuniyet duyarız.",
+    "butonMetni": "Ücretsiz Ön Görüşme Talep Edin",
+    "butonBaglantisi": "/iletisim"
+  }
+}

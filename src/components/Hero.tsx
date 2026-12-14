@@ -2,6 +2,9 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "@phosphor-icons/react";
+import { Vurgulu, TireyiKoru } from "@/components/cms/Metin";
+import { guvenliBaglanti } from "@/lib/icerik-yardimcilari";
+import type { AnaSayfa, Istatistik } from "@/lib/icerik-turleri";
 
 /* ─── Animation ──────────────────────────────────────────── */
 
@@ -16,21 +19,22 @@ const fadeUp = {
   }),
 };
 
-/* ─── Data ───────────────────────────────────────────────── */
+/* ─── Types ──────────────────────────────────────────────── */
 
-const trustItems = ["4691 Sayılı Kanun", "5746 Sayılı Kanun", "TÜRMOB Üyesi"];
-
-const stats = [
-  { value: "23", label: "Yıl Deneyim" },
-  { value: "50+", label: "Teknokent Firması" },
-  { value: "4M₺+", label: "Sağlanan Vergi Tasarrufu" },
-];
+export interface HeroPortresi {
+  foto: string;
+  ad: string;
+  unvanOneki?: string;
+  unvan: string;
+  oran?: string;
+}
 
 /* ─── Sub-components ─────────────────────────────────────── */
 
 function Portrait({
   src,
   name,
+  prefix,
   title,
   zoom = 1,
   shiftY = 0,
@@ -38,6 +42,8 @@ function Portrait({
 }: {
   src: string;
   name: string;
+  /** İsmin önündeki unvan kısaltması (ör. "SMMM"). */
+  prefix?: string;
   title: string;
   /** Çerçeveyi değiştirmeden fotoğrafı yakınlaştırır (1 = yakınlaştırma yok). */
   zoom?: number;
@@ -68,7 +74,7 @@ function Portrait({
       </div>
       <figcaption className="mt-3 border-l-2 border-gold-500 pl-3">
         <p className="text-[13px] text-navy-900 sm:text-[15px]">
-          SMMM {name}
+          {prefix ? `${prefix} ${name}` : name}
         </p>
         <p className="mt-0.5 text-[11px] text-slate-500 sm:text-[13px]">
           {title}
@@ -80,7 +86,15 @@ function Portrait({
 
 /* ─── Component ──────────────────────────────────────────── */
 
-export default function Hero() {
+export default function Hero({
+  icerik,
+  istatistikler,
+  portreler,
+}: {
+  icerik: AnaSayfa;
+  istatistikler: Istatistik[];
+  portreler: HeroPortresi[];
+}) {
   const reduce = useReducedMotion();
   const initial = reduce ? "visible" : "hidden";
 
@@ -98,8 +112,7 @@ export default function Hero() {
               className="max-w-[20ch] font-semibold leading-[1.12] tracking-tight text-navy-900 text-balance"
               style={{ fontSize: "clamp(2rem, 4.4vw, 3.25rem)" }}
             >
-              Teknokent ve <span className="whitespace-nowrap">Ar-Ge</span>{" "}
-              firmalarının güvenilir mali danışmanı
+              <Vurgulu metin={icerik.baslik} kelimeSonuKirilmasin />
             </motion.h1>
 
             <motion.p
@@ -109,9 +122,7 @@ export default function Hero() {
               custom={0.1}
               className="mt-6 max-w-[52ch] text-base leading-relaxed text-slate-600 sm:text-lg"
             >
-              Teknoloji Geliştirme Bölgelerindeki ve Ar-Ge Merkezlerindeki
-              firmalara özel vergi teşvikleri, SGK avantajları ve kapsamlı
-              mali danışmanlık hizmetleri sunuyoruz.
+              <TireyiKoru metin={icerik.aciklama} />
             </motion.p>
 
             <motion.div
@@ -122,10 +133,10 @@ export default function Hero() {
               className="mt-9 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:justify-start"
             >
               <a
-                href="/iletisim"
+                href={guvenliBaglanti(icerik.birincilButon.baglanti)}
                 className="group inline-flex items-center justify-center gap-2 rounded-md bg-navy-700 px-6 py-3.5 text-sm text-white transition-colors duration-200 hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 active:translate-y-px sm:text-[15px]"
               >
-                Ücretsiz Danışma Al
+                {icerik.birincilButon.metin}
                 <ArrowRight
                   size={16}
                   aria-hidden
@@ -133,10 +144,10 @@ export default function Hero() {
                 />
               </a>
               <a
-                href="/hizmetler"
+                href={guvenliBaglanti(icerik.ikincilButon.baglanti)}
                 className="inline-flex items-center justify-center rounded-md border border-slate-300 px-6 py-3.5 text-sm text-navy-800 transition-colors duration-200 hover:border-navy-700 hover:text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 active:translate-y-px sm:text-[15px]"
               >
-                Hizmetlerimiz
+                {icerik.ikincilButon.metin}
               </a>
             </motion.div>
 
@@ -147,8 +158,8 @@ export default function Hero() {
               custom={0.3}
               className="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-slate-500 lg:justify-start"
             >
-              {trustItems.map((item, i) => (
-                <li key={item} className="flex items-center gap-5">
+              {icerik.guvenRozetleri.map((item, i) => (
+                <li key={`${item}-${i}`} className="flex items-center gap-5">
                   {i > 0 && (
                     <span aria-hidden className="h-3.5 w-px bg-slate-300" />
                   )}
@@ -167,18 +178,16 @@ export default function Hero() {
             className="lg:col-span-6"
           >
             <div className="mx-auto grid w-full max-w-[600px] grid-cols-[1.4fr_1fr] items-end gap-4 sm:gap-6 lg:mr-0">
-              <Portrait
-                src="/saadet-durukan-2026.jpg"
-                name="Saadet DURUKAN"
-                title="Kurucu & Yönetici ORTAK"
-                aspect="1 / 1"
-              />
-              <Portrait
-                src="/kemal-kokden.webp"
-                name="Kemal KÖKDEN"
-                title="Kurucu ORTAK"
-                aspect="1200 / 1700"
-              />
+              {portreler.map((p) => (
+                <Portrait
+                  key={p.ad}
+                  src={p.foto}
+                  name={p.ad}
+                  prefix={p.unvanOneki}
+                  title={p.unvan}
+                  aspect={p.oran || "1 / 1"}
+                />
+              ))}
             </div>
           </motion.div>
         </div>
@@ -187,17 +196,25 @@ export default function Hero() {
       {/* ════════ İstatistik şeridi ════════ */}
       <div className="border-t border-slate-200">
         <div className="section-container">
-          <dl className="grid grid-cols-3 divide-x divide-slate-200">
-            {stats.map((stat) => (
+          <dl
+            className={`grid ${
+              istatistikler.length === 2
+                ? "grid-cols-2"
+                : istatistikler.length >= 4
+                  ? "grid-cols-4"
+                  : "grid-cols-3"
+            } divide-x divide-slate-200`}
+          >
+            {istatistikler.map((stat) => (
               <div
-                key={stat.label}
+                key={`${stat.deger}-${stat.anaSayfaEtiketi}`}
                 className="flex flex-col items-center px-2 py-7 text-center sm:py-9"
               >
                 <dt className="order-2 mt-1.5 text-xs text-slate-500 sm:text-sm">
-                  {stat.label}
+                  {stat.anaSayfaEtiketi}
                 </dt>
                 <dd className="order-1 text-2xl font-semibold tracking-tight text-navy-800 sm:text-4xl">
-                  {stat.value}
+                  {stat.deger}
                 </dd>
               </div>
             ))}

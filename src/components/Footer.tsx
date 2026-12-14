@@ -1,31 +1,13 @@
 import Image from "next/image";
+import { TireyiKoru } from "@/components/cms/Metin";
 import Link from "next/link";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
-
-/* ─── Constants ──────────────────────────────────────────────────────────── */
-
-const PHONE_DISPLAY = "0 533 613 3485";
-const PHONE_HREF = "tel:05336133485";
-const WHATSAPP_HREF = "https://wa.me/905336133485";
-const EMAIL = "info@teknomusavir.com";
-
-const SERVICES = [
-  { label: "Teknokent Danışmanlığı", href: "/hizmetler" },
-  { label: "Ar-Ge Merkezi Danışmanlığı", href: "/hizmetler" },
-  { label: "Vergi Planlaması", href: "/hizmetler" },
-  { label: "Bordrolama & SGK", href: "/hizmetler" },
-  { label: "TÜBİTAK Danışmanlığı", href: "/hizmetler" },
-  { label: "Şirket Kuruluşu", href: "/hizmetler" },
-] as const;
-
-const LEGISLATION = [
-  { label: "4691 Sayılı Kanun", href: "/mevzuat" },
-  { label: "5746 Sayılı Kanun", href: "/mevzuat" },
-  { label: "SGK Teşvikleri", href: "/mevzuat" },
-  { label: "KDV İstisnası", href: "/mevzuat" },
-  { label: "Damga Vergisi", href: "/mevzuat" },
-  { label: "KOSGEB Destekleri", href: "/mevzuat" },
-] as const;
+import { guvenliBaglanti } from "@/lib/icerik-yardimcilari";
+import type {
+  GenelAyarlar,
+  IletisimBilgileri,
+  MenuAyarlari,
+} from "@/lib/icerik-turleri";
 
 /* ─── Reusable column link ───────────────────────────────────────────────── */
 
@@ -68,8 +50,24 @@ function ColHeading({ children }: { children: React.ReactNode }) {
 
 /* ─── Footer Component ───────────────────────────────────────────────────── */
 
-export default function Footer() {
+export interface FooterProps {
+  genel: GenelAyarlar;
+  iletisim: IletisimBilgileri;
+  altBilgi: MenuAyarlari["altBilgi"];
+  hizmetBaglantilari: { etiket: string; baglanti: string }[];
+}
+
+export default function Footer({
+  genel,
+  iletisim,
+  altBilgi,
+  hizmetBaglantilari,
+}: FooterProps) {
   const year = new Date().getFullYear();
+  const PHONE_DISPLAY = iletisim.telefon;
+  const PHONE_HREF = iletisim.telefonBaglantisi;
+  const WHATSAPP_HREF = iletisim.whatsappBaglantisi;
+  const EMAIL = iletisim.eposta;
 
   return (
     <footer className="relative overflow-hidden bg-navy-gradient">
@@ -104,26 +102,25 @@ export default function Footer() {
             {/* Logo lockup */}
             <Link href="/" className="inline-flex items-center group">
               <Image
-                src="/logo.png"
-                alt="ARGE TEKNOMÜŞAVİR Mali Müşavirlik Logo"
+                src={genel.logo}
+                alt={genel.logoAciklamasi}
                 width={280}
                 height={140}
                 className="flex-shrink-0 h-12 w-auto"
               />
               <span className="ml-3 flex flex-col leading-tight">
                 <span className="text-[15px] font-extrabold tracking-tight text-white">
-                  ARGE TEKNOMÜŞAVİR
+                  {genel.markaAdi}
                 </span>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
-                  Mali Müşavirlik
+                  {genel.markaAltBasligi}
                 </span>
               </span>
             </Link>
 
             {/* Brand description */}
             <p className="text-white/55 text-sm leading-relaxed max-w-xs">
-              4691 ve 5746 Sayılı Kanunlar kapsamında teknoloji firmalarına
-              uzman mali müşavirlik hizmetleri.
+              <TireyiKoru metin={altBilgi.aciklama} />
             </p>
 
             {/* TÜRMOB badge */}
@@ -134,18 +131,18 @@ export default function Footer() {
             >
               <span className="w-1.5 h-1.5 rounded-full bg-gold-500 flex-shrink-0" />
               <span className="text-gold-400 text-xs font-semibold tracking-wide">
-                TÜRMOB Üyesi
+                {genel.uyelikRozeti}
               </span>
             </div>
           </div>
 
           {/* ── Column 2 – Hizmetler ──────────────────────────────────────── */}
           <div>
-            <ColHeading>Hizmetler</ColHeading>
+            <ColHeading>{altBilgi.hizmetlerBasligi}</ColHeading>
             <ul className="space-y-2.5">
-              {SERVICES.map((s) => (
-                <FooterLink key={s.label} href={s.href}>
-                  {s.label}
+              {hizmetBaglantilari.map((s, i) => (
+                <FooterLink key={`${s.etiket}-${i}`} href={guvenliBaglanti(s.baglanti)}>
+                  {s.etiket}
                 </FooterLink>
               ))}
             </ul>
@@ -153,11 +150,11 @@ export default function Footer() {
 
           {/* ── Column 3 – Mevzuat ────────────────────────────────────────── */}
           <div>
-            <ColHeading>Mevzuat</ColHeading>
+            <ColHeading>{altBilgi.mevzuatBasligi}</ColHeading>
             <ul className="space-y-2.5">
-              {LEGISLATION.map((l) => (
-                <FooterLink key={l.label} href={l.href}>
-                  {l.label}
+              {altBilgi.mevzuatBaglantilari.map((l, i) => (
+                <FooterLink key={`${l.etiket}-${i}`} href={guvenliBaglanti(l.baglanti)}>
+                  {l.etiket}
                 </FooterLink>
               ))}
             </ul>
@@ -165,7 +162,7 @@ export default function Footer() {
 
           {/* ── Column 4 – İletişim ───────────────────────────────────────── */}
           <div>
-            <ColHeading>İletişim</ColHeading>
+            <ColHeading>{altBilgi.iletisimBasligi}</ColHeading>
 
             <ul className="space-y-4">
               {/* Phone */}
@@ -210,17 +207,17 @@ export default function Footer() {
                   strokeWidth={2}
                 />
                 <span className="text-sm text-white/55 leading-relaxed">
-                  The Meidan Plaza, Kızıltoprak Mah. Aspendos Bulvarı No:15B,
+                  {iletisim.adresSatir1}
                   <br />
-                  Kat:2 Daire:21, Muratpaşa / Antalya
+                  {iletisim.adresSatir2}
                   <br />
                   <a
-                    href="https://www.google.com/maps/dir/?api=1&destination=The%20Meidan%20Plaza%2C%20K%C4%B1z%C4%B1ltoprak%20Mah.%20Aspendos%20Bulvar%C4%B1%20No%3A15B%2C%20Muratpa%C5%9Fa%2C%20Antalya"
+                    href={iletisim.yolTarifiBaglantisi}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-gold-500 hover:text-gold-400 transition-colors"
                   >
-                    Yol tarifi al →
+                    {altBilgi.yolTarifiMetni}
                   </a>
                 </span>
               </li>
@@ -238,7 +235,7 @@ export default function Footer() {
                          transition-all duration-200 hover:-translate-y-0.5"
             >
               <MessageCircle className="w-4 h-4" strokeWidth={2} />
-              WhatsApp&apos;tan Yaz
+              {altBilgi.whatsappButonu}
             </a>
           </div>
         </div>
@@ -252,7 +249,7 @@ export default function Footer() {
         >
           <div className="flex flex-col gap-1.5 text-center sm:text-left">
             <p className="text-white/70 text-sm">
-              {`© ${year} ARGE TEKNOMÜŞAVİR S.M. Mali Müşavirlik Ltd. Şti. Tüm hakları saklıdır.`}
+              {`© ${year} ${genel.ticariUnvan} ${altBilgi.telifMetni}`}
             </p>
             <p className="text-white/70 text-sm">
               Bu web sitesi{" "}
@@ -263,7 +260,7 @@ export default function Footer() {
             </p>
           </div>
           <p className="text-white/70 text-sm text-center sm:text-right">
-            TÜRMOB Üyesi
+            {genel.uyelikRozeti}
           </p>
         </div>
       </div>

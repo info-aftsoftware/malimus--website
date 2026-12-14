@@ -1,0 +1,81 @@
+{
+  "baslik": "2026 Kurumlar Vergisi Beyanı: 7524 Sayılı Kanun ve Asgari Vergi Uyumu",
+  "slug": "2026-kurumlar-vergisi-yeni-duzenlemeler",
+  "ozet": "2026 kurumlar vergisi beyannamesinde en kapsamlı değişiklik Yurt İçi Asgari Kurumlar Vergisi (YAKV) uygulamasıdır. Kurumların ne kadar istisna ve indirim alırsa alsın, vergileri matrahın %10'unun altına düşemeyecektir. Yatırım teşvikleri, binek araç giderleri ve uyumlu mükellef indirimi hakkında detaylı rehber.",
+  "kategori": "vergi",
+  "tarih": "2025-02-15",
+  "yazar": "Saadet Durukan",
+  "okumaSuresi": 10,
+  "etiketler": [
+    "kurumlar vergisi",
+    "7524",
+    "asgari vergi",
+    "2026",
+    "beyan"
+  ],
+  "oneCikan": false,
+  "yayinda": true,
+  "kapakRengi": "mavi-cividi",
+  "icerik": [
+    {
+      "tur": "paragraf",
+      "metin": "2026 yılı kurumlar vergisi beyanname dönemi (2025 hesap dönemi kazançları için), vergi mevzuatımızda son yıllarda yapılan en kapsamlı değişikliklerin (7524 sayılı Kanun vb.) sahaya indiği kritik bir dönemdir."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Yurt İçi Asgari Kurumlar Vergisi (YAKV) - En Önemli Değişiklik"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "2026 yılının en önemli değişikliği, kurumların çok sayıda istisna ve indirimden yararlansa dahi ödeyecekleri verginin belli bir sınırın altına düşemeyecek olmasıdır."
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "ASGARI VERGİ KURALI: Hesaplanan kurumlar vergisi, indirim ve istisnalar düşülmeden önceki kurum kazancının (Ticari Bilanço Karı + KKEG) %10'undan az olamaz. Yeni kurulan şirketler ilk 3 yıl muaftır.",
+      "stil": "info"
+    },
+    {
+      "tur": "baslik2",
+      "metin": "2026 Kurumlar Vergisi Oranları"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Genel Oran: %25",
+        "Finans Kuruluşları (Bankalar vb.): %30",
+        "İhracat Yapan Kurumlar: %20 (5 puan indirimli)",
+        "İmalatçılar (Sanayi Sicil Belgeli): %24 (1 puan indirimli)",
+        "Yap-İşlet-Devret ve KÖİ Projeleri: %30"
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Binek Otomobillere İlişkin Gider Sınırları"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "2026 yılı sınırları güncellenmiştir:"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Aylık Kira Üst Sınırı: 46.000 TL",
+        "Amortisman Gider Sınırı: 1.200.000 TL (KDV+ÖTV dahil)",
+        "Gider Yazılabilen Pay: Araç giderlerinin sadece %70'i gider yazılabilir, %30'u KKEG olarak kaydedilmelidir."
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Uyumlu Mükellef İndirimi"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Beyannamesini zamanında veren ve borcu olmayan mükellefler için uygulanan %5 vergi indirimi sınırı 2026 yılı için 12.000.000 TL'ye yükseltilmiştir. Bu limitteki kurumlar tam %5 indirimden yararlanabilirler."
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "Beyanname Verme Süresi: 1 Nisan 2026 – 30 Nisan 2026. Özel bir uzatma gelmediği sürece bu tarihte bitiş yapılır.",
+      "stil": "tip"
+    }
+  ]
+}

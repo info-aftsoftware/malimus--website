@@ -9,105 +9,41 @@ import {
   PlayCircle,
   ExternalLink,
 } from "lucide-react";
-import { makaleler, type KategoriType } from "@/data/makaleler";
 import VideoEmbed from "@/components/VideoEmbed";
+import MakaleFiltresi from "@/components/MakaleFiltresi";
+import { Vurgulu, TireyiKoru } from "@/components/cms/Metin";
+import { kapakSinifi, kategoriStili } from "@/lib/cms-haritalari";
+import {
+  kategoriler,
+  kullanilanKategoriler,
+  makaleler as tumMakaleler,
+  makalelerSayfasi,
+  oneCikanMakale,
+  videolar,
+} from "@/lib/icerik";
+import { guvenliBaglanti } from "@/lib/icerik-yardimcilari";
+import { sayfaMetadata } from "@/lib/sayfa-seo";
 
-/* ── SEO ──────────────────────────────────────────────────────────────────── */
-export const metadata: Metadata = {
-  title: "Makaleler",
-  description:
-    "Teknopark, teknokent, TEKMER, Ar-Ge ve tasarım merkezi firmaları için vergi teşvikleri, hibe ve destek programları, mevzuat değişiklikleri ve mali danışmanlık konularında uzman makaleler.",
-  keywords: [
-    "teknopark makaleler",
-    "teknokent makaleler",
-    "tekmer makaleler",
-    "ar-ge vergi teşviki rehber",
-    "hibe rehberi",
-    "destek programları",
-    "tübitak destekleri",
-    "kosgeb destekleri",
-    "ipard destekleri",
-    "tarım destekleri",
-    "4691 sayılı kanun",
-    "5746 sayılı kanun",
-    "kurumlar vergisi istisnası",
-    "sgk prim desteği",
-  ],
-  alternates: { canonical: "/makaleler" },
-};
-
-/* ── Öne çıkan konferans kaydı ────────────────────────────────────────── */
-const KONFERANS = {
-  id: "wgb6Ok0UjFk",
-  baslik:
-    "Ar-Ge’den Satışa: Teknokent’te Ticarileşme ve Teşvik Yönetimi Eğitimi",
-  kurum: "FIRAT TGB",
-  aciklama:
-    "Teknokent bünyesinde ticarileşme süreçleri ve teşvik yönetiminin uygulamalı olarak ele alındığı konferans kaydı.",
-};
-
-/* ── Constants ────────────────────────────────────────────────────────────── */
-const KATEGORILER: KategoriType[] = [
-  "Vergi",
-  "Teknokent",
-  "Ar-Ge",
-  "SGK",
-  "TÜBİTAK",
-  "Mevzuat",
-];
-
-const BADGE_STYLES: Record<
-  KategoriType,
-  { badge: string; dot: string; bar: string }
-> = {
-  Vergi: {
-    badge: "bg-amber-50 text-amber-700 border-amber-200",
-    dot: "bg-amber-500",
-    bar: "from-amber-500 to-orange-400",
-  },
-  Teknokent: {
-    badge: "bg-blue-50 text-blue-700 border-blue-200",
-    dot: "bg-blue-500",
-    bar: "from-blue-700 to-blue-500",
-  },
-  "Ar-Ge": {
-    badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    dot: "bg-emerald-500",
-    bar: "from-emerald-600 to-teal-500",
-  },
-  SGK: {
-    badge: "bg-teal-50 text-teal-700 border-teal-200",
-    dot: "bg-teal-500",
-    bar: "from-teal-600 to-cyan-500",
-  },
-  TÜBİTAK: {
-    badge: "bg-purple-50 text-purple-700 border-purple-200",
-    dot: "bg-purple-500",
-    bar: "from-purple-600 to-indigo-500",
-  },
-  Mevzuat: {
-    badge: "bg-slate-100 text-slate-600 border-slate-200",
-    dot: "bg-slate-400",
-    bar: "from-slate-500 to-slate-400",
-  },
-};
+/* ── SEO (Panel → Ayarlar → SEO) ─────────────────────────────────────────── */
+export function generateMetadata(): Metadata {
+  return sayfaMetadata("makaleler", "/makaleler");
+}
 
 /* ════════════════════════════════════════════════════════════════════════════
    PAGE
 ════════════════════════════════════════════════════════════════════════════ */
 export default function MakalelerPage() {
-  const activeKategori: KategoriType | undefined = undefined;
+  const makaleler = tumMakaleler();
+  const sayfa = makalelerSayfasi();
+  const kategoriListesi = kategoriler();
+  /* Yalnızca en az bir makalesi olan kategoriler ziyaretçiye gösterilir. */
+  const KATEGORILER = kullanilanKategoriler();
+  const videoListesi = videolar();
+  const KONFERANS = videoListesi[0];
+  const digerVideolar = videoListesi.slice(1);
 
-  /* ── Filtering ── */
-  const filtered = makaleler;
-
-  /* Featured only when no filter is active */
-  const featuredMakale = !activeKategori
-    ? makaleler.find((m) => m.featured)
-    : undefined;
-  const gridMakaleler = featuredMakale
-    ? filtered.filter((m) => m.slug !== featuredMakale.slug)
-    : filtered;
+  /* Öne çıkan makale yalnızca filtre seçili değilken gösterilir (MakaleFiltresi). */
+  const featuredMakale = oneCikanMakale();
 
   return (
     <div className="bg-slate-50 min-h-screen">
@@ -132,19 +68,17 @@ export default function MakalelerPage() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-400/30 mb-6">
               <BookOpen className="w-3.5 h-3.5 text-gold-600" strokeWidth={2} />
               <span className="text-gold-700 text-xs font-bold tracking-widest uppercase">
-                Makaleler
+                {sayfa.rozet}
               </span>
             </div>
 
             {/* H1 */}
             <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 leading-tight tracking-tight text-balance">
-              Teknokent &amp; Ar-Ge Dünyasından{" "}
-              <span className="gradient-text">Güncel Bilgiler</span>
+              <Vurgulu metin={sayfa.baslik} />
             </h1>
 
             <p className="mt-5 text-lg text-slate-500 leading-relaxed max-w-2xl mx-auto">
-              4691 ve 5746 sayılı kanunlar kapsamındaki vergi teşvikleri, SGK
-              avantajları ve TÜBİTAK süreçlerine dair uzman rehberler.
+              <TireyiKoru metin={sayfa.aciklama} />
             </p>
 
             {/* Quick stats */}
@@ -152,7 +86,7 @@ export default function MakalelerPage() {
               {[
                 { value: makaleler.length, label: "Makale" },
                 { value: KATEGORILER.length, label: "Konu Alanı" },
-                { value: 1, label: "Konferans" },
+                { value: videoListesi.length, label: "Konferans" },
               ].map(({ value, label }) => (
                 <div key={label} className="text-center">
                   <p className="text-3xl font-bold text-navy-700">{value}</p>
@@ -166,77 +100,93 @@ export default function MakalelerPage() {
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════════════════════════
-          CATEGORY FILTER BAR
-      ════════════════════════════════════════════════════════════════ */}
-      <div className="bg-white border-b border-slate-100 shadow-sm sticky top-0 z-20">
-        <div className="section-container">
-          <div className="flex items-center gap-2 py-3.5 overflow-x-auto scrollbar-none">
-            {/* All */}
+      <MakaleFiltresi
+        kategoriler={KATEGORILER.map((k) => ({
+          id: k.id,
+          ad: k.ad,
+          sayi: k.sayi,
+          nokta: kategoriStili(k.id, kategoriListesi).dot,
+        }))}
+        toplam={makaleler.length}
+        oneCikanSlug={featuredMakale?.slug}
+        kartlar={makaleler.map((makale) => {
+          const s = kategoriStili(makale.kategoriId, kategoriListesi);
+          return {
+            slug: makale.slug,
+            kategoriId: makale.kategoriId,
+            kart: (
             <Link
-              href="/makaleler"
-              className={`flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
-                !activeKategori
-                  ? "bg-navy-700 text-white border-navy-700 shadow-button"
-                  : "bg-white text-slate-500 border-slate-200 hover:border-slate-300 hover:text-slate-700 hover:bg-slate-50"
-              }`}
+              key={makale.slug}
+              href={`/makaleler/${makale.slug}`}
+              className="group bg-white rounded-2xl border border-slate-100 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden"
             >
-              Tümü
-              <span
-                className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
-                  !activeKategori
-                    ? "bg-white/20 text-white"
-                    : "bg-slate-100 text-slate-500"
-                }`}
-              >
-                {makaleler.length}
-              </span>
-            </Link>
+              {/* Gradient top bar */}
+              <div
+                className={`h-1.5 bg-gradient-to-r ${s.bar} flex-shrink-0`}
+              />
 
-            {/* Category links */}
-            {KATEGORILER.map((k) => {
-              const count = makaleler.filter((m) => m.kategori === k).length;
-              const isActive = activeKategori === k;
-              return (
-                <Link
-                  key={k}
-                  href={`/makaleler?kategori=${encodeURIComponent(k)}`}
-                  className={`flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
-                    isActive
-                      ? "bg-navy-700 text-white border-navy-700 shadow-button"
-                      : "bg-white text-slate-500 border-slate-200 hover:border-slate-300 hover:text-slate-700 hover:bg-slate-50"
-                  }`}
+              <div className="flex flex-col flex-1 p-6">
+                {/* Category badge */}
+                <span
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border w-fit ${s.badge}`}
                 >
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                      isActive ? "bg-gold-300" : BADGE_STYLES[k].dot
-                    }`}
-                  />
-                  {k}
-                  <span
-                    className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
-                      isActive
-                        ? "bg-white/20 text-white"
-                        : "bg-slate-100 text-slate-500"
-                    }`}
-                  >
-                    {count}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+                  <span className={`w-1 h-1 rounded-full ${s.dot}`} />
+                  {makale.kategori}
+                </span>
 
-      {/* ════════════════════════════════════════════════════════════════
-          MAIN CONTENT
-      ════════════════════════════════════════════════════════════════ */}
-      <div className="section-container py-12 lg:py-16">
-        {/* ── FEATURED ARTICLE + VIDEO ─────────────────────────────── */}
-        {featuredMakale && (
+                {/* Title */}
+                <h2 className="mt-3 text-base font-bold text-slate-900 group-hover:text-navy-700 transition-colors leading-snug line-clamp-2">
+                  {makale.baslik}
+                </h2>
+
+                {/* Excerpt */}
+                <p className="mt-2.5 text-sm text-slate-500 leading-relaxed line-clamp-2 flex-1">
+                  <TireyiKoru metin={makale.ozet} />
+                </p>
+
+                {/* Tags */}
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
+                  {makale.etiketler.slice(0, 2).map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-xs px-2 py-0.5 rounded-md bg-slate-50 text-slate-400 border border-slate-100"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Divider + meta row */}
+                <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <div className="flex items-center gap-3 text-xs text-slate-400">
+                    <span className="flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5" strokeWidth={1.8} />
+                      {makale.tarih}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" strokeWidth={1.8} />
+                      {makale.okumaSuresi} dk
+                    </span>
+                  </div>
+
+                  <span className="flex items-center gap-1 text-sm font-semibold text-navy-600 group-hover:text-navy-800 transition-colors">
+                    Devamını Oku
+                    <ArrowRight
+                      className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
+                      strokeWidth={2.5}
+                    />
+                  </span>
+                </div>
+              </div>
+            </Link>
+            ),
+          };
+        })}
+        oneCikanBolum={
+          featuredMakale && (
           <div className="mb-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* ── KONFERANS KAYDI (sol · baskın kart) ─────────────── */}
+            {KONFERANS && (
             <aside className="lg:col-span-6">
               <div className="relative h-full">
                 {/* Altın hale */}
@@ -258,7 +208,7 @@ export default function MakalelerPage() {
                           strokeWidth={2.4}
                         />
                         <span className="text-white text-xs font-bold tracking-widest uppercase">
-                          Konferans
+                          {KONFERANS.etiket || "Konferans"}
                         </span>
                       </span>
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-white/15 bg-white/10 text-white/70">
@@ -270,9 +220,9 @@ export default function MakalelerPage() {
                     {/* Oynatıcı */}
                     <div className="mt-5">
                       <VideoEmbed
-                        videoId={KONFERANS.id}
+                        videoId={KONFERANS.videoId}
                         title={KONFERANS.baslik}
-                        etiket="Konferans"
+                        etiket={KONFERANS.etiket || "Konferans"}
                         showTitle={false}
                       />
                     </div>
@@ -284,7 +234,7 @@ export default function MakalelerPage() {
 
                     {/* Açıklama */}
                     <p className="mt-2.5 flex-1 text-sm text-white/60 leading-relaxed">
-                      {KONFERANS.aciklama}
+                      <TireyiKoru metin={KONFERANS.aciklama ?? ""} />
                     </p>
 
                     {/* Alt satır */}
@@ -293,7 +243,7 @@ export default function MakalelerPage() {
                         {KONFERANS.kurum}
                       </span>
                       <a
-                        href={`https://www.youtube.com/watch?v=${KONFERANS.id}`}
+                        href={`https://www.youtube.com/watch?v=${KONFERANS.videoId}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group flex flex-shrink-0 items-center gap-1.5 text-sm font-semibold text-gold-300 transition-colors hover:text-gold-200"
@@ -309,11 +259,12 @@ export default function MakalelerPage() {
                 </div>
               </div>
             </aside>
+            )}
 
             {/* ── ÖNE ÇIKAN MAKALE (sağ) ──────────────────────────── */}
-            <div className="lg:col-span-6">
+            <div className={KONFERANS ? "lg:col-span-6" : "lg:col-span-12"}>
               <div
-                className={`relative h-full overflow-hidden rounded-3xl bg-gradient-to-br ${featuredMakale.kapakRenk} border border-white/10 shadow-card`}
+                className={`relative h-full overflow-hidden rounded-3xl bg-gradient-to-br ${kapakSinifi(featuredMakale.kapakRengi)} border border-white/10 shadow-card`}
               >
                 {/* Dekoratif katmanlar */}
                 <div
@@ -356,7 +307,7 @@ export default function MakalelerPage() {
 
                   {/* Özet */}
                   <p className="mt-3.5 text-white/60 text-sm sm:text-base leading-relaxed line-clamp-3">
-                    {featuredMakale.ozet}
+                    <TireyiKoru metin={featuredMakale.ozet} />
                   </p>
 
                   {/* Etiketler */}
@@ -400,127 +351,56 @@ export default function MakalelerPage() {
               </div>
             </div>
           </div>
-        )}
-
-        {/* ── ACTIVE FILTER HEADER ──────────────────────────────────── */}
-        {activeKategori && (
-          <div className="mb-8 flex items-center gap-4">
-            <div>
-              <h2 className="text-2xl font-bold text-slate-900">
-                {activeKategori} Makaleleri
+          )
+        }
+      >
+        {/* ── DİĞER KONFERANS / VİDEO KAYITLARI (birden fazla video varsa) ── */}
+        {digerVideolar.length > 0 && (
+          <section className="mt-16" aria-labelledby="videolar-heading">
+            <div className="flex items-center gap-3 mb-7">
+              <span className="w-1 h-6 rounded-full bg-gold-500 inline-block" />
+              <h2 id="videolar-heading" className="text-xl font-bold text-slate-800">
+                Konferans ve Eğitim Kayıtları
               </h2>
-              <p className="text-slate-500 text-sm mt-1">
-                {filtered.length} makale bulundu
-              </p>
             </div>
-            <div className="h-px flex-1 bg-slate-200" />
-            <Link
-              href="/makaleler"
-              className="flex-shrink-0 text-sm text-slate-500 hover:text-navy-700 font-medium transition-colors flex items-center gap-1.5"
-            >
-              <span>×</span> Filtreyi Kaldır
-            </Link>
-          </div>
-        )}
-
-        {/* ── SECTION LABEL (no filter) ─────────────────────────────── */}
-        {!activeKategori && gridMakaleler.length > 0 && (
-          <div className="flex items-center gap-3 mb-7">
-            <span className="w-1 h-6 rounded-full bg-gold-500 inline-block" />
-            <h2 className="text-xl font-bold text-slate-800">Tüm Makaleler</h2>
-          </div>
-        )}
-
-        {/* ── ARTICLE GRID ─────────────────────────────────────────── */}
-        {gridMakaleler.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {gridMakaleler.map((makale) => {
-              const s = BADGE_STYLES[makale.kategori];
-              return (
-                <Link
-                  key={makale.slug}
-                  href={`/makaleler/${makale.slug}`}
-                  className="group bg-white rounded-2xl border border-slate-100 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden"
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {digerVideolar.map((v) => (
+                <article
+                  key={v.videoId}
+                  className="flex flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 p-5 shadow-card ring-1 ring-gold-400/30"
                 >
-                  {/* Gradient top bar */}
-                  <div
-                    className={`h-1.5 bg-gradient-to-r ${s.bar} flex-shrink-0`}
+                  <VideoEmbed
+                    videoId={v.videoId}
+                    title={v.baslik}
+                    etiket={v.etiket || "Video"}
+                    showTitle={false}
                   />
-
-                  <div className="flex flex-col flex-1 p-6">
-                    {/* Category badge */}
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border w-fit ${s.badge}`}
-                    >
-                      <span className={`w-1 h-1 rounded-full ${s.dot}`} />
-                      {makale.kategori}
-                    </span>
-
-                    {/* Title */}
-                    <h2 className="mt-3 text-base font-bold text-slate-900 group-hover:text-navy-700 transition-colors leading-snug line-clamp-2">
-                      {makale.baslik}
-                    </h2>
-
-                    {/* Excerpt */}
-                    <p className="mt-2.5 text-sm text-slate-500 leading-relaxed line-clamp-2 flex-1">
-                      {makale.ozet}
+                  <h3 className="mt-4 text-base font-bold text-white leading-snug">
+                    {v.baslik}
+                  </h3>
+                  {v.aciklama && (
+                    <p className="mt-2 flex-1 text-sm text-white/60 leading-relaxed line-clamp-3">
+                      <TireyiKoru metin={v.aciklama} />
                     </p>
-
-                    {/* Tags */}
-                    <div className="mt-3.5 flex flex-wrap gap-1.5">
-                      {makale.etiketler.slice(0, 2).map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs px-2 py-0.5 rounded-md bg-slate-50 text-slate-400 border border-slate-100"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Divider + meta row */}
-                    <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
-                      <div className="flex items-center gap-3 text-xs text-slate-400">
-                        <span className="flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5" strokeWidth={1.8} />
-                          {makale.tarih}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5" strokeWidth={1.8} />
-                          {makale.okumaSuresi} dk
-                        </span>
-                      </div>
-
-                      <span className="flex items-center gap-1 text-sm font-semibold text-navy-600 group-hover:text-navy-800 transition-colors">
-                        Devamını Oku
-                        <ArrowRight
-                          className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
-                          strokeWidth={2.5}
-                        />
-                      </span>
-                    </div>
+                  )}
+                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-white/40 truncate">
+                      {v.kurum}
+                    </span>
+                    <a
+                      href={`https://www.youtube.com/watch?v=${v.videoId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex flex-shrink-0 items-center gap-1.5 text-sm font-semibold text-gold-300 hover:text-gold-200"
+                    >
+                      YouTube&apos;da izle
+                      <ExternalLink className="w-3.5 h-3.5" strokeWidth={2.2} />
+                    </a>
                   </div>
-                </Link>
-              );
-            })}
-          </div>
-        ) : (
-          /* ── EMPTY STATE ─────────────────────────────────────────── */
-          <div className="flex flex-col items-center justify-center py-24 text-center">
-            <div className="w-20 h-20 rounded-2xl bg-slate-100 flex items-center justify-center mb-6">
-              <BookOpen className="w-9 h-9 text-slate-300" strokeWidth={1.5} />
+                </article>
+              ))}
             </div>
-            <h3 className="text-xl font-bold text-slate-700 mb-2">
-              Bu kategoride henüz makale yok
-            </h3>
-            <p className="text-slate-400 text-sm max-w-sm mb-8">
-              <strong className="text-slate-600">{activeKategori}</strong>{" "}
-              kategorisinde şu an için içerik bulunmamaktadır.
-            </p>
-            <Link href="/makaleler" className="btn-primary">
-              Tüm Makalelere Dön
-            </Link>
-          </div>
+          </section>
         )}
 
         {/* ── BOTTOM CTA BANNER ────────────────────────────────────── */}
@@ -536,27 +416,33 @@ export default function MakalelerPage() {
           <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div>
               <p className="text-gold-400 text-xs font-bold uppercase tracking-widest mb-3">
-                Uzman Danışmanlık
+                {sayfa.altBanner.ustBaslik}
               </p>
               <h3 className="text-2xl lg:text-3xl font-bold text-white leading-tight">
-                Makalelerde gördüğünüz konularda
+                {sayfa.altBanner.baslik}
                 <span className="block text-white/65 font-medium mt-1 text-xl lg:text-2xl">
-                  size özel uzman desteği almak ister misiniz?
+                  {sayfa.altBanner.altBaslik}
                 </span>
               </h3>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 flex-shrink-0">
-              <Link href="/#iletisim" className="btn-gold">
-                Hemen İletişime Geç
+              <Link
+                href={guvenliBaglanti(sayfa.altBanner.birincilButon.baglanti)}
+                className="btn-gold"
+              >
+                {sayfa.altBanner.birincilButon.metin}
                 <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
               </Link>
-              <Link href="/#hizmetler" className="btn-secondary">
-                Hizmetlerimiz
+              <Link
+                href={guvenliBaglanti(sayfa.altBanner.ikincilButon.baglanti)}
+                className="btn-secondary"
+              >
+                {sayfa.altBanner.ikincilButon.metin}
               </Link>
             </div>
           </div>
         </div>
-      </div>
+      </MakaleFiltresi>
     </div>
   );
 }

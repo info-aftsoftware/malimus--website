@@ -1,16 +1,17 @@
 'use client';
 
 import { motion, type Variants } from 'framer-motion';
+import { TireyiKoru } from "@/components/cms/Metin";
 import {
-  Bell,
-  Zap,
-  MessageSquare,
-  Layers,
   BookOpen,
   CheckCircle2,
   Calendar,
   ArrowRight,
 } from 'lucide-react';
+import { Vurgulu } from '@/components/cms/Metin';
+import { ikonBul } from '@/lib/cms-haritalari';
+import { guvenliBaglanti } from '@/lib/icerik-yardimcilari';
+import type { NedenBizSayfasi } from '@/lib/icerik-turleri';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -50,62 +51,17 @@ const cardItemVariants: Variants = {
   },
 };
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
-
-const EXPERTISE_POINTS = [
-  '4691 Sayılı Teknoloji Geliştirme Bölgeleri Kanunu detayları',
-  '5746 Sayılı Ar-Ge ve Tasarım Faaliyetleri teşvikleri',
-  'Hazine ve Maliye Bakanlığı güncel tebliğleri',
-  'Teknokent yönetim şirketi gereklilikleri ve raporlama',
-  'TÜBİTAK / KOSGEB hibe süreçleri ve mali raporlama',
-  'Ar-Ge personel bordrosu ve SGK teşvik optimizasyonu',
-] as const;
-
-interface FeatureCard {
-  icon: typeof Bell;
-  title: string;
-  description: string;
-  variant: 'navy' | 'gold';
-}
-
-const FEATURE_CARDS: FeatureCard[] = [
-  {
-    icon: Bell,
-    title: 'Proaktif Yaklaşım',
-    description:
-      'Sorunlar ortaya çıkmadan önce mevzuat değişikliklerini müşterilerimize bildiriyor, ' +
-      'onları her zaman bir adım önde tutuyoruz.',
-    variant: 'navy',
-  },
-  {
-    icon: Zap,
-    title: 'Dijital & Hızlı',
-    description:
-      'Modern muhasebe yazılımları ve dijital iş akışlarıyla belgelerinize anında erişin, ' +
-      'süreçler hız kazansın.',
-    variant: 'gold',
-  },
-  {
-    icon: MessageSquare,
-    title: 'Şeffaf İletişim',
-    description:
-      'Her adımda net ve açık bir iletişim anlayışıyla çalışıyoruz; sürprizlere yer ' +
-      'yok, her şey planlanmış ve size özel.',
-    variant: 'navy',
-  },
-  {
-    icon: Layers,
-    title: 'Kapsamlı Hizmet',
-    description:
-      'Muhasebeden bordro yönetimine, vergi danışmanlığından kuruluş süreçlerine ' +
-      'tek çatı altında uçtan uca tam hizmet.',
-    variant: 'gold',
-  },
-];
+const GOLD_TEXT_STYLE = {
+  background: 'linear-gradient(135deg, #C8A84B 0%, #FBBF24 50%, #FCD34D 100%)',
+  WebkitBackgroundClip: 'text',
+  WebkitTextFillColor: 'transparent',
+  backgroundClip: 'text',
+} as const;
 
 // ─── WhyUs Section ────────────────────────────────────────────────────────────
 
-export default function WhyUs() {
+export default function WhyUs({ icerik }: { icerik: NedenBizSayfasi }) {
+  const kart = icerik.uzmanlikKarti;
   return (
     <section
       id="neden-biz"
@@ -153,7 +109,7 @@ export default function WhyUs() {
         >
           {/* Badge */}
           <motion.div variants={fadeUpVariants}>
-            <span className="badge-navy">Neden Biz?</span>
+            <span className="badge-navy">{icerik.rozet}</span>
           </motion.div>
 
           {/* H2 */}
@@ -162,10 +118,7 @@ export default function WhyUs() {
             variants={fadeUpVariants}
             className="section-title mt-5 max-w-3xl text-balance"
           >
-            Teknokent Mevzuatında{' '}
-            <span className="gradient-text">Uzmanlık</span>,{' '}
-            Mali Süreçlerde{' '}
-            <span className="gradient-text">Mükemmellik</span>
+            <Vurgulu metin={icerik.baslik} />
           </motion.h2>
 
           {/* Divider */}
@@ -178,8 +131,7 @@ export default function WhyUs() {
             variants={fadeUpVariants}
             className="section-subtitle mx-auto mt-2 text-center"
           >
-            Sektörün özgün dinamiklerini içselleştirmiş uzman ekibimizle, teknokent
-            firmanızın her mali gereksinimini en yüksek standartlarda karşılıyoruz.
+            <TireyiKoru metin={icerik.aciklama} />
           </motion.p>
         </motion.div>
 
@@ -255,18 +207,7 @@ export default function WhyUs() {
 
               {/* Title */}
               <h3 className="text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">
-                Sektöre Özel{' '}
-                <span
-                  style={{
-                    background:
-                      'linear-gradient(135deg, #C8A84B 0%, #FBBF24 50%, #FCD34D 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                  }}
-                >
-                  Uzmanlık
-                </span>
+                <Vurgulu metin={kart.baslik} sinif="" stil={GOLD_TEXT_STYLE} />
               </h3>
 
               {/* Thin gold separator */}
@@ -280,16 +221,13 @@ export default function WhyUs() {
 
               {/* Description */}
               <p className="text-sm leading-relaxed text-navy-200/80">
-                Genel muhasebe hizmetlerinden tamamen farklı bir kategori olan teknokent
-                mali danışmanlığı, derinlemesine kanun bilgisi ve sahada edinilmiş
-                deneyim gerektirmektedir. Biz yalnızca bu alana odaklanarak müşterilerimize
-                maksimum değer ve rakipsiz bir avantaj sağlıyoruz.
+                <TireyiKoru metin={kart.aciklama} />
               </p>
 
               {/* Bullet points */}
               <ul className="mt-6 flex-1 space-y-3" aria-label="Uzmanlık alanları">
-                {EXPERTISE_POINTS.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
+                {kart.maddeler.map((point, i) => (
+                  <li key={`${point}-${i}`} className="flex items-start gap-2.5">
                     <CheckCircle2
                       size={15}
                       className="mt-0.5 flex-shrink-0 text-gold-400"
@@ -305,7 +243,7 @@ export default function WhyUs() {
               {/* CTA — outlined white button on dark bg */}
               <div className="mt-8 border-t border-white/10 pt-7">
                 <a
-                  href="/iletisim"
+                  href={guvenliBaglanti(kart.butonBaglantisi)}
                   className="inline-flex items-center justify-center gap-2 rounded-xl
                              border border-white/20 px-6 py-3 text-sm font-semibold
                              text-white backdrop-blur-sm
@@ -315,7 +253,7 @@ export default function WhyUs() {
                              focus-visible:ring-gold-500 focus-visible:ring-offset-2
                              focus-visible:ring-offset-navy-900"
                 >
-                  Uzman Ekibimizle Tanışın
+                  {kart.butonMetni}
                   <ArrowRight size={15} aria-hidden />
                 </a>
               </div>
@@ -330,9 +268,11 @@ export default function WhyUs() {
             viewport={{ once: true, margin: '-60px' }}
             variants={cardGridVariants}
           >
-            {FEATURE_CARDS.map(({ icon: Icon, title, description, variant }) => (
+            {icerik.kartlar.map(({ ikon, baslik: title, aciklama: description, renk: variant }, i) => {
+              const Icon = ikonBul(ikon);
+              return (
               <motion.article
-                key={title}
+                key={`${title}-${i}`}
                 variants={cardItemVariants}
                 whileHover={{
                   y: -5,
@@ -388,7 +328,8 @@ export default function WhyUs() {
                   />
                 </div>
               </motion.article>
-            ))}
+              );
+            })}
           </motion.div>
         </div>
 
@@ -458,20 +399,20 @@ export default function WhyUs() {
               </div>
               <div>
                 <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-400/80">
-                  Ücretsiz Ön Görüşme
+                  {icerik.altBanner.ustBaslik}
                 </p>
                 <p className="text-lg font-bold leading-snug text-white sm:text-xl">
-                  Teknokent firmanız için ücretsiz ön görüşme talep edin
+                  <TireyiKoru metin={icerik.altBanner.metin} />
                 </p>
               </div>
             </div>
 
             {/* Right: CTA button */}
             <a
-              href="/iletisim"
+              href={guvenliBaglanti(icerik.altBanner.butonBaglantisi)}
               className="btn-gold flex-shrink-0 whitespace-nowrap px-7 py-3.5"
             >
-              Hemen Randevu Al
+              {icerik.altBanner.butonMetni}
               <ArrowRight size={15} aria-hidden />
             </a>
           </div>

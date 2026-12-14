@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
-import { makaleler } from "@/data/makaleler";
+import { makaleler } from "@/lib/icerik";
+import { SITE_URL as BASE } from "@/lib/site";
 
 export const dynamic = "force-static";
-
-const BASE = "https://argeteknoparkmalimusavirlik.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -17,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/iletisim`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
   ];
 
-  const articleRoutes: MetadataRoute.Sitemap = makaleler.map((m) => ({
+  const articleRoutes: MetadataRoute.Sitemap = makaleler().map((m) => ({
     url: `${BASE}/makaleler/${m.slug}`,
     lastModified: new Date(m.tarihISO),
     changeFrequency: "yearly",

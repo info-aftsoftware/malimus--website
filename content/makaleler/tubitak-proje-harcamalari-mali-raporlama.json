@@ -1,0 +1,98 @@
+{
+  "baslik": "TÜBİTAK Proje Harcamaları: Mali Raporlama Rehberi ve Sık Yapılan Hatalar",
+  "slug": "tubitak-proje-harcamalari-mali-raporlama",
+  "ozet": "Ar-Ge projelerinde teknik başarı %50, mali raporlama da %50'dir. SMMM/YMM seçimi, harcama kalemleri, Adam/Ay oranları, yerli malı belgeleri ve AGY 500 formları hakkında detaylı rehber. Doğru raporlanmayan harcama, öz kaynaktan verilmiş tavizdir.",
+  "kategori": "ar-ge",
+  "tarih": "2025-02-01",
+  "yazar": "Saadet Durukan",
+  "okumaSuresi": 10,
+  "etiketler": [
+    "TÜBİTAK",
+    "mali raporlama",
+    "Ar-Ge",
+    "harcama",
+    "SMMM"
+  ],
+  "oneCikan": false,
+  "yayinda": true,
+  "kapakRengi": "civit",
+  "icerik": [
+    {
+      "tur": "paragraf",
+      "metin": "Ar-Ge projelerinde teknik başarı (kod yazmak, prototip üretmek) sürecin sadece yarısıdır. Kalan %50, bu harcamaların mali mevzuata uygun şekilde belgelenmesidir. Doğru raporlanmayan her harcama, firmanın öz kaynaklarından verilen bir tavizdir."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "SMMM mi, YMM mi? - Müşavir Yetki Sınırları"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Birçok projede sadece YMM zorunluluğu olduğu sanılır, ancak mevzuat belirli sınırlar dahilinde SMMM'lere de yetki vermektedir:"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "SMMM Yetki Sınırı: Belirlenen bütçe limitlerinin altında kalan projeler için harcama belgelerinin uygunluğunu SMMM onaylayabilir.",
+        "YMM Zorunluluğu: Proje bütçesi limitleri aştığında tam tasdik raporu için YMM mührü şarttır.",
+        "Ortak Sorumluluk: Her iki müşavir de harcamaların doğruluğundan TÜBİTAK'a karşı müteselsilen sorumludur."
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Harcama Kalemleri ve Kritik Kontroller"
+    },
+    {
+      "tur": "baslik3",
+      "metin": "Personel Giderleri (G011)"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Adam/Ay (A/A) Oranı: Personelin projeye ayırdığı vakit (En fazla 1.0)",
+        "Belgeleme: Bordro + Banka Dekontu + Aylık İmzalı Zaman Çizelgesi",
+        "5746 Kanunu: SGK ve vergi muafiyetleri net tutardan düşülmelidir"
+      ]
+    },
+    {
+      "tur": "baslik3",
+      "metin": "Alet, Teçhizat ve Yazılım (G012)"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Amortisman: Sadece proje süresine isabet eden yıpranma payı desteklenir",
+        "Yerli Malı Belgesi: +%15 ek destek avantajı için mutlaka sisteme yüklenmelidir",
+        "Sıfır Alımlar: Faturalı ilk satın alımlar desteklenir"
+      ]
+    },
+    {
+      "tur": "baslik3",
+      "metin": "Hizmet Alımı ve Seyahat (G014-G015)"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Hizmet Alımları: Toplam bütçenin %20'sini geçmemelidir",
+        "Seyahat Belgeleri: Fatura yetmez; uçak biniş kartları (boarding pass) dosyada bulunmalıdır"
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Sık Yapılan Hatalar ve Çözümler"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Elden ödeme veya nakit avans: Maaşların bankadan ödenmiş olması zorunludur.",
+        "Proje bitişinden sonra kesilen fatura: Faturaların proje süresi içinde olması şarttır.",
+        "Açıklamasız havaleler: Fatura No'sunun dekontta yazılması gerekir.",
+        "Adam/Ay oranı >1.0: Personelin proje başka işlerinde de görev yapıp yapmadığını belgeleyin."
+      ]
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "REHBERLİKTE UNUTMAYIN: Mali müşavirlerin denetimi bir engel değil, projenizin finansal sağlamlığını tescilleyen bir kalite kontrol mekanizmasıdır. Raporlama sürecini angarya değil, projenin finansal sigortası olarak görün.",
+      "stil": "tip"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "rozet": "Neden Biz?",
+  "baslik": "Teknokent Mevzuatında [[Uzmanlık]], Mali Süreçlerde [[Mükemmellik]]",
+  "aciklama": "Sektörün özgün dinamiklerini içselleştirmiş uzman ekibimizle, teknokent firmanızın her mali gereksinimini en yüksek standartlarda karşılıyoruz.",
+  "uzmanlikKarti": {
+    "baslik": "Sektöre Özel [[Uzmanlık]]",
+    "aciklama": "Genel muhasebe hizmetlerinden tamamen farklı bir kategori olan teknokent mali danışmanlığı, derinlemesine kanun bilgisi ve sahada edinilmiş deneyim gerektirmektedir. Biz yalnızca bu alana odaklanarak müşterilerimize maksimum değer ve rakipsiz bir avantaj sağlıyoruz.",
+    "maddeler": [
+      "4691 Sayılı Teknoloji Geliştirme Bölgeleri Kanunu detayları",
+      "5746 Sayılı Ar-Ge ve Tasarım Faaliyetleri teşvikleri",
+      "Hazine ve Maliye Bakanlığı güncel tebliğleri",
+      "Teknokent yönetim şirketi gereklilikleri ve raporlama",
+      "TÜBİTAK / KOSGEB hibe süreçleri ve mali raporlama",
+      "Ar-Ge personel bordrosu ve SGK teşvik optimizasyonu"
+    ],
+    "butonMetni": "Uzman Ekibimizle Tanışın",
+    "butonBaglantisi": "/iletisim"
+  },
+  "kartlar": [
+    {
+      "baslik": "Proaktif Yaklaşım",
+      "aciklama": "Sorunlar ortaya çıkmadan önce mevzuat değişikliklerini müşterilerimize bildiriyor, onları her zaman bir adım önde tutuyoruz.",
+      "ikon": "Bell",
+      "renk": "navy"
+    },
+    {
+      "baslik": "Dijital & Hızlı",
+      "aciklama": "Modern muhasebe yazılımları ve dijital iş akışlarıyla belgelerinize anında erişin, süreçler hız kazansın.",
+      "ikon": "Zap",
+      "renk": "gold"
+    },
+    {
+      "baslik": "Şeffaf İletişim",
+      "aciklama": "Her adımda net ve açık bir iletişim anlayışıyla çalışıyoruz; sürprizlere yer yok, her şey planlanmış ve size özel.",
+      "ikon": "MessageSquare",
+      "renk": "navy"
+    },
+    {
+      "baslik": "Kapsamlı Hizmet",
+      "aciklama": "Muhasebeden bordro yönetimine, vergi danışmanlığından kuruluş süreçlerine tek çatı altında uçtan uca tam hizmet.",
+      "ikon": "Layers",
+      "renk": "gold"
+    }
+  ],
+  "altBanner": {
+    "ustBaslik": "Ücretsiz Ön Görüşme",
+    "metin": "Teknokent firmanız için ücretsiz ön görüşme talep edin",
+    "butonMetni": "Hemen Randevu Al",
+    "butonBaglantisi": "/iletisim"
+  }
+}

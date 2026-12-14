@@ -9,12 +9,19 @@ import {
   ChevronRight,
   MessageCircle,
 } from "lucide-react";
+import { SatirIci, TireyiKoru } from "@/components/cms/Metin";
+import { kapakSinifi, kategoriStili } from "@/lib/cms-haritalari";
 import {
-  makaleler,
-  makaleBySlug,
-  type MakaleBlock,
-  type KategoriType,
-} from "@/data/makaleler";
+  genelAyarlar,
+  kategoriler,
+  makaleBul as makaleBySlug,
+  makaleler as tumMakaleler,
+  makalelerSayfasi,
+  seoAyarlari,
+} from "@/lib/icerik";
+import type { CozulmusBlok } from "@/lib/icerik-turleri";
+import { guvenliBaglanti } from "@/lib/icerik-yardimcilari";
+import { SITE_URL, jsonLd, mutlakUrl } from "@/lib/site";
 
 /* ── Slugify helper (Turkish-aware) ──────────────────────────────────────── */
 const slugify = (text: string) =>
@@ -23,79 +30,73 @@ const slugify = (text: string) =>
     .replace(/[^a-z0-9\s\-ğüşıöçĞÜŞİÖÇ]/g, "")
     .replace(/\s+/g, "-");
 
-/* ── Category badge styles ────────────────────────────────────────────────── */
-const BADGE: Record<KategoriType, string> = {
-  Vergi: "bg-amber-50 text-amber-700 border-amber-200",
-  Teknokent: "bg-blue-50 text-blue-700 border-blue-200",
-  "Ar-Ge": "bg-emerald-50 text-emerald-700 border-emerald-200",
-  SGK: "bg-teal-50 text-teal-700 border-teal-200",
-  TÜBİTAK: "bg-purple-50 text-purple-700 border-purple-200",
-  Mevzuat: "bg-slate-100 text-slate-600 border-slate-200",
-};
-
 /* ── Content block renderer ───────────────────────────────────────────────── */
-function renderBlock(block: MakaleBlock, index: number) {
-  switch (block.type) {
-    case "paragraph":
+function renderBlock(block: CozulmusBlok, index: number) {
+  switch (block.tur) {
+    case "paragraf":
       return (
         <p
           key={index}
           className="text-slate-700 leading-relaxed mb-5 text-base"
         >
-          {block.text}
+          <SatirIci metin={block.metin} />
         </p>
       );
 
-    case "heading2":
+    case "baslik2":
       return (
         <h2
           key={index}
-          id={slugify(block.text!)}
+          id={slugify(block.metin)}
           className="text-2xl font-bold text-slate-900 mt-10 mb-4 pb-2 border-b border-slate-100 scroll-mt-28"
         >
-          {block.text}
+          <TireyiKoru metin={block.metin} />
         </h2>
       );
 
-    case "heading3":
+    case "baslik3":
       return (
         <h3
           key={index}
           className="text-xl font-semibold text-slate-800 mt-7 mb-3"
         >
-          {block.text}
+          <TireyiKoru metin={block.metin} />
         </h3>
       );
 
-    case "list":
+    case "liste":
       return (
         <ul key={index} className="mb-5 space-y-2">
-          {block.items!.map((item, i) => (
+          {block.maddeler.map((item, i) => (
             <li key={i} className="flex gap-2 text-slate-700">
               <span className="text-[#1E3A8A] font-bold mt-0.5 flex-shrink-0 leading-relaxed">
                 ›
               </span>
-              <span className="leading-relaxed">{item}</span>
+              <span className="leading-relaxed">
+                <SatirIci metin={item} />
+              </span>
             </li>
           ))}
         </ul>
       );
 
-    case "orderedList":
+    case "numarali":
       return (
         <ol key={index} className="mb-5 space-y-3 list-none">
-          {block.items!.map((item, i) => (
+          {block.maddeler.map((item, i) => (
             <li key={i} className="flex gap-3 text-slate-700">
               <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#1E3A8A] text-white text-xs flex items-center justify-center font-bold mt-0.5">
                 {i + 1}
               </span>
-              <span className="mt-0.5 leading-relaxed">{item}</span>
+              <span className="mt-0.5 leading-relaxed">
+                <SatirIci metin={item} />
+              </span>
             </li>
           ))}
         </ol>
       );
 
-    case "callout": {
+    case "bilgiKutusu": {
       const VARIANTS = {
         info: {
           wrapper: "bg-blue-50 border-blue-200",
@@ -118,7 +119,7 @@ function renderBlock(block: MakaleBlock, index: number) {
           text: "text-purple-800",
         },
       } as const;
-      const v = block.variant ?? "info";
+      const v = block.stil && block.stil in VARIANTS ? block.stil : "info";
       const s = VARIANTS[v];
       return (
         <div
@@ -131,20 +132,38 @@ function renderBlock(block: MakaleBlock, index: number) {
           <p
             className={`${s.text} text-sm leading-relaxed whitespace-pre-line`}
           >
-            {block.text}
+            <SatirIci metin={block.metin} />
           </p>
         </div>
       );
     }
 
-    case "quote":
+    case "alinti":
       return (
         <blockquote
           key={index}
           className="border-l-4 border-[#C8A84B] pl-4 my-6 italic text-slate-600 bg-amber-50 py-3 pr-4 rounded-r-lg"
         >
-          {block.text}
+          <SatirIci metin={block.metin} />
         </blockquote>
+      );
+
+    case "gorsel":
+      return (
+        <figure key={index} className="my-7">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={block.gorsel}
+            alt={block.aciklama ?? ""}
+            loading="lazy"
+            className="w-full h-auto rounded-xl border border-slate-100 shadow-card"
+          />
+          {block.altYazi && (
+            <figcaption className="mt-2.5 text-center text-sm text-slate-500">
+              {block.altYazi}
+            </figcaption>
+          )}
+        </figure>
       );
 
     default:
@@ -154,7 +173,7 @@ function renderBlock(block: MakaleBlock, index: number) {
 
 /* ── Static params ────────────────────────────────────────────────────────── */
 export function generateStaticParams() {
-  return makaleler.map((m) => ({ slug: m.slug }));
+  return tumMakaleler().map((m) => ({ slug: m.slug }));
 }
 
 /* ── Types ────────────────────────────────────────────────────────────────── */
@@ -165,30 +184,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const makale = makaleBySlug(slug);
   if (!makale) return { title: "Makale Bulunamadı" };
+  const baslik = makale.seoBaslik ?? makale.baslik;
+  const aciklama = makale.seoAciklama ?? makale.ozet;
   return {
-    title: makale.baslik,
-    description: makale.ozet,
-    keywords: [
-      ...makale.etiketler,
-      "teknopark mali müşavir",
-      "teknokent muhasebeci",
-      "hibe danışmanlığı",
-      "destek",
-    ],
+    title: baslik,
+    description: aciklama,
+    keywords: [...makale.etiketler, ...seoAyarlari().makaleEkAnahtarKelimeleri],
     alternates: { canonical: `/makaleler/${makale.slug}` },
     openGraph: {
-      title: makale.baslik,
-      description: makale.ozet,
+      title: baslik,
+      description: aciklama,
       type: "article",
       publishedTime: makale.tarihISO,
       authors: [makale.yazar],
       tags: makale.etiketler,
-      url: `https://argeteknoparkmalimusavirlik.com/makaleler/${makale.slug}`,
+      url: `${SITE_URL}/makaleler/${makale.slug}`,
     },
     twitter: {
       card: "summary_large_image",
-      title: makale.baslik,
-      description: makale.ozet,
+      title: baslik,
+      description: aciklama,
     },
   };
 }
@@ -200,22 +215,28 @@ export default async function MakaleDetayPage({ params }: Props) {
   const { slug } = await params;
   const makale = makaleBySlug(slug);
   if (!makale) notFound();
+  const makaleler = tumMakaleler();
+  const genel = genelAyarlar();
+  const kategoriListesi = kategoriler();
+  const danisma = makalelerSayfasi().danismaKutusu;
 
   /* Sidebar: prefer same-category, fill with others if fewer than 3 */
   const sameCat = makaleler
-    .filter((m) => m.slug !== slug && m.kategori === makale.kategori)
+    .filter((m) => m.slug !== slug && m.kategoriId === makale.kategoriId)
     .slice(0, 3);
   const needed = 3 - sameCat.length;
   const fillIn =
     needed > 0
       ? makaleler
-          .filter((m) => m.slug !== slug && m.kategori !== makale.kategori)
+          .filter((m) => m.slug !== slug && m.kategoriId !== makale.kategoriId)
           .slice(0, needed)
       : [];
   const digerMakaleler = [...sameCat, ...fillIn];
 
   /* TOC: heading2 blocks only */
-  const tocItems = makale.icerik.filter((b) => b.type === "heading2");
+  const tocItems = makale.icerik.filter(
+    (b): b is Extract<CozulmusBlok, { tur: "baslik2" }> => b.tur === "baslik2",
+  );
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -230,14 +251,14 @@ export default async function MakaleDetayPage({ params }: Props) {
     inLanguage: "tr-TR",
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://argeteknoparkmalimusavirlik.com/makaleler/${makale.slug}`,
+      "@id": `${SITE_URL}/makaleler/${makale.slug}`,
     },
     publisher: {
       "@type": "Organization",
-      name: "ARGE TEKNOMÜŞAVİR Mali Müşavirlik",
+      name: genel.kurumAdi,
       logo: {
         "@type": "ImageObject",
-        url: "https://argeteknoparkmalimusavirlik.com/logo.png",
+        url: mutlakUrl(genel.logo),
       },
     },
   };
@@ -246,10 +267,10 @@ export default async function MakaleDetayPage({ params }: Props) {
     <div className="bg-slate-50 min-h-screen">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd) }}
       />
       {/* Top category color bar */}
-      <div className={`h-1.5 w-full bg-gradient-to-r ${makale.kapakRenk}`} />
+      <div className={`h-1.5 w-full bg-gradient-to-r ${kapakSinifi(makale.kapakRengi)}`} />
 
       <div className="section-container py-10 lg:py-14">
         {/* ── BREADCRUMB ──────────────────────────────────────────────── */}
@@ -287,7 +308,7 @@ export default async function MakaleDetayPage({ params }: Props) {
           <article>
             {/* Category badge */}
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${BADGE[makale.kategori]}`}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${kategoriStili(makale.kategoriId, kategoriListesi).badge}`}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-current opacity-70" />
               {makale.kategori}
@@ -300,7 +321,7 @@ export default async function MakaleDetayPage({ params }: Props) {
 
             {/* Lead / excerpt */}
             <p className="mt-4 text-lg text-slate-500 leading-relaxed">
-              {makale.ozet}
+              <TireyiKoru metin={makale.ozet} />
             </p>
 
             {/* Meta row */}
@@ -366,7 +387,7 @@ export default async function MakaleDetayPage({ params }: Props) {
                   className="w-4 h-4 transition-transform group-hover:-translate-x-0.5"
                   strokeWidth={2.5}
                 />
-                ← Tüm Makaleler
+                Tüm Makaleler
               </Link>
             </div>
           </article>
@@ -402,11 +423,11 @@ export default async function MakaleDetayPage({ params }: Props) {
                   {tocItems.map((b, i) => (
                     <li key={i}>
                       <a
-                        href={`#${slugify(b.text!)}`}
+                        href={`#${slugify(b.metin)}`}
                         className="flex items-start gap-2 py-1.5 px-2 rounded-lg text-[13px] text-slate-500 hover:text-navy-700 hover:bg-navy-50 transition-all group"
                       >
                         <span className="w-1 h-1 rounded-full bg-slate-300 group-hover:bg-navy-500 flex-shrink-0 mt-2 transition-colors" />
-                        <span className="leading-snug">{b.text}</span>
+                        <span className="leading-snug"><TireyiKoru metin={b.metin} /></span>
                       </a>
                     </li>
                   ))}
@@ -447,22 +468,21 @@ export default async function MakaleDetayPage({ params }: Props) {
                 </div>
 
                 <h3 className="text-white font-bold text-base leading-snug mb-2">
-                  Hızlı Danışma
+                  {danisma.baslik}
                 </h3>
                 <p className="text-white/60 text-sm leading-relaxed mb-5">
-                  Bu konuda uzman desteğe ihtiyacınız mı? Ekibimiz size özel
-                  çözümler sunar.
+                  <TireyiKoru metin={danisma.metin} />
                 </p>
 
                 <Link
-                  href="/iletisim"
+                  href={guvenliBaglanti(danisma.butonBaglantisi)}
                   className="btn-gold w-full justify-center text-sm"
                 >
-                  Randevu Al →
+                  {danisma.butonMetni}
                 </Link>
 
                 <p className="mt-3 text-[11px] text-white/30 text-center">
-                  TÜRMOB Üyesi · Gizlilik Garantisi
+                  {[genel.uyelikRozeti, danisma.altNot].filter(Boolean).join(" · ")}
                 </p>
               </div>
             </div>

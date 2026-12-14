@@ -1,0 +1,889 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  ARGE TEKNOMÜŞAVİR — Decap CMS yönetim paneli yapılandırması
+#
+#  Panel girişi e-posta + şifre ile yapılır; içerikler sitenin kendi sunucusundaki
+#  içerik API'sine (public/cms-api) gönderilir. API bunları GitHub App ile depoya commit
+#  eder ve GitHub Actions siteyi yayınlar. Tarayıcıda GitHub anahtarı bulunmaz.
+#
+#  Bu dosya değişirse sunucu şemasını yenileyin: pnpm cms:sema
+#  (icerik-dogrula.mjs şemanın güncel olduğunu denetler).
+#
+#  Bu listedeki ikon ve renk seçenekleri src/lib/secenekler.json ile aynı
+#  olmalıdır; içerik doğrulayıcı (scripts/icerik-dogrula.mjs) bunu kontrol eder.
+# ─────────────────────────────────────────────────────────────────────────────
+
+backend:
+  name: proxy
+  # Sitenin kendi içerik API'si (aynı alan adı). Depo, dal ve izinler sunucu ayarındadır;
+  # buradaki "branch" değeri sunucu tarafından dikkate alınmaz.
+  proxy_url: /cms-api/index.php?islem=decap
+  branch: main
+  commit_messages:
+    create: "İçerik: {{collection}} – \"{{slug}}\" oluşturuldu"
+    update: "İçerik: {{collection}} – \"{{slug}}\" güncellendi"
+    delete: "İçerik: {{collection}} – \"{{slug}}\" silindi"
+    uploadMedia: "Görsel yüklendi: {{path}}"
+    deleteMedia: "Görsel silindi: {{path}}"
+
+# Kaydet = depoya commit + otomatik yayın (GitHub Actions doğrulayıp derler).
+# Makaleler "Sitede yayında" anahtarı kapatılarak taslak olarak saklanabilir.
+publish_mode: simple
+
+locale: tr
+site_url: https://teknomusavir.com
+display_url: https://teknomusavir.com
+logo:
+  src: /logo.png
+  show_in_header: true
+show_preview_links: false
+
+media_folder: public/uploads
+public_folder: /uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  # ═══════════════════════════════════════════════════════════════════════════
+  #  MAKALELER
+  # ═══════════════════════════════════════════════════════════════════════════
+  - name: makaleler
+    label: Makaleler
+    label_singular: Makale
+    description: >-
+      Sitedeki makaleleri buradan ekleyin, düzenleyin veya kaldırın. En yeni
+      tarihli makale listede en üstte görünür. Bir makaleyi silmeden yayından
+      kaldırmak için "Sitede yayında" anahtarını kapatın.
+    folder: content/makaleler
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: baslik
+    # Kategori, makalede değişmeyen kimliğiyle saklanır (ör. "tubitak"); liste özeti ilişkili
+    # adı gösteremediği için kategori burada yer almaz. Kategoriye göre süzme sitede yapılır.
+    summary: "{{baslik}} · {{tarih | date('DD.MM.YYYY')}}"
+    sortable_fields:
+      - { field: tarih, label: Tarih, default_sort: desc }
+      - { field: baslik, label: Başlık }
+    view_filters:
+      - { label: "Taslak (yayında olmayan)", field: yayinda, pattern: false }
+      - { label: "Öne çıkan", field: oneCikan, pattern: true }
+    fields:
+      - label: Başlık
+        name: baslik
+        widget: string
+        hint: Makalenin sayfada ve listede görünecek başlığı.
+      - label: Kısa özet
+        name: ozet
+        widget: text
+        hint: Listede ve arama sonuçlarında görünen 1–2 cümlelik özet.
+      - label: Kategori
+        name: kategori
+        widget: relation
+        collection: ayarlar
+        file: kategoriler
+        search_fields: ["kategoriler.*.ad"]
+        # Makale kategoriye değişmeyen kimlikle bağlanır; kategori adı değişse de bağ kopmaz.
+        value_field: "kategoriler.*.id"
+        display_fields: ["kategoriler.*.ad"]
+        options_length: 50
+        hint: Yeni kategori eklemek için Ayarlar → Makale Kategorileri bölümünü kullanın.
+      - label: Yayın tarihi
+        name: tarih
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: DD.MM.YYYY
+        time_format: false
+        default: "{{now}}"
+      - label: Yazar
+        name: yazar
+        widget: string
+        default: Uzman Ekibimiz
+      - label: Etiketler
+        name: etiketler
+        widget: etiketler
+        required: false
+        hint: Etiketi yazıp Enter'a basın. Virgülle ayrılmış birden fazla etiketi yapıştırabilirsiniz. Silmek için etiketin yanındaki × işaretine basın.
+      - label: Kapak rengi
+        name: kapakRengi
+        widget: select
+        default: lacivert
+        hint: Öne çıkan makale kartının ve makale sayfasının üst şeridinin rengi.
+        options:
+          - { label: "Lacivert", value: lacivert }
+          - { label: "Mavi", value: mavi }
+          - { label: "Mavi – çivit", value: mavi-cividi }
+          - { label: "Çivit – mavi", value: civit }
+          - { label: "Mor", value: mor }
+          - { label: "Camgöbeği", value: camgobegi }
+          - { label: "Turkuaz", value: turkuaz }
+          - { label: "Zümrüt", value: zumrut }
+          - { label: "Zümrüt – yeşil", value: zumrut-yesil }
+          - { label: "Yeşil", value: yesil }
+          - { label: "Hardal", value: hardal }
+          - { label: "Turuncu", value: turuncu }
+          - { label: "Kırmızı", value: kirmizi }
+      - label: Öne çıkan makale
+        name: oneCikan
+        widget: boolean
+        default: false
+        required: false
+        hint: Makaleler sayfasının başında büyük kartta gösterilir. Birden fazla işaretlenirse en yeni tarihli olan seçilir.
+      - label: Sitede yayında
+        name: yayinda
+        widget: boolean
+        default: true
+        required: false
+        hint: Kapatırsanız makale silinmez ama sitede görünmez (taslak olarak saklanır).
+      - label: İçerik
+        name: icerik
+        widget: list
+        typeKey: tur
+        label_singular: Blok
+        hint: >-
+          Makaleyi bloklarla oluşturun. "Blok ekle" ile paragraf, başlık, liste,
+          bilgi kutusu, görsel veya zengin metin ekleyin; blokları sürükleyerek
+          sıralayın. Kalın, italik ve bağlantı için metni seçip alanın üstündeki
+          düğmeleri kullanın.
+        types:
+          - label: Paragraf
+            name: paragraf
+            widget: object
+            summary: "{{fields.metin}}"
+            fields:
+              - { label: Metin, name: metin, widget: bicimliMetin }
+          - label: Ara başlık
+            name: baslik2
+            widget: object
+            summary: "{{fields.metin}}"
+            fields:
+              - label: Başlık
+                name: metin
+                widget: string
+                hint: Ara başlıklar sağdaki "İçindekiler" kutusunda otomatik listelenir.
+          - label: Küçük başlık
+            name: baslik3
+            widget: object
+            summary: "{{fields.metin}}"
+            fields:
+              - { label: Başlık, name: metin, widget: string }
+          - label: Madde listesi
+            name: liste
+            widget: object
+            fields:
+              - label: Maddeler
+                name: maddeler
+                widget: list
+                label_singular: Madde
+                collapsed: false
+                field: { label: Madde, name: madde, widget: bicimliMetin }
+          - label: Numaralı liste
+            name: numarali
+            widget: object
+            fields:
+              - label: Maddeler
+                name: maddeler
+                widget: list
+                label_singular: Madde
+                collapsed: false
+                field: { label: Madde, name: madde, widget: bicimliMetin }
+          - label: Bilgi kutusu
+            name: bilgiKutusu
+            widget: object
+            summary: "{{fields.metin}}"
+            fields:
+              - label: Kutu türü
+                name: stil
+                widget: select
+                default: info
+                options:
+                  - { label: "Bilgi (mavi)", value: info }
+                  - { label: "Uyarı (sarı)", value: warning }
+                  - { label: "Sonuç / başarı (yeşil)", value: success }
+                  - { label: "İpucu (mor)", value: tip }
+              - label: Metin
+                name: metin
+                widget: bicimliMetin
+                hint: Yeni satıra geçmek için Enter tuşunu kullanabilirsiniz; satırlar sayfada korunur.
+          - label: Alıntı
+            name: alinti
+            widget: object
+            summary: "{{fields.metin}}"
+            fields:
+              - { label: Metin, name: metin, widget: bicimliMetin }
+          - label: Görsel
+            name: gorsel
+            widget: object
+            summary: "{{fields.aciklama}}"
+            fields:
+              - label: Görsel
+                name: gorsel
+                widget: image
+                choose_url: false
+                hint: JPG, PNG veya WebP. Genişliği 1600 pikseli ve boyutu 1 MB'ı geçmeyen görseller önerilir.
+              - label: Görsel açıklaması
+                hint: Görseli tarif eden kısa bir cümle (görme engelliler ve arama motorları için).
+                name: aciklama
+                widget: string
+              - { label: Alt yazı, name: altYazi, widget: string, required: false }
+          - label: Zengin metin
+            name: zenginMetin
+            widget: object
+            fields:
+              - label: Metin
+                name: metin
+                widget: markdown
+                modes: [rich_text]
+                buttons:
+                  [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote]
+                editor_components: []
+                hint: Word benzeri düzenleyici. Başlık, liste, kalın ve bağlantıları araç çubuğundan ekleyin.
+      - label: Sayfa adresi (kısa ad)
+        name: slug
+        widget: string
+        required: false
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Yalnızca küçük harf (Türkçe karakter olmadan), rakam ve tire kullanın."]
+        hint: >-
+          Örnek → teknokent-kdv-istisnasi. Boş bırakırsanız ilk kayıtta başlıktan
+          otomatik oluşturulur ve sonradan başlık değişse de aynı kalır.
+          Yayınlanmış bir makalenin adresini değiştirmeyin; eski bağlantılar çalışmaz.
+      - label: Okuma süresi (dakika)
+        name: okumaSuresi
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+        hint: Boş bırakırsanız metin uzunluğuna göre otomatik hesaplanır.
+      - label: Arama motoru başlığı
+        name: seoBaslik
+        widget: string
+        required: false
+        hint: Google'da görünecek başlık. Boşsa makale başlığı kullanılır. 60 karakteri geçmemesi önerilir.
+      - label: Arama motoru açıklaması
+        name: seoAciklama
+        widget: text
+        required: false
+        hint: Google'da görünecek açıklama. Boşsa kısa özet kullanılır. 160 karakteri geçmemesi önerilir.
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  #  SAYFA İÇERİKLERİ
+  # ═══════════════════════════════════════════════════════════════════════════
+  - name: sayfalar
+    label: Sayfa İçerikleri
+    label_singular: Sayfa
+    description: Sitedeki bölümlerin başlıkları, metinleri, butonları ve listeleri.
+    format: json
+    extension: json
+    create: false
+    delete: false
+    files:
+      # ─── ANA SAYFA ───────────────────────────────────────────────────────────
+      - name: anasayfa
+        label: Ana Sayfa – Giriş Bölümü
+        file: content/sayfalar/anasayfa.json
+        fields:
+          - label: Ana Sayfa Başlığı
+            name: baslik
+            widget: vurguluBaslik
+            hint: >-
+              Renkli göstermek istediğiniz kelimeleri fareyle seçip "★ Seçili kelimeleri
+              renkli yap" düğmesine basın. Rakam şeridi Ayarlar → Kurumsal Bilgiler'den,
+              fotoğraflar Ekip Üyeleri bölümünden yönetilir.
+          - { label: Açıklama, name: aciklama, widget: text }
+          - label: Ana Buton
+            name: birincilButon
+            widget: object
+            hint: Başlığın altındaki koyu renkli buton.
+            fields: &buton
+              - { label: Buton metni, name: metin, widget: string }
+              - label: Butonun açacağı sayfa
+                name: baglanti
+                widget: baglanti
+                hint: Listeden bir sayfa seçin. Makale veya dış site için "Özel bağlantı" seçeneğini kullanın.
+          - label: İkincil Buton
+            name: ikincilButon
+            widget: object
+            hint: Ana butonun yanındaki çerçeveli buton.
+            fields: *buton
+          - label: Güven rozetleri
+            name: guvenRozetleri
+            widget: list
+            label_singular: Güven rozeti
+            summary: "{{fields.rozet}}"
+            collapsed: false
+            required: false
+            field: { label: Rozet, name: rozet, widget: string }
+            hint: Butonların altındaki kısa ifadeler (ör. "TÜRMOB Üyesi").
+
+      # ─── HİZMETLER ───────────────────────────────────────────────────────────
+      - name: hizmetler
+        label: Hizmetler
+        file: content/sayfalar/hizmetler.json
+        fields:
+          - { label: Üst etiket, name: rozet, widget: string }
+          - &vurguluBaslik
+            label: Bölüm başlığı
+            name: baslik
+            widget: vurguluBaslik
+            hint: Renkli göstermek istediğiniz kelimeleri fareyle seçip "★ Seçili kelimeleri renkli yap" düğmesine basın.
+          - { label: Açıklama, name: aciklama, widget: text }
+          - label: Hizmetler
+            name: hizmetler
+            widget: list
+            label_singular: Hizmet
+            summary: "{{fields.baslik}}"
+            min: 1
+            hint: Sürükleyerek sıralayın. Buraya eklenen hizmet, alt bilgideki (footer) hizmet listesinde de otomatik görünür.
+            fields:
+              - { label: Hizmet adı, name: baslik, widget: string }
+              - label: Kısa ad (alt bilgi listesi için)
+                name: kisaAd
+                widget: string
+                required: false
+                hint: Boş bırakılırsa hizmet adı kullanılır.
+              - { label: Açıklama, name: aciklama, widget: text }
+              - &ikon
+                label: İkon
+                name: ikon
+                widget: ikon
+                default: CheckCircle2
+                options:
+                  - { label: "Roket", value: Rocket }
+                  - { label: "Deney şişesi (Ar-Ge)", value: FlaskConical }
+                  - { label: "Belge", value: FileText }
+                  - { label: "Kişiler", value: Users }
+                  - { label: "Ödül", value: Award }
+                  - { label: "Bina", value: Building2 }
+                  - { label: "Zil", value: Bell }
+                  - { label: "Şimşek", value: Zap }
+                  - { label: "Mesaj balonu", value: MessageSquare }
+                  - { label: "Katmanlar", value: Layers }
+                  - { label: "Onay işareti", value: CheckCircle2 }
+                  - { label: "Saat", value: Clock }
+                  - { label: "Evrak çantası", value: Briefcase }
+                  - { label: "Hesap makinesi", value: Calculator }
+                  - { label: "Resmî kurum", value: Landmark }
+                  - { label: "Terazi (hukuk)", value: Scale }
+                  - { label: "Kalkan (güvence)", value: ShieldCheck }
+                  - { label: "Yükselen grafik", value: TrendingUp }
+                  - { label: "Kumbara", value: PiggyBank }
+                  - { label: "Fiş / fatura", value: Receipt }
+                  - { label: "Ampul (fikir)", value: Lightbulb }
+                  - { label: "Tokalaşma", value: Handshake }
+                  - { label: "Dünya", value: Globe }
+                  - { label: "Hedef", value: Target }
+                  - { label: "Açık kitap", value: BookOpen }
+                  - { label: "Kep (eğitim)", value: GraduationCap }
+                  - { label: "Yaprak (tarım)", value: Leaf }
+                  - { label: "Fabrika", value: Factory }
+                  - { label: "Madenî para", value: Coins }
+                  - { label: "Yüzde rozeti", value: BadgePercent }
+              - &renk
+                label: Renk
+                name: renk
+                widget: select
+                default: navy
+                options:
+                  - { label: "Lacivert", value: navy }
+                  - { label: "Altın", value: gold }
+          - { label: Kart buton metni, name: kartButonMetni, widget: string }
+          - label: Kart butonlarının açacağı sayfa
+            name: kartButonBaglantisi
+            widget: baglanti
+            hint: Listeden bir sayfa seçin. Makale veya dış site için "Özel bağlantı" seçeneğini kullanın.
+          - label: Alt bölüm (sayfa sonu çağrısı)
+            name: altBolum
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Üst başlık, name: ustBaslik, widget: string }
+              - { label: Metin, name: metin, widget: text, hint: "Satır sonları sayfada korunur." }
+              - { label: Buton metni, name: butonMetni, widget: string }
+              - &butonBaglantisi
+                label: Butonun açacağı sayfa
+                name: butonBaglantisi
+                widget: baglanti
+                hint: Listeden bir sayfa seçin. Makale veya dış site için "Özel bağlantı" seçeneğini kullanın.
+
+      # ─── MEVZUAT ─────────────────────────────────────────────────────────────
+      - name: mevzuat
+        label: Mevzuat ve Teşvikler
+        file: content/sayfalar/mevzuat.json
+        fields:
+          - { label: Üst etiket, name: rozet, widget: string }
+          - *vurguluBaslik
+          - { label: Açıklama, name: aciklama, widget: text }
+          - { label: Teşvik listesi başlığı, name: tesvikListesiBasligi, widget: string }
+          - label: Kanun kartları
+            name: kanunlar
+            widget: list
+            label_singular: Kanun
+            summary: "{{fields.kanunNo}} – {{fields.kanunAdi}}"
+            min: 1
+            fields:
+              - { label: Kanun numarası, name: kanunNo, widget: string, hint: "Örnek → 4691 Sayılı Kanun" }
+              - { label: Kanun adı, name: kanunAdi, widget: string }
+              - { label: Rozet, name: rozet, widget: string, hint: "Kartın sağ üstündeki etiket (ör. Teknokent)." }
+              - *renk
+              - { label: Kısa açıklama, name: aciklama, widget: text }
+              - label: Teşvik kalemleri
+                name: tesvikler
+                widget: list
+                label_singular: Teşvik
+                summary: "{{fields.baslik}} ({{fields.rozet}})"
+                fields:
+                  - { label: Teşvik adı, name: baslik, widget: string }
+                  - { label: Açıklama, name: aciklama, widget: text }
+                  - { label: Oran / rozet, name: rozet, widget: string, hint: "Örnek → %100, İstisna, 500K TL" }
+              - { label: Buton metni, name: butonMetni, widget: string }
+          - label: Kart butonlarının açacağı sayfa
+            name: butonBaglantisi
+            widget: baglanti
+            hint: Listeden bir sayfa seçin. Makale veya dış site için "Özel bağlantı" seçeneğini kullanın.
+          - label: Önemli hatırlatma kutusu
+            name: hatirlatma
+            widget: object
+            fields:
+              - { label: Başlık, name: baslik, widget: string }
+              - { label: Metin, name: metin, widget: bicimliMetin, hint: "Kalın yazmak için metni seçip K düğmesine basın." }
+
+      # ─── HAKKIMIZDA ──────────────────────────────────────────────────────────
+      - name: hakkimizda
+        label: Hakkımızda
+        file: content/sayfalar/hakkimizda.json
+        fields:
+          - { label: Üst etiket, name: rozet, widget: string }
+          - *vurguluBaslik
+          - { label: Açıklama, name: aciklama, widget: text }
+          - { label: Sertifika listesi başlığı, name: sertifikaBasligi, widget: string }
+          - label: Firma özeti kutusu (lacivert)
+            name: firmaOzeti
+            widget: object
+            fields:
+              - { label: Üst başlık, name: ustBaslik, widget: string }
+              - { label: Başlık, name: baslik, widget: string }
+              - { label: Metin, name: metin, widget: text }
+              - { label: Buton metni, name: butonMetni, widget: string }
+              - *butonBaglantisi
+              - label: Rozetler
+                name: rozetler
+                widget: list
+                label_singular: Rozet
+                summary: "{{fields.metin}}"
+                fields:
+                  - { label: Rozet metni, name: metin, widget: string }
+                  - *ikon
+
+      # ─── EKİP ────────────────────────────────────────────────────────────────
+      - name: ekip
+        label: Ekip Üyeleri
+        file: content/sayfalar/ekip.json
+        fields:
+          - label: Ekip üyeleri
+            name: uyeler
+            widget: list
+            label_singular: Ekip üyesi
+            summary: "{{fields.ad}} – {{fields.unvan}}"
+            min: 1
+            hint: Sıralamayı sürükleyerek değiştirin. Üyeler Hakkımızda bölümünde sırayla sağlı sollu yerleşir.
+            fields:
+              - { label: Ad soyad (sitede görünen), name: ad, widget: string, hint: "Örnek → Saadet DURUKAN" }
+              - { label: İsim öneki, name: unvanOneki, widget: string, required: false, hint: "Örnek → SMMM" }
+              - { label: Unvan, name: unvan, widget: string }
+              - label: Fotoğraf
+                name: foto
+                widget: image
+                choose_url: false
+                # Yeni fotoğraflar public/uploads'a yüklenir. Mevcut fotoğraflar sitenin ana
+                # klasöründe kalır ve adresleri (ör. /kemal-kokden.webp) geçerliliğini korur.
+                hint: Dikey veya kare, en az 800 piksel genişliğinde bir fotoğraf önerilir.
+              - { label: Fotoğraf açıklaması, name: fotoAciklamasi, widget: string, hint: "Örnek → Mali Müşavir Kemal Kökden" }
+              - label: Vurgu rengi
+                name: vurguRengi
+                widget: select
+                default: navy
+                options:
+                  - { label: "Altın", value: gold }
+                  - { label: "Lacivert", value: navy }
+              - label: Biyografi paragrafları
+                name: biyografi
+                widget: list
+                label_singular: Paragraf
+                collapsed: false
+                field: { label: Paragraf, name: paragraf, widget: bicimliMetin }
+                hint: Her paragraf ayrı bir madde olarak eklenir. Son paragraf daha açık renkte gösterilir.
+              - label: Ruhsat ve sertifikalar
+                name: sertifikalar
+                widget: list
+                label_singular: Sertifika
+                collapsed: false
+                required: false
+                field: { label: Sertifika, name: sertifika, widget: string }
+              - label: Ana sayfada fotoğrafını göster
+                name: anaSayfadaGoster
+                widget: boolean
+                default: false
+                required: false
+                hint: Ana sayfanın giriş bölümünde en fazla 2 kişi gösterilebilir.
+              - label: Ana sayfa fotoğraf oranı
+                name: anaSayfaFotoOrani
+                widget: select
+                required: false
+                default: "1 / 1"
+                options:
+                  - { label: "Kare", value: "1 / 1" }
+                  - { label: "Dikey (4:5)", value: "4 / 5" }
+                  - { label: "Dikey (3:4)", value: "3 / 4" }
+                  - { label: "Uzun dikey", value: "1200 / 1700" }
+              - label: Kurucu ortak
+                name: kurucu
+                widget: boolean
+                default: false
+                required: false
+                hint: Arama motorlarına firmanın kurucusu olarak bildirilir.
+              - label: Arama motoru bilgileri
+                name: yapisalVeri
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: Ad soyad (normal yazım), name: ad, widget: string, required: false, hint: "Örnek → Saadet Durukan" }
+                  - { label: Uzun unvan, name: unvan, widget: string, required: false }
+
+      # ─── NEDEN BİZ ───────────────────────────────────────────────────────────
+      - name: neden-biz
+        label: Neden Biz
+        file: content/sayfalar/neden-biz.json
+        fields:
+          - { label: Üst etiket, name: rozet, widget: string }
+          - *vurguluBaslik
+          - { label: Açıklama, name: aciklama, widget: text }
+          - label: Uzmanlık kartı (lacivert büyük kart)
+            name: uzmanlikKarti
+            widget: object
+            fields:
+              - label: Başlık
+                name: baslik
+                widget: vurguluBaslik
+                hint: Altın renkli gösterilecek kelimeyi seçip "★ Seçili kelimeleri renkli yap" düğmesine basın.
+              - { label: Açıklama, name: aciklama, widget: text }
+              - label: Uzmanlık maddeleri
+                name: maddeler
+                widget: list
+                label_singular: Madde
+                collapsed: false
+                field: { label: Madde, name: madde, widget: string }
+              - { label: Buton metni, name: butonMetni, widget: string }
+              - *butonBaglantisi
+          - label: Özellik kartları
+            name: kartlar
+            widget: list
+            label_singular: Kart
+            summary: "{{fields.baslik}}"
+            fields:
+              - { label: Başlık, name: baslik, widget: string }
+              - { label: Açıklama, name: aciklama, widget: text }
+              - *ikon
+              - *renk
+          - label: Alt randevu şeridi
+            name: altBanner
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Üst başlık, name: ustBaslik, widget: string }
+              - { label: Metin, name: metin, widget: string }
+              - { label: Buton metni, name: butonMetni, widget: string }
+              - *butonBaglantisi
+
+      # ─── İLETİŞİM ────────────────────────────────────────────────────────────
+      - name: iletisim
+        label: İletişim Bölümü ve Formu
+        file: content/sayfalar/iletisim.json
+        fields:
+          - label: Üst etiket
+            name: rozet
+            widget: string
+            hint: Telefon, e-posta, adres ve çalışma saatleri Ayarlar → İletişim Bilgileri bölümünden yönetilir.
+          - *vurguluBaslik
+          - { label: Açıklama, name: aciklama, widget: text }
+          - label: İletişim formu
+            name: form
+            widget: object
+            fields:
+              - { label: Form başlığı, name: baslik, widget: string }
+              - label: Konu seçenekleri
+                name: konular
+                widget: list
+                label_singular: Konu
+                collapsed: false
+                field: { label: Konu, name: konu, widget: string }
+                hint: Formdaki "Konu" açılır listesinde görünen seçenekler. Sürükleyerek sıralayın.
+              - { label: Gönder butonu, name: gonderButonu, widget: string }
+              - { label: Başarı mesajı başlığı, name: basariBasligi, widget: string }
+              - { label: Başarı mesajı metni, name: basariMetni, widget: text }
+              - { label: Yeni mesaj butonu, name: yeniMesajButonu, widget: string }
+              - { label: Telefon öncesi metin, name: telefonOnMetni, widget: string, hint: 'Formun altındaki "veya doğrudan arayın" ifadesi.' }
+          - { label: WhatsApp kartı metni, name: whatsappKartMetni, widget: string }
+          - { label: Yol tarifi butonu, name: yolTarifiButonu, widget: string }
+
+      # ─── MAKALELER SAYFASI ───────────────────────────────────────────────────
+      - name: makaleler-sayfasi
+        label: Makaleler Sayfası
+        file: content/sayfalar/makaleler.json
+        fields:
+          - { label: Üst etiket, name: rozet, widget: string }
+          - *vurguluBaslik
+          - { label: Açıklama, name: aciklama, widget: text }
+          - label: Makale sayfası yan kutusu (Hızlı Danışma)
+            name: danismaKutusu
+            widget: object
+            fields:
+              - { label: Başlık, name: baslik, widget: string }
+              - { label: Metin, name: metin, widget: text }
+              - { label: Buton metni, name: butonMetni, widget: string }
+              - *butonBaglantisi
+              - { label: Alt not, name: altNot, widget: string, required: false }
+          - label: Sayfa sonu çağrısı
+            name: altBanner
+            widget: object
+            fields:
+              - { label: Üst başlık, name: ustBaslik, widget: string }
+              - { label: Başlık, name: baslik, widget: string }
+              - { label: Alt başlık, name: altBaslik, widget: string }
+              - { label: Ana Buton, name: birincilButon, widget: object, fields: *buton }
+              - { label: İkincil Buton, name: ikincilButon, widget: object, fields: *buton }
+
+      # ─── VİDEOLAR ────────────────────────────────────────────────────────────
+      - name: videolar
+        label: Konferans ve Videolar
+        file: content/sayfalar/videolar.json
+        fields:
+          - label: Videolar
+            name: videolar
+            widget: list
+            label_singular: Video
+            summary: "{{fields.baslik}}"
+            required: false
+            hint: >-
+              Listedeki ilk video, Makaleler sayfasında öne çıkan makalenin yanında
+              büyük kartta gösterilir. Diğerleri sayfanın altında "Konferans ve
+              Eğitim Kayıtları" bölümünde listelenir.
+            fields:
+              - label: YouTube bağlantısı
+                name: youtube
+                widget: string
+                pattern: ['(youtube\.com|youtu\.be|^[A-Za-z0-9_-]{11}$)', "Geçerli bir YouTube video bağlantısı girin."]
+                hint: "Örnek → https://www.youtube.com/watch?v=wgb6Ok0UjFk"
+              - { label: Başlık, name: baslik, widget: string }
+              - { label: Kurum / etkinlik, name: kurum, widget: string, required: false }
+              - { label: Açıklama, name: aciklama, widget: text, required: false }
+              - { label: Etiket, name: etiket, widget: string, default: Konferans, required: false }
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  #  AYARLAR (tüm sitede ortak kullanılan bilgiler)
+  # ═══════════════════════════════════════════════════════════════════════════
+  - name: ayarlar
+    label: Ayarlar
+    label_singular: Ayar
+    description: Tüm sitede ortak kullanılan bilgiler. Burada yapılan değişiklik ilgili her yerde otomatik güncellenir.
+    format: json
+    extension: json
+    create: false
+    delete: false
+    files:
+      - name: iletisim
+        label: İletişim Bilgileri
+        file: content/ayarlar/iletisim.json
+        description: Üst menü, alt bilgi, iletişim sayfası ve arama motoru bilgilerinde birlikte kullanılır.
+        fields:
+          - label: Telefon
+            name: telefon
+            widget: string
+            pattern: ['^\+?[0-9](?:[ ()-]?[0-9]){9,14}$', "Geçerli bir telefon numarası girin (10-15 rakam). Örnek → 0 533 613 3485"]
+            hint: Sitede bu yazımla görünür. Örnek → 0 533 613 3485
+          - label: WhatsApp numarası
+            name: whatsapp
+            widget: string
+            required: false
+            pattern: ['^\+?[0-9](?:[ ()-]?[0-9]){9,14}$', "Geçerli bir telefon numarası girin (10-15 rakam). Örnek → 0 533 613 3485"]
+            hint: Yalnızca WhatsApp için farklı bir numara kullanılacaksa doldurun. Boş bırakılırsa yukarıdaki telefon numarası kullanılır.
+          - label: E-posta
+            name: eposta
+            widget: string
+            pattern: ['^[^\s@]+@[^\s@]+\.[^\s@]+$', "Geçerli bir e-posta adresi girin."]
+            hint: Yalnızca sitede görünen adrestir. İletişim formunun gideceği adres sunucu ayarlarındadır.
+          - { label: "Adres (bina, mahalle, cadde, no)", name: adres, widget: string, hint: "Örnek → The Meidan Plaza, Kızıltoprak Mah. Aspendos Bulvarı No:15B" }
+          - { label: Kat / daire, name: katDaire, widget: string, required: false }
+          - { label: İlçe, name: ilce, widget: string }
+          - { label: İl, name: il, widget: string }
+          - { label: Çalışma saatleri, name: calismaSaatleri, widget: string }
+
+      - name: genel
+        label: Kurumsal Bilgiler, Logo ve İstatistikler
+        file: content/ayarlar/genel.json
+        fields:
+          - { label: Marka adı, name: markaAdi, widget: string, hint: "Logonun yanında görünen ad." }
+          - { label: Marka alt başlığı, name: markaAltBasligi, widget: string }
+          - { label: Kurum adı, name: kurumAdi, widget: string, hint: "Tarayıcı sekmesinde ve arama sonuçlarında kullanılır." }
+          - { label: Ticari unvan, name: ticariUnvan, widget: string, hint: "Telif satırında ve iletişim kartında görünür." }
+          - label: Logo
+            name: logo
+            widget: image
+            choose_url: false
+            hint: Şeffaf arka planlı PNG önerilir. Yükseklik otomatik ayarlanır.
+          - { label: Logo açıklaması, name: logoAciklamasi, widget: string }
+          - { label: Üyelik rozeti, name: uyelikRozeti, widget: string, hint: "Alt bilgide ve makale sayfasında görünür (ör. TÜRMOB Üyesi)." }
+          - label: İstatistikler
+            name: istatistikler
+            widget: list
+            label_singular: İstatistik
+            summary: "{{fields.deger}} – {{fields.anaSayfaEtiketi}}"
+            min: 2
+            max: 4
+            hint: Ana sayfadaki rakam şeridi ve Hakkımızda bölümündeki lacivert kutuda birlikte kullanılır.
+            fields:
+              - { label: Değer, name: deger, widget: string, hint: "Örnek → 23, 50+, 4M₺+" }
+              - { label: Ana sayfa etiketi, name: anaSayfaEtiketi, widget: string }
+              - { label: Hakkımızda etiketi, name: hakkimizdaEtiketi, widget: string }
+              - label: Hakkımızda bölümündeki sırası
+                name: hakkimizdaSirasi
+                widget: number
+                value_type: int
+                min: 1
+                required: false
+                hint: Boş bırakılırsa listedeki sıra kullanılır.
+
+      - name: menu
+        label: Üst Menü ve Alt Bilgi (Footer)
+        file: content/ayarlar/menu.json
+        fields:
+          - label: Üst menü
+            name: ustMenu
+            widget: object
+            hint: Menü sayfalarının adresleri sabittir; yalnızca görünen adları değiştirilebilir.
+            fields:
+              - { label: Ana Sayfa, name: anaSayfa, widget: string }
+              - { label: Hizmetler, name: hizmetler, widget: string }
+              - { label: Mevzuat, name: mevzuat, widget: string }
+              - { label: Makaleler, name: makaleler, widget: string }
+              - { label: Hakkımızda, name: hakkimizda, widget: string }
+              - { label: İletişim, name: iletisim, widget: string }
+              - { label: Sağdaki buton metni, name: butonMetni, widget: string }
+              - *butonBaglantisi
+          - label: Alt bilgi (footer)
+            name: altBilgi
+            widget: object
+            fields:
+              - { label: Logo altındaki açıklama, name: aciklama, widget: text }
+              - { label: Hizmetler sütun başlığı, name: hizmetlerBasligi, widget: string, hint: "Bu sütundaki bağlantılar Hizmetler listesinden otomatik oluşturulur." }
+              - { label: Mevzuat sütun başlığı, name: mevzuatBasligi, widget: string }
+              - { label: İletişim sütun başlığı, name: iletisimBasligi, widget: string }
+              - label: Mevzuat bağlantıları
+                name: mevzuatBaglantilari
+                widget: list
+                label_singular: Bağlantı
+                summary: "{{fields.etiket}}"
+                fields:
+                  - { label: Görünen ad, name: etiket, widget: string }
+                  - label: Açılacak sayfa
+                    name: baglanti
+                    widget: baglanti
+                    default: /mevzuat
+                    hint: Listeden bir sayfa seçin. Makale veya dış site için "Özel bağlantı" seçeneğini kullanın.
+              - { label: Yol tarifi bağlantı metni, name: yolTarifiMetni, widget: string }
+              - { label: WhatsApp buton metni, name: whatsappButonu, widget: string }
+              - { label: Telif metni, name: telifMetni, widget: string, hint: "Yıl ve ticari unvan otomatik eklenir." }
+
+      - name: kategoriler
+        label: Makale Kategorileri
+        file: content/ayarlar/kategoriler.json
+        fields:
+          - label: Kategoriler
+            name: kategoriler
+            widget: list
+            label_singular: Kategori
+            summary: "{{fields.ad}}"
+            min: 1
+            hint: >-
+              Kategori adını değiştirmek güvenlidir: makaleler kategoriye değişmeyen bir
+              kimlikle bağlıdır. Makalesi olan bir kategori silinemez; önce o makaleleri
+              başka bir kategoriye taşıyın. Makalesi olmayan kategoriler sitede gösterilmez.
+            fields:
+              - { label: Kategori kimliği, name: id, widget: kategoriKimligi }
+              - { label: Kategori adı, name: ad, widget: string }
+              - label: Renk
+                name: renk
+                widget: select
+                default: mavi
+                options:
+                  - { label: "Amber", value: amber }
+                  - { label: "Mavi", value: mavi }
+                  - { label: "Zümrüt", value: zumrut }
+                  - { label: "Turkuaz", value: turkuaz }
+                  - { label: "Mor", value: mor }
+                  - { label: "Gri", value: gri }
+
+      - name: seo
+        label: SEO (Arama Motoru Ayarları)
+        file: content/ayarlar/seo.json
+        fields:
+          - { label: Ana sayfa başlığı, name: varsayilanBaslik, widget: string, hint: "Google'da ve tarayıcı sekmesinde görünen başlık (60–70 karakter önerilir)." }
+          - { label: Ana sayfa açıklaması, name: varsayilanAciklama, widget: text, hint: "Google'da başlığın altında görünen açıklama." }
+          - { label: Anahtar kelimeler, name: anahtarKelimeler, widget: etiketler, hint: "Kelimeyi yazıp Enter'a basın. Virgülle ayrılmış listeyi yapıştırabilirsiniz." }
+          - { label: Sosyal medya paylaşım açıklaması, name: paylasimAciklamasi, widget: text }
+          - { label: Sosyal medya paylaşım görseli, name: paylasimGorseli, widget: image, choose_url: false, required: false, hint: "Boş bırakılırsa logo kullanılır. 1200×630 piksel önerilir." }
+          - { label: Kurum açıklaması (arama motorları için), name: kurumAciklamasi, widget: text }
+          - { label: Alternatif kurum adları, name: alternatifAdlar, widget: etiketler, required: false }
+          - { label: Uzmanlık alanları, name: uzmanlikAlanlari, widget: etiketler, required: false }
+          - label: Sayfa SEO bilgileri
+            name: sayfalar
+            widget: object
+            fields:
+              - label: Hizmetler sayfası
+                name: hizmetler
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Başlık, name: baslik, widget: string, hint: "60 karakteri geçmemesi önerilir. Sonuna kurum adı otomatik eklenir." }
+                  - { label: Açıklama, name: aciklama, widget: text, hint: "160 karakter civarı önerilir." }
+                  - { label: Anahtar kelimeler, name: anahtarKelimeler, widget: etiketler, required: false }
+              - label: Mevzuat sayfası
+                name: mevzuat
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Başlık, name: baslik, widget: string, hint: "60 karakteri geçmemesi önerilir. Sonuna kurum adı otomatik eklenir." }
+                  - { label: Açıklama, name: aciklama, widget: text, hint: "160 karakter civarı önerilir." }
+                  - { label: Anahtar kelimeler, name: anahtarKelimeler, widget: etiketler, required: false }
+              - label: Hakkımızda sayfası
+                name: hakkimizda
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Başlık, name: baslik, widget: string, hint: "60 karakteri geçmemesi önerilir. Sonuna kurum adı otomatik eklenir." }
+                  - { label: Açıklama, name: aciklama, widget: text, hint: "160 karakter civarı önerilir." }
+                  - { label: Anahtar kelimeler, name: anahtarKelimeler, widget: etiketler, required: false }
+              - label: İletişim sayfası
+                name: iletisim
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Başlık, name: baslik, widget: string, hint: "60 karakteri geçmemesi önerilir. Sonuna kurum adı otomatik eklenir." }
+                  - { label: Açıklama, name: aciklama, widget: text, hint: "160 karakter civarı önerilir." }
+                  - { label: Anahtar kelimeler, name: anahtarKelimeler, widget: etiketler, required: false }
+              - label: Makaleler sayfası
+                name: makaleler
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Başlık, name: baslik, widget: string, hint: "60 karakteri geçmemesi önerilir. Sonuna kurum adı otomatik eklenir." }
+                  - { label: Açıklama, name: aciklama, widget: text, hint: "160 karakter civarı önerilir." }
+                  - { label: Anahtar kelimeler, name: anahtarKelimeler, widget: etiketler, required: false }
+          - label: Tüm makalelere eklenen anahtar kelimeler
+            name: makaleEkAnahtarKelimeleri
+            widget: etiketler
+            required: false

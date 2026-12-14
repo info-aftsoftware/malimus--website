@@ -1,0 +1,54 @@
+{
+  "uyeler": [
+    {
+      "ad": "Saadet DURUKAN",
+      "unvanOneki": "SMMM",
+      "unvan": "Kurucu & Yönetici ORTAK",
+      "foto": "/saadet-durukan-2026.jpg",
+      "fotoAciklamasi": "Saadet Durukan",
+      "vurguRengi": "gold",
+      "biyografi": [
+        "Saadet Durukan, 23 yılı aşkın mesleki kariyeri boyunca Türkiye'nin önde gelen teknokentlerinde faaliyet gösteren yazılım, donanım, Ar-Ge ve tasarım firmalarının mali süreçlerini bizzat yönetmiştir. 4691 ve 5746 sayılı kanunların getirdiği karmaşık mevzuat çerçevesinde danışmanlık verdiği firmalara stratejik bir mali güvence sağlamış; vergi istisnası, SGK prim desteği ve gelir vergisi stopajı muafiyeti uygulamalarında sektörde referans bir uzmanlık geliştirmiştir.",
+        "Mali müşavirlik kariyerine paralel olarak 20 yılı aşkın süre boyunca tarım sektöründe CFO görevini üstlenmiş; bu süreçte TKDK, IPARD ve Tarım ve Orman Bakanlığı destekleri başta olmak üzere tarımsal hibe ve teşvik programlarının başvurudan ödeme aşamasına kadar olan tüm süreçlerini yürütmüştür. Bu çok sektörlü deneyim, teknopark ve tarım alanındaki hibe mekanizmalarına aynı anda hakim olmasını mümkün kılmıştır.",
+        "TÜBİTAK, KOSGEB, Sanayi ve Teknoloji Bakanlığı ile Avrupa Birliği destekli hibe programlarında yüzlerce projenin mali yapılandırması ve denetim hazırlığını yürütmüştür. Her yıl değişen teşvik parametrelerini, Hazine ve Maliye Bakanlığı'nın güncel tebliğlerini ve teknokent yönetim şirketlerinin gerekliliklerini yakından takip ederek danışmanlık verdiği firmaların yasal haklarından eksiksiz yararlanmasını sağlamaktadır."
+      ],
+      "sertifikalar": [
+        "S.M. Mali Müşavirlik Ruhsatı — 2003",
+        "Selçuk Üniversitesi — Muhasebe ve Denetim Yüksek Lisansı",
+        "STK'lar ve Dernekler İçin Mali Mevzuat ve Raporlama Eğitimi",
+        "TMS 41 Tarımsal Faaliyetler ve Tarım Muhasebesi Eğitimi Sertifikası"
+      ],
+      "anaSayfadaGoster": true,
+      "anaSayfaFotoOrani": "1 / 1",
+      "kurucu": true,
+      "yapisalVeri": {
+        "ad": "Saadet Durukan",
+        "unvan": "Kurucu & Yönetici Ortak, Serbest Muhasebeci Mali Müşavir (SMMM)"
+      }
+    },
+    {
+      "ad": "Kemal KÖKDEN",
+      "unvanOneki": "SMMM",
+      "unvan": "Kurucu ORTAK",
+      "foto": "/kemal-kokden.webp",
+      "fotoAciklamasi": "Mali Müşavir Kemal Kökden",
+      "vurguRengi": "navy",
+      "biyografi": [
+        "20 yılı aşkın mesleki kariyerinin 16 yılında uluslararası bir tarım şirketinde Muhasebe Yöneticisi olarak görev yapan Kemal Kökden; tarım, inşaat ve teknoloji geliştirme bölgelerindeki (Teknopark) firmalara üst düzey mali ve idari yönetim tecrübesi sunmaktadır.",
+        "Genel ve maliyet muhasebesi, UFRS/IFRS finansal raporlama, dış ticaret, KDV iadesi ile İK, bordro ve iş hukuku süreçlerini bizzat yönetmektedir. 4691 ve 5746 sayılı kanunlar kapsamındaki Ar-Ge/Teknopark teşvikleri ile IPARD, KKYDP ve tarımsal hibe-destek mekanizmalarında uzmanlaşmış olup farklı sektörlerdeki işletmelere muhasebe, finans, vergi ve yönetim danışmanlığı sağlamaktadır.",
+        "Stratejik muhasebe, finansal yapılanma, vergi optimizasyonu ve yönetim danışmanlığında finansal disiplin, mevzuata tam uyum ve maliyet/teşvik optimizasyonunu merkeze alan kurumsal bir danışmanlık yaklaşımı benimsemektedir."
+      ],
+      "sertifikalar": [
+        "S.M. Mali Müşavirlik Ruhsatı — 2016",
+        "Muhasebe ve Denetim Yüksek Lisansı"
+      ],
+      "anaSayfadaGoster": true,
+      "anaSayfaFotoOrani": "1200 / 1700",
+      "kurucu": true,
+      "yapisalVeri": {
+        "ad": "Kemal Kökden",
+        "unvan": "Kurucu Ortak, Serbest Muhasebeci Mali Müşavir (SMMM)"
+      }
+    }
+  ]
+}

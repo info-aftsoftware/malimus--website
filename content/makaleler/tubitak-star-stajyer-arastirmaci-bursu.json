@@ -1,0 +1,73 @@
+{
+  "baslik": "TÜBİTAK STAR Programı: Projelerinize Sıfır Maliyet ile Dinamik Ekip",
+  "slug": "tubitak-star-stajyer-arastirmaci-bursu",
+  "ozet": "TÜBİTAK 2247-C Stajyer Araştırmacı Burs Programı (STAR), destekli Ar-Ge projelerine katılacak lisans öğrencilerine burs sağlar. Proje yürütücüleri için sıfır bütçe yükü, operasyonel destek ve gelecek yetenekleri seçme şansı sunan bu program hakkında detaylı rehber.",
+  "kategori": "tubitak",
+  "tarih": "2025-03-20",
+  "yazar": "Saadet Durukan",
+  "okumaSuresi": 7,
+  "etiketler": [
+    "TÜBİTAK",
+    "STAR Programı",
+    "stajyer",
+    "burs",
+    "Ar-Ge"
+  ],
+  "oneCikan": false,
+  "yayinda": true,
+  "kapakRengi": "mor",
+  "icerik": [
+    {
+      "tur": "paragraf",
+      "metin": "TÜBİTAK STAR Programı (2247-C Stajyer Araştırmacı Burs Programı), TÜBİTAK tarafından desteklenen Ar-Ge projelerine katılacak nitelikli lisans öğrencilerine aylık burs sağlayan bir destek mekanizmasıdır. Proje yürütücüsü açısından bakıldığında, bu program projelerinize dinamik insan gücü katarken bütçe yükü getirmeyen benzersiz bir fırsattır."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "STAR Bursiyerinin Proje Yürütücüsüne Sağladığı Avantajlar"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Burs Yükü Yok: Öğrencinin aylık burs tutarı doğrudan TÜBİTAK tarafından ödenir, proje bütçesinden tek kuruş çıkmaz.",
+        "Operasyonel Destek: Literatür taraması, veri girişi, laboratuvar çalışmaları gibi rutin görevlerde hız kazanırsınız.",
+        "Gelecek Yetenekleri Seçme: Başarılı stajyer, mezuniyet sonrası Yüksek Lisans, Doktora veya tam zamanlı Ar-Ge personeli olarak işletmenize katılabilir.",
+        "Akademik Prestij: TÜBİTAK STAR bursiyeri yetiştiren bir proje yürütücüsü olmak, kurumsal görünürlüğü artırır."
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Proje Uygunluğu Şartları"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Her proje STAR bursiyeri alamaz. Projenizin şu kriterleri karşılaması gerekir:"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "TÜBİTAK Destekli Proje: Yürütülen projenizin TÜBİTAK (1001, 1003, 1004, 1007, 1501, 1507, 1509 vb. çağrılar) tarafından desteklenmesi veya TÜBİTAK Merkez/Enstitülerinde yürütülmesi zorunludur.",
+        "Aktif Proje Durumu: Proje aktif olmalı ve burs dönemi boyunca devam etmelidir.",
+        "Kontenjan Limiti: Her projenin büyüklüğüne göre alabileceği öğrenci sayısı sınırlıdır (genelde 1-5 kişi)."
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Başvuru Süreci"
+    },
+    {
+      "tur": "numarali",
+      "maddeler": [
+        "TÜBİTAK STAR Portalına Giriş: Proje yürütücüsü olarak sisteme giriş yapın.",
+        "Kontenjan Talep: 'STAR Bursiyeri Almak İstiyorum' şeklinde talepte bulunun.",
+        "Proje Onayı: Projenizin öğrenci kontenjanını sistem üzerinden onaylayın.",
+        "Aday Listesi: Uygun adaylar portaldan işlenmeye hazır hale gelir.",
+        "Seçim ve Yerleştirme: Seçilen bursiyerler projenize atanır ve burs başlar."
+      ]
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "Burs tutarları yıllık olarak güncellenir. 2025-2026 döneminde her stajyer için ortalama 5.000-8.000 TL aylık burs öngörülmektedir. Bu rakamlar TÜBİTAK tarafından açıklanacak güncel duyuruyla belirlenecektir.",
+      "stil": "tip"
+    }
+  ]
+}

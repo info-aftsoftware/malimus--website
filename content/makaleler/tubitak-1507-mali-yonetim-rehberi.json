@@ -1,0 +1,97 @@
+{
+  "baslik": "TÜBİTAK 1507 Programında Mali Süreçler ve Raporlama",
+  "slug": "tubitak-1507-mali-yonetim-rehberi",
+  "ozet": "TÜBİTAK 1507 KOBİ Ar-Ge Başlangıç Destek Programı kapsamında mali süreçlerin yönetimi, desteklenen gider kalemleri, raporlama zorunlulukları, proje muhasebesi kurulumu ve denetim hazırlığı için kapsamlı rehber.",
+  "kategori": "tubitak",
+  "tarih": "2025-02-05",
+  "yazar": "Uzman Ekibimiz",
+  "okumaSuresi": 9,
+  "etiketler": [
+    "TÜBİTAK",
+    "1507",
+    "kobi ar-ge",
+    "mali raporlama",
+    "proje muhasebesi",
+    "hibe"
+  ],
+  "oneCikan": false,
+  "yayinda": true,
+  "kapakRengi": "mor",
+  "icerik": [
+    {
+      "tur": "paragraf",
+      "metin": "TÜBİTAK 1507 KOBİ Ar-Ge Başlangıç Destek Programı, küçük ve orta büyüklükteki işletmelerin ilk Ar-Ge projelerini hayata geçirmelerine destek olmak amacıyla tasarlanmış önemli bir hibe programıdır. Program, onaylanan proje bütçesinin belirli bir bölümünü geri ödemesiz hibe olarak karşılamakta; ancak karşılığında titiz bir mali yönetim ve raporlama süreci gerektirmektedir. Başlangıçtan itibaren doğru kurulan bir proje muhasebesi, hem hibe uyumluluğunu güvence altına alır hem de olası denetim risklerini minimize eder."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "1507 Programı Nedir?"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "TÜBİTAK 1507, KOBİ statüsündeki firmaların Ar-Ge faaliyetlerini teşvik etmek amacıyla düzenlenen periyodik başvuruya açık bir hibe programıdır. Onaylanan projelerde uygun maliyetlerin %75'ine kadar geri ödemesiz destek sağlanmakta; proje süresi genellikle 12 ila 24 ay arasında belirlenmektedir. Program, daha önce TÜBİTAK projesi yürütmemiş KOBİ'lere öncelik tanıyarak ilk proje deneyimini kolaylaştırmayı hedeflemektedir."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Desteklenen Gider Kalemleri"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Ar-Ge personel giderleri: Projede görevli araştırmacı, mühendis ve teknikerlerin brüt ücretleri ve işveren yasal yükümlülükleri",
+        "Seyahat giderleri: Proje kapsamındaki yurt içi ve yurt dışı seyahat, konaklama ve ulaşım giderleri (üst sınırlarla)",
+        "Alet, teçhizat ve yazılım: Proje için satın alınan makine, cihaz, ölçüm aleti ve lisanslı yazılımlar",
+        "Hammadde ve sarf malzemeleri: Ar-Ge çalışmalarında doğrudan kullanılan malzeme maliyetleri",
+        "Danışmanlık ve hizmet alımı: Üniversite, araştırma enstitüsü veya uzman firmalardan alınan teknik hizmetler",
+        "Prototip ve test giderleri: Geliştirilen ürünün prototipine ve test süreçlerine ait maliyetler",
+        "Fikri mülkiyet hakları: Patent başvurusu, tescil ve koruma giderleri"
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Mali Raporlama Zorunlulukları"
+    },
+    {
+      "tur": "numarali",
+      "maddeler": [
+        "Ara dönem harcama raporu: Her 6 ayda bir TÜBİTAK'a sunulacak, dönem giderlerini fatura ve ödeme belgesiyle destekleyen ayrıntılı rapor",
+        "Dönem sonu teknik ve mali rapor: Her proje döneminin kapanışında hazırlanacak, gerçekleşen harcamalar ile teknik ilerlemeyi birlikte değerlendiren kapsamlı belge",
+        "Fatura–banka dekontu–muhasebe kaydı eşleştirmesi: Tüm harcamaların üçlü mutabakat yöntemiyle belgelenmesi",
+        "Bütçe değişikliği başvurusu: Onaylı bütçe kalemleri arasında %20'yi aşan aktarımlar için önceden TÜBİTAK onayı alınması zorunludur",
+        "Proje kapanış mali raporu: Tüm harcamaları, bütçe sapmalarını ve nihai sonuçları özetleyen kapanış belgesi"
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Proje Muhasebesi: Özel Hesap Yapısı"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Her TÜBİTAK projesi için mevcut muhasebe planı içinde bağımsız bir maliyet merkezi açılmalıdır. Proje kapsamındaki tüm gelir ve giderler bu merkeze kaydedilmeli; personel ücretlerinin projeye atfedilen kısmı aylık onaylı timesheet'lere dayanarak dağıtılmalıdır. Avans ödemeler ertelenmiş gelir hesabında (358) takip edilmeli, hak edilen hibe tutarı ise gerçekleşen gidere paralel biçimde diğer olağan gelirler (649) hesabına alınmalıdır."
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "MUHASEBE KAYDI YAPISI:\n• 740 – Proje Personel Gideri (maliyet merkezi: proje kodu)\n• 741 – Proje Malzeme ve Sarf Gideri\n• 742 – Dışarıdan Sağlanan Teknik Hizmetler\n• 358 – Ertelenmiş TÜBİTAK Hibe Geliri (avans için)\n• 649 – Hak Edilen Hibe Tutarı (gerçekleşen gidere göre)\n\nBu yapı denetim raporlamasını ve TÜBİTAK harcama tablolarının hazırlanmasını önemli ölçüde kolaylaştırır.",
+      "stil": "info"
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Denetim Hazırlığı: En Sık Sorulan Konular"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Personel timesheet'lerinin proje kodu bazında imzalı ve eksiksiz olması; aylık onay döngüsünün oluşturulması",
+        "Ekipman alımlarında muayene-kabul tutanağı ve teslim belgesinin fatura ile birlikte arşivlenmesi",
+        "Danışmanlık hizmetlerinde sözleşme, faaliyet raporu ve faturanın tek dosyada toplanması",
+        "Yurt dışı seyahatlerin katılım belgesi (davetiye, sertifika vb.) ile kanıtlanması",
+        "Banka ekstrelerinin fatura ödemeleriyle mutabakatının her dönem yapılarak saklanması",
+        "Bütçe sapma raporunun her ara dönemde hazırlanması ve gerekçe notlarının eklenmesi"
+      ]
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "DENETİM UYARISI: TÜBİTAK, proje süresince ve kapanıştan sonra herhangi bir zamanda yerinde denetim yapma hakkını saklı tutar. Usulsüz harcamalar için destek geri istenebilmekte; ilerleyen dönemlerde tüm TÜBİTAK programlarından yararlanma hakkı geçici olarak askıya alınabilmektedir. Tüm proje belgelerinin 10 yıl boyunca eksiksiz muhafaza edilmesi önerilmektedir.",
+      "stil": "warning"
+    }
+  ]
+}

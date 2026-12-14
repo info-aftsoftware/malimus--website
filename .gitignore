@@ -29,3 +29,32 @@ Thumbs.db
 
 # local assistant/tooling state
 .claude/
+
+# yönetim paneli GitHub girişi gizli ayarları (sunucuda public_html dışında durur)
+cms-auth-config.php
+
+# Yönetim paneli API'si: gizli ayar, veri klasörü, özel anahtarlar ve yerel test ortamı
+cms-api-config.php
+cms-api-veri/
+*.pem
+.yerel-test/
+
+# Public depo koruması (üretim hazırlığı, 14.12.2026): bu dosyalar asla depoya girmez
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+*.sqlite
+*.db
+kullanicilar.json
+test-kullanicilari*
+ftp-*.txt
+*.netrc
+.netrc
+.ftp-deploy-sync-state.json
+.yayin-surumu
+*.bundle
+*.tar.gz
+*.zip
+screencapture-*

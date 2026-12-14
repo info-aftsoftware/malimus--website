@@ -1,0 +1,90 @@
+{
+  "baslik": "Teknokent Firmalarında KDV İstisnası: Koşullar ve Uygulama",
+  "slug": "teknokent-firmalari-kdv-istisnasi",
+  "ozet": "Teknokent firmalarının yazılım teslimlerinde uygulanan KDV istisnası, yurt içi ve yurt dışı teslimlerin farkı, istisna faturası düzenleme kuralları, KDV istisna belgesi alma süreci ve sık yapılan hatalar.",
+  "kategori": "vergi",
+  "tarih": "2025-01-10",
+  "yazar": "Uzman Ekibimiz",
+  "okumaSuresi": 6,
+  "etiketler": [
+    "KDV istisnası",
+    "yazılım",
+    "teknokent",
+    "fatura",
+    "ihracat",
+    "KDVK 17/4-z"
+  ],
+  "oneCikan": false,
+  "yayinda": true,
+  "kapakRengi": "camgobegi",
+  "icerik": [
+    {
+      "tur": "paragraf",
+      "metin": "KDV istisnası, teknokent firmalarının yazılım, Ar-Ge çıktısı ve teknoloji ürünlerini satarken ya da ihraç ederken yararlanabilecekleri önemli bir vergisel avantajdır. Doğru uygulandığında nakit akışına olumlu katkı sağlamakta ve müşterilere rekabetçi fiyat sunma imkânı tanımaktadır. Ancak hatalı uygulama KDV tarhiyatına ve ağır vergi cezalarına yol açabileceğinden kuralların net biçimde anlaşılması kritik önem taşır."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Yasal Dayanak: KDVK Madde 17/4-z"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "3065 Sayılı Katma Değer Vergisi Kanunu'nun 17/4-z maddesi; 4691 Sayılı Kanun kapsamındaki teknoloji geliştirme bölgelerinde faaliyet gösteren mükelleflerin, münhasıran bu bölgelerde ürettikleri yazılım ürünlerinin teslimini KDV'den istisna tutmaktadır. İstisna yurt içi teslimlerin yanı sıra yurt dışına yapılan teslimleri de kapsamakta; ancak iki teslim türünde farklı prosedürler uygulanmaktadır."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Yurt İçi ve Yurt Dışı Teslimlerin Farkı"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Yurt içi teslimlerde teknokent firmaları, bölgede geliştirdikleri yazılımın kaynak kodunu veya lisans hakkını yurt içindeki müşterilere teslim ederken KDVK 17/4-z kapsamındaki istisnadan yararlanabilir. Yurt dışı teslimlerde ise ihracat istisnası (KDVK Madde 11-12) öncelikli olarak uygulanmakta; bu durum firmalara yüklenilen KDV'yi iade alma hakkı tanımaktadır. İhracat yoluyla elde edilen KDV iadesi, özellikle büyük hacimli projelerde ciddi miktarda nakit akışı iyileşmesi sağlamaktadır."
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "KRİTİK AYRIMA DİKKAT: Yazılımın \"teslimi\" (lisans veya kaynak kodu devri) ile \"hizmet\" niteliğindeki faaliyetler (yazılım geliştirme hizmet sözleşmesi, bakım-destek, danışmanlık) KDV açısından farklı değerlendirilir. 17/4-z istisnası yalnızca \"teslim\" niteliğindeki işlemler için geçerlidir; hizmet niteliğindeki faaliyetler için ayrı istisna hükümleri veya %20 genel KDV uygulaması söz konusu olabilir.",
+      "stil": "info"
+    },
+    {
+      "tur": "baslik2",
+      "metin": "İstisna Faturasının Düzenlenmesi"
+    },
+    {
+      "tur": "numarali",
+      "maddeler": [
+        "Faturada \"4691 Sayılı Kanun kapsamında KDV'den istisnadır (KDVK Mad. 17/4-z)\" ibaresini açıkça yazın",
+        "Teslim edilen yazılım ürününün adını, sürüm numarasını ve lisans kapsamını net biçimde tanımlayın",
+        "Yurt dışı teslimlerde faturayı alıcının ülkesinin para biriminde veya USD/EUR olarak düzenleyebilirsiniz; kur bilgisini mutlaka ekleyin",
+        "E-fatura veya e-arşiv sistemi üzerinden düzenleme yapıyorsanız ilgili senaryo kodunu (ihracat veya tam istisna) doğru seçin",
+        "KDV hesaplamayın; faturada istisna satırı \"0,00 TL KDV\" olarak görünmelidir",
+        "Gümrük çıkışı gerektiren fiziksel teslimlerde gümrük beyanname numarasını fatura açıklamasına ekleyin"
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "KDV İstisna Belgesi ve Yetki Belgesi"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Belirli istisna türlerinde alıcının vergi dairesinden \"istisna belgesi\" alarak satıcıya ibraz etmesi gerekmektedir. Teknokent 17/4-z istisnasında bu belge her işlemde zorunlu olmamakla birlikte, alıcının büyük ölçekli kamu kurumu veya belirli özel sektör alıcısı olduğu durumlarda ek belgeler talep edilebilmektedir. Her dönem güncellenen KDV Genel Uygulama Tebliği bu konudaki temel referans kaynağıdır."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Sık Yapılan Hatalar"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Yazılım \"hizmet\" sözleşmesi kapsamındaki işlemlerin yanlışlıkla \"teslim\" istisnasıyla faturalandırılması",
+        "Teknokent dışında üretilen veya tamamlanan yazılımların bölge istisnasından yararlandırılmaya çalışılması",
+        "Yazılım lisansıyla birlikte sunulan kurulum, eğitim ve destek hizmetlerinin istisna kapsamına dahil edilmesi",
+        "E-fatura sisteminde hatalı senaryo kodu seçilmesi sonucu otomatik KDV hesaplanması",
+        "İhracat KDV iadesi için gereken belgelerin (gümrük beyannamesi, döviz alım belgesi, aracı banka yazısı) zamanında toplanmaması",
+        "KDV beyannamesinin ilgili tam istisna satırına eksik ya da hatalı kayıt girilmesi"
+      ]
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "KDV TARHİYAT RİSKİ: Hatalı KDV istisnası uygulaması tespit edildiğinde KDV aslına ek olarak %50 vergi ziyaı cezası ve gecikme faizi tahakkuk ettirilmektedir. Özellikle yurt içi yazılım teslimleri için istisnayı uygularken mutlaka bir mali müşavirle birlikte çalışın; her işlem için yazılı hukuki dayanak oluşturun ve belgeleyerek saklayın.",
+      "stil": "warning"
+    }
+  ]
+}

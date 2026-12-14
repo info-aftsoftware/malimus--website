@@ -1,0 +1,5 @@
+decap-cms 3.17.3
+Lisans: MIT (https://github.com/decaporg/decap-cms)
+npm bütünlük özeti: sha512-aoNAV1throw76ieMmCVe5qb3EbhbbFdXwG+fTupQqvKVwJYnJVQiFdAwvWeP9+H5prNeXS6mrVbW9cxGD/m6tg==
+Paketlenmiş bağımlılıkların lisansları: decap-cms.js.LICENSE.txt
+decap-cms.js dosyasına 34 düzeltme uygulanmıştır (scripts/decap-yamalar.mjs).

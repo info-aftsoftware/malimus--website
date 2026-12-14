@@ -1,0 +1,25 @@
+# Yönetim paneli API'si: yalnızca index.php çalıştırılabilir; dizin listesi kapalı.
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header always set Cache-Control "no-store, max-age=0"
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# index.php dışındaki her şey (ör. _lib/, gizli dosyalar) reddedilir.
+<IfModule mod_authz_core.c>
+  Require all denied
+  <Files "index.php">
+    Require all granted
+  </Files>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+  <Files "index.php">
+    Order deny,allow
+    Allow from all
+  </Files>
+</IfModule>

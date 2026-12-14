@@ -1,0 +1,29 @@
+{
+  "ustMenu": {
+    "anaSayfa": "Ana Sayfa",
+    "hizmetler": "Hizmetler",
+    "mevzuat": "Mevzuat",
+    "makaleler": "Makaleler",
+    "hakkimizda": "Hakkımızda",
+    "iletisim": "İletişim",
+    "butonMetni": "Randevu Al",
+    "butonBaglantisi": "/iletisim"
+  },
+  "altBilgi": {
+    "aciklama": "4691 ve 5746 Sayılı Kanunlar kapsamında teknoloji firmalarına uzman mali müşavirlik hizmetleri.",
+    "hizmetlerBasligi": "Hizmetler",
+    "mevzuatBasligi": "Mevzuat",
+    "iletisimBasligi": "İletişim",
+    "mevzuatBaglantilari": [
+      { "etiket": "4691 Sayılı Kanun", "baglanti": "/mevzuat" },
+      { "etiket": "5746 Sayılı Kanun", "baglanti": "/mevzuat" },
+      { "etiket": "SGK Teşvikleri", "baglanti": "/mevzuat" },
+      { "etiket": "KDV İstisnası", "baglanti": "/mevzuat" },
+      { "etiket": "Damga Vergisi", "baglanti": "/mevzuat" },
+      { "etiket": "KOSGEB Destekleri", "baglanti": "/mevzuat" }
+    ],
+    "yolTarifiMetni": "Yol tarifi al →",
+    "whatsappButonu": "WhatsApp'tan Yaz",
+    "telifMetni": "Tüm hakları saklıdır."
+  }
+}

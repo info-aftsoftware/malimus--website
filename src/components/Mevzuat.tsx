@@ -10,6 +10,9 @@ import {
   Percent,
   AlertCircle,
 } from "lucide-react";
+import { SatirIci, Vurgulu, TireyiKoru } from "@/components/cms/Metin";
+import { guvenliBaglanti } from "@/lib/icerik-yardimcilari";
+import type { MevzuatSayfasi } from "@/lib/icerik-turleri";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -31,102 +34,6 @@ interface LawCardData {
   incentives: Incentive[];
   ctaText: string;
 }
-
-// ─── Static Data ──────────────────────────────────────────────────────────────
-
-const LAW_CARDS: LawCardData[] = [
-  {
-    id: "kanun-4691",
-    lawNumber: "4691 Sayılı Kanun",
-    lawTitle: "Teknoloji Geliştirme Bölgeleri Kanunu",
-    badge: "Teknokent",
-    accent: "navy",
-    description:
-      "Teknoloji geliştirme bölgelerinde faaliyet gösteren firmalara sağlanan kapsamlı vergi teşvikleri paketi.",
-    incentives: [
-      {
-        title: "Kurumlar Vergisi İstisnası",
-        description:
-          "Yazılım, tasarım ve Ar-Ge faaliyetlerinden elde edilen kazançlar kurumlar vergisinden tam istisna.",
-        badge: "Tam İstisna",
-      },
-      {
-        title: "%100 Gelir Vergisi Stopajı Muafiyeti",
-        description:
-          "Ar-Ge ve destek personelinin ücretleri üzerinden gelir vergisi stopajı alınmaz.",
-        badge: "%100",
-      },
-      {
-        title: "%50 SGK İşveren Payı Desteği",
-        description:
-          "Ar-Ge personelinin sigorta primi işveren hissesinin yarısı Hazine tarafından karşılanır.",
-        badge: "%50",
-      },
-      {
-        title: "KDV İstisnası",
-        description: "Yurt içine teslim edilen yazılım ürünleri KDV'den istisnadır.",
-        badge: "İstisna",
-      },
-      {
-        title: "Damga Vergisi İstisnası",
-        description: "Bölgede yürütülen faaliyetlere ilişkin düzenlenen belgeler.",
-        badge: "İstisna",
-      },
-      {
-        title: "Gümrük Vergisi Muafiyeti",
-        description: "Ar-Ge projelerinde kullanılacak ithal malzemeler.",
-        badge: "Muafiyet",
-      },
-    ],
-    ctaText: "4691 Kapsamında Danışmanlık Al",
-  },
-  {
-    id: "kanun-5746",
-    lawNumber: "5746 Sayılı Kanun",
-    lawTitle: "Ar-Ge ve Tasarım Faaliyetleri Destek Kanunu",
-    badge: "Ar-Ge & Tasarım Merkezi",
-    accent: "gold",
-    description:
-      "Sanayi kuruluşları bünyesindeki Ar-Ge ve Tasarım merkezlerine tanınan geniş kapsamlı vergi ve harcama destekleri.",
-    incentives: [
-      {
-        title: "%100 Ar-Ge İndirimi",
-        description:
-          "Ar-Ge harcamalarının tamamı kurumlar vergisi matrahından indirilebilir.",
-        badge: "%100",
-      },
-      {
-        title: "%50 Artırımlı İndirim Hakkı",
-        description:
-          "Önceki yıla göre artan Ar-Ge harcamaları için ek indirim imkânı.",
-        badge: "+%50",
-      },
-      {
-        title: "%80-%95 GV Stopajı Muafiyeti",
-        description:
-          "Ar-Ge personeli niteliğine göre kademeli gelir vergisi istisnası.",
-        badge: "%80–%95",
-      },
-      {
-        title: "%50 SGK İşveren Payı Desteği",
-        description: "Ar-Ge ve destek personelinin sigorta prim desteği.",
-        badge: "%50",
-      },
-      {
-        title: "Teknogirişim Sermayesi Desteği",
-        description: "500.000 TL'ye kadar hibe destek imkânı.",
-        badge: "500K TL",
-      },
-      {
-        title: "Damga Vergisi İstisnası",
-        description:
-          "Ar-Ge ve tasarım faaliyetlerine ilişkin sözleşme ve belgeler.",
-        badge: "İstisna",
-      },
-    ],
-    ctaText: "5746 Kapsamında Danışmanlık Al",
-  },
-];
 
 // ─── Animation Variants ───────────────────────────────────────────────────────
 
@@ -223,13 +130,16 @@ function IncentiveItem({ incentive, accent }: IncentiveItemProps) {
                 : "bg-gold-100 text-gold-700 border border-gold-200",
             ].join(" ")}
           >
-            <Percent size={8} strokeWidth={3} aria-hidden />
+            {/* Rozet metni zaten "%" içeriyorsa (ör. %100) simge tekrar gösterilmez. */}
+            {!incentive.badge.includes("%") && (
+              <Percent size={8} strokeWidth={3} aria-hidden />
+            )}
             {incentive.badge}
           </span>
         </div>
 
         <p className="text-xs leading-relaxed text-slate-500">
-          {incentive.description}
+          <TireyiKoru metin={incentive.description} />
         </p>
       </div>
     </motion.li>
@@ -240,9 +150,11 @@ function IncentiveItem({ incentive, accent }: IncentiveItemProps) {
 
 interface LawCardProps {
   card: LawCardData;
+  listHeading: string;
+  ctaHref: string;
 }
 
-function LawCard({ card }: LawCardProps) {
+function LawCard({ card, listHeading, ctaHref }: LawCardProps) {
   const isNavy = card.accent === "navy";
   const Icon = isNavy ? Building2 : FlaskConical;
 
@@ -349,14 +261,14 @@ function LawCard({ card }: LawCardProps) {
             isNavy ? "text-navy-300/90" : "text-amber-50/80",
           ].join(" ")}
         >
-          {card.description}
+          <TireyiKoru metin={card.description} />
         </p>
       </div>
 
       {/* ════════════════════ Incentives List ════════════════════ */}
       <div className="flex-1 px-8 py-6">
         <p className="mb-5 text-[10px] font-black uppercase tracking-[0.14em] text-slate-400">
-          Teşvik Kalemleri
+          {listHeading}
         </p>
 
         <motion.ul
@@ -383,7 +295,7 @@ function LawCard({ card }: LawCardProps) {
       {/* ════════════════════ CTA Footer ════════════════════ */}
       <div className="px-8 py-5">
         <a
-          href="/iletisim"
+          href={guvenliBaglanti(ctaHref)}
           className={[
             "group/cta inline-flex w-full items-center justify-center gap-2",
             "rounded-xl px-5 py-3 text-sm font-semibold",
@@ -416,10 +328,26 @@ function LawCard({ card }: LawCardProps) {
  */
 export default function Mevzuat({
   headingLevel = "h2",
+  icerik,
 }: {
   headingLevel?: "h1" | "h2";
-} = {}) {
+  icerik: MevzuatSayfasi;
+}) {
   const Heading = headingLevel === "h1" ? motion.h1 : motion.h2;
+  const lawCards: LawCardData[] = icerik.kanunlar.map((k, i) => ({
+    id: `kanun-${i}`,
+    lawNumber: k.kanunNo,
+    lawTitle: k.kanunAdi,
+    badge: k.rozet,
+    accent: k.renk === "gold" ? "gold" : "navy",
+    description: k.aciklama,
+    incentives: k.tesvikler.map((t) => ({
+      title: t.baslik,
+      description: t.aciklama,
+      badge: t.rozet,
+    })),
+    ctaText: k.butonMetni,
+  }));
 
   return (
     <section
@@ -472,7 +400,7 @@ export default function Mevzuat({
           <motion.div variants={fadeUpVariants}>
             <span className="badge-navy">
               <Info size={12} strokeWidth={2.5} aria-hidden />
-              Yasal Mevzuat & Teşvikler
+              {icerik.rozet}
             </span>
           </motion.div>
 
@@ -482,10 +410,7 @@ export default function Mevzuat({
             variants={fadeUpVariants}
             className="section-title mt-5 max-w-3xl text-balance"
           >
-            İki Kanun,{" "}
-            <span className="gradient-text">
-              Yüzlerce Firmanın Mali Geleceği
-            </span>
+            <Vurgulu metin={icerik.baslik} />
           </Heading>
 
           {/* Gold accent divider */}
@@ -498,9 +423,7 @@ export default function Mevzuat({
             variants={fadeUpVariants}
             className="section-subtitle mx-auto mt-1 text-center"
           >
-            Türkiye&apos;de teknoloji firmaları için tasarlanmış iki temel mevzuat; onlarca
-            vergi istisnası ve teşvik kalemi barındırıyor. Hangi teşvikten ne kadar
-            yararlandığınız, doğru yapılanma ve uzman danışmanlıkla doğru orantılıdır.
+            <TireyiKoru metin={icerik.aciklama} />
           </motion.p>
         </motion.div>
 
@@ -514,8 +437,13 @@ export default function Mevzuat({
           viewport={{ once: true, margin: "-60px" }}
           variants={cardsContainerVariants}
         >
-          {LAW_CARDS.map((card) => (
-            <LawCard key={card.id} card={card} />
+          {lawCards.map((card) => (
+            <LawCard
+              key={card.id}
+              card={card}
+              listHeading={icerik.tesvikListesiBasligi}
+              ctaHref={icerik.butonBaglantisi}
+            />
           ))}
         </motion.div>
 
@@ -554,14 +482,13 @@ export default function Mevzuat({
           {/* Text */}
           <div className="flex-1">
             <p className="text-sm font-bold text-amber-900 leading-snug">
-              Önemli Hatırlatma
+              {icerik.hatirlatma.baslik}
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-amber-800">
-              Teknokent (4691) ve Ar-Ge Merkezi (5746) teşviklerinden{" "}
-              <strong className="font-semibold text-amber-900">
-                aynı anda yararlanmak yasal kısıtlamalara tabidir.
-              </strong>{" "}
-              Uzman danışmanlık alarak doğru yapılanmayı belirleyin.
+              <SatirIci
+                metin={icerik.hatirlatma.metin}
+                kalinSinif="font-semibold text-amber-900"
+              />
             </p>
           </div>
         </motion.div>

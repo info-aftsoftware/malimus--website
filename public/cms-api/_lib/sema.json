@@ -1,0 +1,1900 @@
+{
+ "surum": 1,
+ "aciklama": "OTOMATİK ÜRETİLİR (scripts/cms-sema.mjs). Elle düzenlemeyin.",
+ "medya": {
+  "klasor": "public/uploads",
+  "genel": "/uploads"
+ },
+ "dosyalar": {
+  "content/sayfalar/anasayfa.json": {
+   "koleksiyon": "sayfalar",
+   "ad": "anasayfa",
+   "etiket": "Ana Sayfa – Giriş Bölümü",
+   "alanlar": [
+    {
+     "ad": "baslik",
+     "etiket": "Ana Sayfa Başlığı",
+     "tur": "vurguluBaslik",
+     "zorunlu": true
+    },
+    {
+     "ad": "aciklama",
+     "etiket": "Açıklama",
+     "tur": "text",
+     "zorunlu": true
+    },
+    {
+     "ad": "birincilButon",
+     "etiket": "Ana Buton",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "metin",
+       "etiket": "Buton metni",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "baglanti",
+       "etiket": "Butonun açacağı sayfa",
+       "tur": "baglanti",
+       "zorunlu": true
+      }
+     ]
+    },
+    {
+     "ad": "ikincilButon",
+     "etiket": "İkincil Buton",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "metin",
+       "etiket": "Buton metni",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "baglanti",
+       "etiket": "Butonun açacağı sayfa",
+       "tur": "baglanti",
+       "zorunlu": true
+      }
+     ]
+    },
+    {
+     "ad": "guvenRozetleri",
+     "etiket": "Güven rozetleri",
+     "tur": "list",
+     "zorunlu": false,
+     "alan": {
+      "ad": "rozet",
+      "etiket": "Rozet",
+      "tur": "string",
+      "zorunlu": true
+     }
+    }
+   ]
+  },
+  "content/sayfalar/hizmetler.json": {
+   "koleksiyon": "sayfalar",
+   "ad": "hizmetler",
+   "etiket": "Hizmetler",
+   "alanlar": [
+    {
+     "ad": "rozet",
+     "etiket": "Üst etiket",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "baslik",
+     "etiket": "Bölüm başlığı",
+     "tur": "vurguluBaslik",
+     "zorunlu": true
+    },
+    {
+     "ad": "aciklama",
+     "etiket": "Açıklama",
+     "tur": "text",
+     "zorunlu": true
+    },
+    {
+     "ad": "hizmetler",
+     "etiket": "Hizmetler",
+     "tur": "list",
+     "zorunlu": true,
+     "min": 1,
+     "alanlar": [
+      {
+       "ad": "baslik",
+       "etiket": "Hizmet adı",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "kisaAd",
+       "etiket": "Kısa ad (alt bilgi listesi için)",
+       "tur": "string",
+       "zorunlu": false
+      },
+      {
+       "ad": "aciklama",
+       "etiket": "Açıklama",
+       "tur": "text",
+       "zorunlu": true
+      },
+      {
+       "ad": "ikon",
+       "etiket": "İkon",
+       "tur": "ikon",
+       "zorunlu": true,
+       "secenekler": [
+        "Rocket",
+        "FlaskConical",
+        "FileText",
+        "Users",
+        "Award",
+        "Building2",
+        "Bell",
+        "Zap",
+        "MessageSquare",
+        "Layers",
+        "CheckCircle2",
+        "Clock",
+        "Briefcase",
+        "Calculator",
+        "Landmark",
+        "Scale",
+        "ShieldCheck",
+        "TrendingUp",
+        "PiggyBank",
+        "Receipt",
+        "Lightbulb",
+        "Handshake",
+        "Globe",
+        "Target",
+        "BookOpen",
+        "GraduationCap",
+        "Leaf",
+        "Factory",
+        "Coins",
+        "BadgePercent"
+       ]
+      },
+      {
+       "ad": "renk",
+       "etiket": "Renk",
+       "tur": "select",
+       "zorunlu": true,
+       "secenekler": [
+        "navy",
+        "gold"
+       ]
+      }
+     ]
+    },
+    {
+     "ad": "kartButonMetni",
+     "etiket": "Kart buton metni",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "kartButonBaglantisi",
+     "etiket": "Kart butonlarının açacağı sayfa",
+     "tur": "baglanti",
+     "zorunlu": true
+    },
+    {
+     "ad": "altBolum",
+     "etiket": "Alt bölüm (sayfa sonu çağrısı)",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "ustBaslik",
+       "etiket": "Üst başlık",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "metin",
+       "etiket": "Metin",
+       "tur": "text",
+       "zorunlu": true
+      },
+      {
+       "ad": "butonMetni",
+       "etiket": "Buton metni",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "butonBaglantisi",
+       "etiket": "Butonun açacağı sayfa",
+       "tur": "baglanti",
+       "zorunlu": true
+      }
+     ]
+    }
+   ]
+  },
+  "content/sayfalar/mevzuat.json": {
+   "koleksiyon": "sayfalar",
+   "ad": "mevzuat",
+   "etiket": "Mevzuat ve Teşvikler",
+   "alanlar": [
+    {
+     "ad": "rozet",
+     "etiket": "Üst etiket",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "baslik",
+     "etiket": "Bölüm başlığı",
+     "tur": "vurguluBaslik",
+     "zorunlu": true
+    },
+    {
+     "ad": "aciklama",
+     "etiket": "Açıklama",
+     "tur": "text",
+     "zorunlu": true
+    },
+    {
+     "ad": "tesvikListesiBasligi",
+     "etiket": "Teşvik listesi başlığı",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "kanunlar",
+     "etiket": "Kanun kartları",
+     "tur": "list",
+     "zorunlu": true,
+     "min": 1,
+     "alanlar": [
+      {
+       "ad": "kanunNo",
+       "etiket": "Kanun numarası",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "kanunAdi",
+       "etiket": "Kanun adı",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "rozet",
+       "etiket": "Rozet",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "renk",
+       "etiket": "Renk",
+       "tur": "select",
+       "zorunlu": true,
+       "secenekler": [
+        "navy",
+        "gold"
+       ]
+      },
+      {
+       "ad": "aciklama",
+       "etiket": "Kısa açıklama",
+       "tur": "text",
+       "zorunlu": true
+      },
+      {
+       "ad": "tesvikler",
+       "etiket": "Teşvik kalemleri",
+       "tur": "list",
+       "zorunlu": true,
+       "alanlar": [
+        {
+         "ad": "baslik",
+         "etiket": "Teşvik adı",
+         "tur": "string",
+         "zorunlu": true
+        },
+        {
+         "ad": "aciklama",
+         "etiket": "Açıklama",
+         "tur": "text",
+         "zorunlu": true
+        },
+        {
+         "ad": "rozet",
+         "etiket": "Oran / rozet",
+         "tur": "string",
+         "zorunlu": true
+        }
+       ]
+      },
+      {
+       "ad": "butonMetni",
+       "etiket": "Buton metni",
+       "tur": "string",
+       "zorunlu": true
+      }
+     ]
+    },
+    {
+     "ad": "butonBaglantisi",
+     "etiket": "Kart butonlarının açacağı sayfa",
+     "tur": "baglanti",
+     "zorunlu": true
+    },
+    {
+     "ad": "hatirlatma",
+     "etiket": "Önemli hatırlatma kutusu",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "baslik",
+       "etiket": "Başlık",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "metin",
+       "etiket": "Metin",
+       "tur": "bicimliMetin",
+       "zorunlu": true
+      }
+     ]
+    }
+   ]
+  },
+  "content/sayfalar/hakkimizda.json": {
+   "koleksiyon": "sayfalar",
+   "ad": "hakkimizda",
+   "etiket": "Hakkımızda",
+   "alanlar": [
+    {
+     "ad": "rozet",
+     "etiket": "Üst etiket",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "baslik",
+     "etiket": "Bölüm başlığı",
+     "tur": "vurguluBaslik",
+     "zorunlu": true
+    },
+    {
+     "ad": "aciklama",
+     "etiket": "Açıklama",
+     "tur": "text",
+     "zorunlu": true
+    },
+    {
+     "ad": "sertifikaBasligi",
+     "etiket": "Sertifika listesi başlığı",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "firmaOzeti",
+     "etiket": "Firma özeti kutusu (lacivert)",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "ustBaslik",
+       "etiket": "Üst başlık",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "baslik",
+       "etiket": "Başlık",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "metin",
+       "etiket": "Metin",
+       "tur": "text",
+       "zorunlu": true
+      },
+      {
+       "ad": "butonMetni",
+       "etiket": "Buton metni",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "butonBaglantisi",
+       "etiket": "Butonun açacağı sayfa",
+       "tur": "baglanti",
+       "zorunlu": true
+      },
+      {
+       "ad": "rozetler",
+       "etiket": "Rozetler",
+       "tur": "list",
+       "zorunlu": true,
+       "alanlar": [
+        {
+         "ad": "metin",
+         "etiket": "Rozet metni",
+         "tur": "string",
+         "zorunlu": true
+        },
+        {
+         "ad": "ikon",
+         "etiket": "İkon",
+         "tur": "ikon",
+         "zorunlu": true,
+         "secenekler": [
+          "Rocket",
+          "FlaskConical",
+          "FileText",
+          "Users",
+          "Award",
+          "Building2",
+          "Bell",
+          "Zap",
+          "MessageSquare",
+          "Layers",
+          "CheckCircle2",
+          "Clock",
+          "Briefcase",
+          "Calculator",
+          "Landmark",
+          "Scale",
+          "ShieldCheck",
+          "TrendingUp",
+          "PiggyBank",
+          "Receipt",
+          "Lightbulb",
+          "Handshake",
+          "Globe",
+          "Target",
+          "BookOpen",
+          "GraduationCap",
+          "Leaf",
+          "Factory",
+          "Coins",
+          "BadgePercent"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "content/sayfalar/ekip.json": {
+   "koleksiyon": "sayfalar",
+   "ad": "ekip",
+   "etiket": "Ekip Üyeleri",
+   "alanlar": [
+    {
+     "ad": "uyeler",
+     "etiket": "Ekip üyeleri",
+     "tur": "list",
+     "zorunlu": true,
+     "min": 1,
+     "alanlar": [
+      {
+       "ad": "ad",
+       "etiket": "Ad soyad (sitede görünen)",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "unvanOneki",
+       "etiket": "İsim öneki",
+       "tur": "string",
+       "zorunlu": false
+      },
+      {
+       "ad": "unvan",
+       "etiket": "Unvan",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "foto",
+       "etiket": "Fotoğraf",
+       "tur": "image",
+       "zorunlu": true,
+       "medya": {
+        "klasor": null,
+        "genel": null
+       }
+      },
+      {
+       "ad": "fotoAciklamasi",
+       "etiket": "Fotoğraf açıklaması",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "vurguRengi",
+       "etiket": "Vurgu rengi",
+       "tur": "select",
+       "zorunlu": true,
+       "secenekler": [
+        "gold",
+        "navy"
+       ]
+      },
+      {
+       "ad": "biyografi",
+       "etiket": "Biyografi paragrafları",
+       "tur": "list",
+       "zorunlu": true,
+       "alan": {
+        "ad": "paragraf",
+        "etiket": "Paragraf",
+        "tur": "bicimliMetin",
+        "zorunlu": true
+       }
+      },
+      {
+       "ad": "sertifikalar",
+       "etiket": "Ruhsat ve sertifikalar",
+       "tur": "list",
+       "zorunlu": false,
+       "alan": {
+        "ad": "sertifika",
+        "etiket": "Sertifika",
+        "tur": "string",
+        "zorunlu": true
+       }
+      },
+      {
+       "ad": "anaSayfadaGoster",
+       "etiket": "Ana sayfada fotoğrafını göster",
+       "tur": "boolean",
+       "zorunlu": false
+      },
+      {
+       "ad": "anaSayfaFotoOrani",
+       "etiket": "Ana sayfa fotoğraf oranı",
+       "tur": "select",
+       "zorunlu": false,
+       "secenekler": [
+        "1 / 1",
+        "4 / 5",
+        "3 / 4",
+        "1200 / 1700"
+       ]
+      },
+      {
+       "ad": "kurucu",
+       "etiket": "Kurucu ortak",
+       "tur": "boolean",
+       "zorunlu": false
+      },
+      {
+       "ad": "yapisalVeri",
+       "etiket": "Arama motoru bilgileri",
+       "tur": "object",
+       "zorunlu": false,
+       "alanlar": [
+        {
+         "ad": "ad",
+         "etiket": "Ad soyad (normal yazım)",
+         "tur": "string",
+         "zorunlu": false
+        },
+        {
+         "ad": "unvan",
+         "etiket": "Uzun unvan",
+         "tur": "string",
+         "zorunlu": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "content/sayfalar/neden-biz.json": {
+   "koleksiyon": "sayfalar",
+   "ad": "neden-biz",
+   "etiket": "Neden Biz",
+   "alanlar": [
+    {
+     "ad": "rozet",
+     "etiket": "Üst etiket",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "baslik",
+     "etiket": "Bölüm başlığı",
+     "tur": "vurguluBaslik",
+     "zorunlu": true
+    },
+    {
+     "ad": "aciklama",
+     "etiket": "Açıklama",
+     "tur": "text",
+     "zorunlu": true
+    },
+    {
+     "ad": "uzmanlikKarti",
+     "etiket": "Uzmanlık kartı (lacivert büyük kart)",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "baslik",
+       "etiket": "Başlık",
+       "tur": "vurguluBaslik",
+       "zorunlu": true
+      },
+      {
+       "ad": "aciklama",
+       "etiket": "Açıklama",
+       "tur": "text",
+       "zorunlu": true
+      },
+      {
+       "ad": "maddeler",
+       "etiket": "Uzmanlık maddeleri",
+       "tur": "list",
+       "zorunlu": true,
+       "alan": {
+        "ad": "madde",
+        "etiket": "Madde",
+        "tur": "string",
+        "zorunlu": true
+       }
+      },
+      {
+       "ad": "butonMetni",
+       "etiket": "Buton metni",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "butonBaglantisi",
+       "etiket": "Butonun açacağı sayfa",
+       "tur": "baglanti",
+       "zorunlu": true
+      }
+     ]
+    },
+    {
+     "ad": "kartlar",
+     "etiket": "Özellik kartları",
+     "tur": "list",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "baslik",
+       "etiket": "Başlık",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "aciklama",
+       "etiket": "Açıklama",
+       "tur": "text",
+       "zorunlu": true
+      },
+      {
+       "ad": "ikon",
+       "etiket": "İkon",
+       "tur": "ikon",
+       "zorunlu": true,
+       "secenekler": [
+        "Rocket",
+        "FlaskConical",
+        "FileText",
+        "Users",
+        "Award",
+        "Building2",
+        "Bell",
+        "Zap",
+        "MessageSquare",
+        "Layers",
+        "CheckCircle2",
+        "Clock",
+        "Briefcase",
+        "Calculator",
+        "Landmark",
+        "Scale",
+        "ShieldCheck",
+        "TrendingUp",
+        "PiggyBank",
+        "Receipt",
+        "Lightbulb",
+        "Handshake",
+        "Globe",
+        "Target",
+        "BookOpen",
+        "GraduationCap",
+        "Leaf",
+        "Factory",
+        "Coins",
+        "BadgePercent"
+       ]
+      },
+      {
+       "ad": "renk",
+       "etiket": "Renk",
+       "tur": "select",
+       "zorunlu": true,
+       "secenekler": [
+        "navy",
+        "gold"
+       ]
+      }
+     ]
+    },
+    {
+     "ad": "altBanner",
+     "etiket": "Alt randevu şeridi",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "ustBaslik",
+       "etiket": "Üst başlık",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "metin",
+       "etiket": "Metin",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "butonMetni",
+       "etiket": "Buton metni",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "butonBaglantisi",
+       "etiket": "Butonun açacağı sayfa",
+       "tur": "baglanti",
+       "zorunlu": true
+      }
+     ]
+    }
+   ]
+  },
+  "content/sayfalar/iletisim.json": {
+   "koleksiyon": "sayfalar",
+   "ad": "iletisim",
+   "etiket": "İletişim Bölümü ve Formu",
+   "alanlar": [
+    {
+     "ad": "rozet",
+     "etiket": "Üst etiket",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "baslik",
+     "etiket": "Bölüm başlığı",
+     "tur": "vurguluBaslik",
+     "zorunlu": true
+    },
+    {
+     "ad": "aciklama",
+     "etiket": "Açıklama",
+     "tur": "text",
+     "zorunlu": true
+    },
+    {
+     "ad": "form",
+     "etiket": "İletişim formu",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "baslik",
+       "etiket": "Form başlığı",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "konular",
+       "etiket": "Konu seçenekleri",
+       "tur": "list",
+       "zorunlu": true,
+       "alan": {
+        "ad": "konu",
+        "etiket": "Konu",
+        "tur": "string",
+        "zorunlu": true
+       }
+      },
+      {
+       "ad": "gonderButonu",
+       "etiket": "Gönder butonu",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "basariBasligi",
+       "etiket": "Başarı mesajı başlığı",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "basariMetni",
+       "etiket": "Başarı mesajı metni",
+       "tur": "text",
+       "zorunlu": true
+      },
+      {
+       "ad": "yeniMesajButonu",
+       "etiket": "Yeni mesaj butonu",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "telefonOnMetni",
+       "etiket": "Telefon öncesi metin",
+       "tur": "string",
+       "zorunlu": true
+      }
+     ]
+    },
+    {
+     "ad": "whatsappKartMetni",
+     "etiket": "WhatsApp kartı metni",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "yolTarifiButonu",
+     "etiket": "Yol tarifi butonu",
+     "tur": "string",
+     "zorunlu": true
+    }
+   ]
+  },
+  "content/sayfalar/makaleler.json": {
+   "koleksiyon": "sayfalar",
+   "ad": "makaleler-sayfasi",
+   "etiket": "Makaleler Sayfası",
+   "alanlar": [
+    {
+     "ad": "rozet",
+     "etiket": "Üst etiket",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "baslik",
+     "etiket": "Bölüm başlığı",
+     "tur": "vurguluBaslik",
+     "zorunlu": true
+    },
+    {
+     "ad": "aciklama",
+     "etiket": "Açıklama",
+     "tur": "text",
+     "zorunlu": true
+    },
+    {
+     "ad": "danismaKutusu",
+     "etiket": "Makale sayfası yan kutusu (Hızlı Danışma)",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "baslik",
+       "etiket": "Başlık",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "metin",
+       "etiket": "Metin",
+       "tur": "text",
+       "zorunlu": true
+      },
+      {
+       "ad": "butonMetni",
+       "etiket": "Buton metni",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "butonBaglantisi",
+       "etiket": "Butonun açacağı sayfa",
+       "tur": "baglanti",
+       "zorunlu": true
+      },
+      {
+       "ad": "altNot",
+       "etiket": "Alt not",
+       "tur": "string",
+       "zorunlu": false
+      }
+     ]
+    },
+    {
+     "ad": "altBanner",
+     "etiket": "Sayfa sonu çağrısı",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "ustBaslik",
+       "etiket": "Üst başlık",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "baslik",
+       "etiket": "Başlık",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "altBaslik",
+       "etiket": "Alt başlık",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "birincilButon",
+       "etiket": "Ana Buton",
+       "tur": "object",
+       "zorunlu": true,
+       "alanlar": [
+        {
+         "ad": "metin",
+         "etiket": "Buton metni",
+         "tur": "string",
+         "zorunlu": true
+        },
+        {
+         "ad": "baglanti",
+         "etiket": "Butonun açacağı sayfa",
+         "tur": "baglanti",
+         "zorunlu": true
+        }
+       ]
+      },
+      {
+       "ad": "ikincilButon",
+       "etiket": "İkincil Buton",
+       "tur": "object",
+       "zorunlu": true,
+       "alanlar": [
+        {
+         "ad": "metin",
+         "etiket": "Buton metni",
+         "tur": "string",
+         "zorunlu": true
+        },
+        {
+         "ad": "baglanti",
+         "etiket": "Butonun açacağı sayfa",
+         "tur": "baglanti",
+         "zorunlu": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "content/sayfalar/videolar.json": {
+   "koleksiyon": "sayfalar",
+   "ad": "videolar",
+   "etiket": "Konferans ve Videolar",
+   "alanlar": [
+    {
+     "ad": "videolar",
+     "etiket": "Videolar",
+     "tur": "list",
+     "zorunlu": false,
+     "alanlar": [
+      {
+       "ad": "youtube",
+       "etiket": "YouTube bağlantısı",
+       "tur": "string",
+       "zorunlu": true,
+       "desen": [
+        "(youtube\\.com|youtu\\.be|^[A-Za-z0-9_-]{11}$)",
+        "Geçerli bir YouTube video bağlantısı girin."
+       ]
+      },
+      {
+       "ad": "baslik",
+       "etiket": "Başlık",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "kurum",
+       "etiket": "Kurum / etkinlik",
+       "tur": "string",
+       "zorunlu": false
+      },
+      {
+       "ad": "aciklama",
+       "etiket": "Açıklama",
+       "tur": "text",
+       "zorunlu": false
+      },
+      {
+       "ad": "etiket",
+       "etiket": "Etiket",
+       "tur": "string",
+       "zorunlu": false
+      }
+     ]
+    }
+   ]
+  },
+  "content/ayarlar/iletisim.json": {
+   "koleksiyon": "ayarlar",
+   "ad": "iletisim",
+   "etiket": "İletişim Bilgileri",
+   "alanlar": [
+    {
+     "ad": "telefon",
+     "etiket": "Telefon",
+     "tur": "string",
+     "zorunlu": true,
+     "desen": [
+      "^\\+?[0-9](?:[ ()-]?[0-9]){9,14}$",
+      "Geçerli bir telefon numarası girin (10-15 rakam). Örnek → 0 533 613 3485"
+     ]
+    },
+    {
+     "ad": "whatsapp",
+     "etiket": "WhatsApp numarası",
+     "tur": "string",
+     "zorunlu": false,
+     "desen": [
+      "^\\+?[0-9](?:[ ()-]?[0-9]){9,14}$",
+      "Geçerli bir telefon numarası girin (10-15 rakam). Örnek → 0 533 613 3485"
+     ]
+    },
+    {
+     "ad": "eposta",
+     "etiket": "E-posta",
+     "tur": "string",
+     "zorunlu": true,
+     "desen": [
+      "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+      "Geçerli bir e-posta adresi girin."
+     ]
+    },
+    {
+     "ad": "adres",
+     "etiket": "Adres (bina, mahalle, cadde, no)",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "katDaire",
+     "etiket": "Kat / daire",
+     "tur": "string",
+     "zorunlu": false
+    },
+    {
+     "ad": "ilce",
+     "etiket": "İlçe",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "il",
+     "etiket": "İl",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "calismaSaatleri",
+     "etiket": "Çalışma saatleri",
+     "tur": "string",
+     "zorunlu": true
+    }
+   ]
+  },
+  "content/ayarlar/genel.json": {
+   "koleksiyon": "ayarlar",
+   "ad": "genel",
+   "etiket": "Kurumsal Bilgiler, Logo ve İstatistikler",
+   "alanlar": [
+    {
+     "ad": "markaAdi",
+     "etiket": "Marka adı",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "markaAltBasligi",
+     "etiket": "Marka alt başlığı",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "kurumAdi",
+     "etiket": "Kurum adı",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "ticariUnvan",
+     "etiket": "Ticari unvan",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "logo",
+     "etiket": "Logo",
+     "tur": "image",
+     "zorunlu": true,
+     "medya": {
+      "klasor": null,
+      "genel": null
+     }
+    },
+    {
+     "ad": "logoAciklamasi",
+     "etiket": "Logo açıklaması",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "uyelikRozeti",
+     "etiket": "Üyelik rozeti",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "istatistikler",
+     "etiket": "İstatistikler",
+     "tur": "list",
+     "zorunlu": true,
+     "min": 2,
+     "max": 4,
+     "alanlar": [
+      {
+       "ad": "deger",
+       "etiket": "Değer",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "anaSayfaEtiketi",
+       "etiket": "Ana sayfa etiketi",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "hakkimizdaEtiketi",
+       "etiket": "Hakkımızda etiketi",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "hakkimizdaSirasi",
+       "etiket": "Hakkımızda bölümündeki sırası",
+       "tur": "number",
+       "zorunlu": false,
+       "deger_turu": "int",
+       "min": 1
+      }
+     ]
+    }
+   ]
+  },
+  "content/ayarlar/menu.json": {
+   "koleksiyon": "ayarlar",
+   "ad": "menu",
+   "etiket": "Üst Menü ve Alt Bilgi (Footer)",
+   "alanlar": [
+    {
+     "ad": "ustMenu",
+     "etiket": "Üst menü",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "anaSayfa",
+       "etiket": "Ana Sayfa",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "hizmetler",
+       "etiket": "Hizmetler",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "mevzuat",
+       "etiket": "Mevzuat",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "makaleler",
+       "etiket": "Makaleler",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "hakkimizda",
+       "etiket": "Hakkımızda",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "iletisim",
+       "etiket": "İletişim",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "butonMetni",
+       "etiket": "Sağdaki buton metni",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "butonBaglantisi",
+       "etiket": "Butonun açacağı sayfa",
+       "tur": "baglanti",
+       "zorunlu": true
+      }
+     ]
+    },
+    {
+     "ad": "altBilgi",
+     "etiket": "Alt bilgi (footer)",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "aciklama",
+       "etiket": "Logo altındaki açıklama",
+       "tur": "text",
+       "zorunlu": true
+      },
+      {
+       "ad": "hizmetlerBasligi",
+       "etiket": "Hizmetler sütun başlığı",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "mevzuatBasligi",
+       "etiket": "Mevzuat sütun başlığı",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "iletisimBasligi",
+       "etiket": "İletişim sütun başlığı",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "mevzuatBaglantilari",
+       "etiket": "Mevzuat bağlantıları",
+       "tur": "list",
+       "zorunlu": true,
+       "alanlar": [
+        {
+         "ad": "etiket",
+         "etiket": "Görünen ad",
+         "tur": "string",
+         "zorunlu": true
+        },
+        {
+         "ad": "baglanti",
+         "etiket": "Açılacak sayfa",
+         "tur": "baglanti",
+         "zorunlu": true
+        }
+       ]
+      },
+      {
+       "ad": "yolTarifiMetni",
+       "etiket": "Yol tarifi bağlantı metni",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "whatsappButonu",
+       "etiket": "WhatsApp buton metni",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "telifMetni",
+       "etiket": "Telif metni",
+       "tur": "string",
+       "zorunlu": true
+      }
+     ]
+    }
+   ]
+  },
+  "content/ayarlar/kategoriler.json": {
+   "koleksiyon": "ayarlar",
+   "ad": "kategoriler",
+   "etiket": "Makale Kategorileri",
+   "alanlar": [
+    {
+     "ad": "kategoriler",
+     "etiket": "Kategoriler",
+     "tur": "list",
+     "zorunlu": true,
+     "min": 1,
+     "alanlar": [
+      {
+       "ad": "id",
+       "etiket": "Kategori kimliği",
+       "tur": "kategoriKimligi",
+       "zorunlu": true
+      },
+      {
+       "ad": "ad",
+       "etiket": "Kategori adı",
+       "tur": "string",
+       "zorunlu": true
+      },
+      {
+       "ad": "renk",
+       "etiket": "Renk",
+       "tur": "select",
+       "zorunlu": true,
+       "secenekler": [
+        "amber",
+        "mavi",
+        "zumrut",
+        "turkuaz",
+        "mor",
+        "gri"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "content/ayarlar/seo.json": {
+   "koleksiyon": "ayarlar",
+   "ad": "seo",
+   "etiket": "SEO (Arama Motoru Ayarları)",
+   "alanlar": [
+    {
+     "ad": "varsayilanBaslik",
+     "etiket": "Ana sayfa başlığı",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "varsayilanAciklama",
+     "etiket": "Ana sayfa açıklaması",
+     "tur": "text",
+     "zorunlu": true
+    },
+    {
+     "ad": "anahtarKelimeler",
+     "etiket": "Anahtar kelimeler",
+     "tur": "etiketler",
+     "zorunlu": true
+    },
+    {
+     "ad": "paylasimAciklamasi",
+     "etiket": "Sosyal medya paylaşım açıklaması",
+     "tur": "text",
+     "zorunlu": true
+    },
+    {
+     "ad": "paylasimGorseli",
+     "etiket": "Sosyal medya paylaşım görseli",
+     "tur": "image",
+     "zorunlu": false,
+     "medya": {
+      "klasor": null,
+      "genel": null
+     }
+    },
+    {
+     "ad": "kurumAciklamasi",
+     "etiket": "Kurum açıklaması (arama motorları için)",
+     "tur": "text",
+     "zorunlu": true
+    },
+    {
+     "ad": "alternatifAdlar",
+     "etiket": "Alternatif kurum adları",
+     "tur": "etiketler",
+     "zorunlu": false
+    },
+    {
+     "ad": "uzmanlikAlanlari",
+     "etiket": "Uzmanlık alanları",
+     "tur": "etiketler",
+     "zorunlu": false
+    },
+    {
+     "ad": "sayfalar",
+     "etiket": "Sayfa SEO bilgileri",
+     "tur": "object",
+     "zorunlu": true,
+     "alanlar": [
+      {
+       "ad": "hizmetler",
+       "etiket": "Hizmetler sayfası",
+       "tur": "object",
+       "zorunlu": true,
+       "alanlar": [
+        {
+         "ad": "baslik",
+         "etiket": "Başlık",
+         "tur": "string",
+         "zorunlu": true
+        },
+        {
+         "ad": "aciklama",
+         "etiket": "Açıklama",
+         "tur": "text",
+         "zorunlu": true
+        },
+        {
+         "ad": "anahtarKelimeler",
+         "etiket": "Anahtar kelimeler",
+         "tur": "etiketler",
+         "zorunlu": false
+        }
+       ]
+      },
+      {
+       "ad": "mevzuat",
+       "etiket": "Mevzuat sayfası",
+       "tur": "object",
+       "zorunlu": true,
+       "alanlar": [
+        {
+         "ad": "baslik",
+         "etiket": "Başlık",
+         "tur": "string",
+         "zorunlu": true
+        },
+        {
+         "ad": "aciklama",
+         "etiket": "Açıklama",
+         "tur": "text",
+         "zorunlu": true
+        },
+        {
+         "ad": "anahtarKelimeler",
+         "etiket": "Anahtar kelimeler",
+         "tur": "etiketler",
+         "zorunlu": false
+        }
+       ]
+      },
+      {
+       "ad": "hakkimizda",
+       "etiket": "Hakkımızda sayfası",
+       "tur": "object",
+       "zorunlu": true,
+       "alanlar": [
+        {
+         "ad": "baslik",
+         "etiket": "Başlık",
+         "tur": "string",
+         "zorunlu": true
+        },
+        {
+         "ad": "aciklama",
+         "etiket": "Açıklama",
+         "tur": "text",
+         "zorunlu": true
+        },
+        {
+         "ad": "anahtarKelimeler",
+         "etiket": "Anahtar kelimeler",
+         "tur": "etiketler",
+         "zorunlu": false
+        }
+       ]
+      },
+      {
+       "ad": "iletisim",
+       "etiket": "İletişim sayfası",
+       "tur": "object",
+       "zorunlu": true,
+       "alanlar": [
+        {
+         "ad": "baslik",
+         "etiket": "Başlık",
+         "tur": "string",
+         "zorunlu": true
+        },
+        {
+         "ad": "aciklama",
+         "etiket": "Açıklama",
+         "tur": "text",
+         "zorunlu": true
+        },
+        {
+         "ad": "anahtarKelimeler",
+         "etiket": "Anahtar kelimeler",
+         "tur": "etiketler",
+         "zorunlu": false
+        }
+       ]
+      },
+      {
+       "ad": "makaleler",
+       "etiket": "Makaleler sayfası",
+       "tur": "object",
+       "zorunlu": true,
+       "alanlar": [
+        {
+         "ad": "baslik",
+         "etiket": "Başlık",
+         "tur": "string",
+         "zorunlu": true
+        },
+        {
+         "ad": "aciklama",
+         "etiket": "Açıklama",
+         "tur": "text",
+         "zorunlu": true
+        },
+        {
+         "ad": "anahtarKelimeler",
+         "etiket": "Anahtar kelimeler",
+         "tur": "etiketler",
+         "zorunlu": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ad": "makaleEkAnahtarKelimeleri",
+     "etiket": "Tüm makalelere eklenen anahtar kelimeler",
+     "tur": "etiketler",
+     "zorunlu": false
+    }
+   ]
+  }
+ },
+ "klasorler": {
+  "content/makaleler": {
+   "koleksiyon": "makaleler",
+   "etiket": "Makale",
+   "uzanti": "json",
+   "olusturma": true,
+   "silme": true,
+   "alanlar": [
+    {
+     "ad": "baslik",
+     "etiket": "Başlık",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "ozet",
+     "etiket": "Kısa özet",
+     "tur": "text",
+     "zorunlu": true
+    },
+    {
+     "ad": "kategori",
+     "etiket": "Kategori",
+     "tur": "relation",
+     "zorunlu": true,
+     "iliski": {
+      "koleksiyon": "ayarlar",
+      "dosya": "kategoriler",
+      "deger": "kategoriler.*.id"
+     }
+    },
+    {
+     "ad": "tarih",
+     "etiket": "Yayın tarihi",
+     "tur": "datetime",
+     "zorunlu": true
+    },
+    {
+     "ad": "yazar",
+     "etiket": "Yazar",
+     "tur": "string",
+     "zorunlu": true
+    },
+    {
+     "ad": "etiketler",
+     "etiket": "Etiketler",
+     "tur": "etiketler",
+     "zorunlu": false
+    },
+    {
+     "ad": "kapakRengi",
+     "etiket": "Kapak rengi",
+     "tur": "select",
+     "zorunlu": true,
+     "secenekler": [
+      "lacivert",
+      "mavi",
+      "mavi-cividi",
+      "civit",
+      "mor",
+      "camgobegi",
+      "turkuaz",
+      "zumrut",
+      "zumrut-yesil",
+      "yesil",
+      "hardal",
+      "turuncu",
+      "kirmizi"
+     ]
+    },
+    {
+     "ad": "oneCikan",
+     "etiket": "Öne çıkan makale",
+     "tur": "boolean",
+     "zorunlu": false
+    },
+    {
+     "ad": "yayinda",
+     "etiket": "Sitede yayında",
+     "tur": "boolean",
+     "zorunlu": false
+    },
+    {
+     "ad": "icerik",
+     "etiket": "İçerik",
+     "tur": "list",
+     "zorunlu": true,
+     "tur_anahtari": "tur",
+     "turler": {
+      "paragraf": [
+       {
+        "ad": "metin",
+        "etiket": "Metin",
+        "tur": "bicimliMetin",
+        "zorunlu": true
+       }
+      ],
+      "baslik2": [
+       {
+        "ad": "metin",
+        "etiket": "Başlık",
+        "tur": "string",
+        "zorunlu": true
+       }
+      ],
+      "baslik3": [
+       {
+        "ad": "metin",
+        "etiket": "Başlık",
+        "tur": "string",
+        "zorunlu": true
+       }
+      ],
+      "liste": [
+       {
+        "ad": "maddeler",
+        "etiket": "Maddeler",
+        "tur": "list",
+        "zorunlu": true,
+        "alan": {
+         "ad": "madde",
+         "etiket": "Madde",
+         "tur": "bicimliMetin",
+         "zorunlu": true
+        }
+       }
+      ],
+      "numarali": [
+       {
+        "ad": "maddeler",
+        "etiket": "Maddeler",
+        "tur": "list",
+        "zorunlu": true,
+        "alan": {
+         "ad": "madde",
+         "etiket": "Madde",
+         "tur": "bicimliMetin",
+         "zorunlu": true
+        }
+       }
+      ],
+      "bilgiKutusu": [
+       {
+        "ad": "stil",
+        "etiket": "Kutu türü",
+        "tur": "select",
+        "zorunlu": true,
+        "secenekler": [
+         "info",
+         "warning",
+         "success",
+         "tip"
+        ]
+       },
+       {
+        "ad": "metin",
+        "etiket": "Metin",
+        "tur": "bicimliMetin",
+        "zorunlu": true
+       }
+      ],
+      "alinti": [
+       {
+        "ad": "metin",
+        "etiket": "Metin",
+        "tur": "bicimliMetin",
+        "zorunlu": true
+       }
+      ],
+      "gorsel": [
+       {
+        "ad": "gorsel",
+        "etiket": "Görsel",
+        "tur": "image",
+        "zorunlu": true,
+        "medya": {
+         "klasor": null,
+         "genel": null
+        }
+       },
+       {
+        "ad": "aciklama",
+        "etiket": "Görsel açıklaması",
+        "tur": "string",
+        "zorunlu": true
+       },
+       {
+        "ad": "altYazi",
+        "etiket": "Alt yazı",
+        "tur": "string",
+        "zorunlu": false
+       }
+      ],
+      "zenginMetin": [
+       {
+        "ad": "metin",
+        "etiket": "Metin",
+        "tur": "markdown",
+        "zorunlu": true
+       }
+      ]
+     }
+    },
+    {
+     "ad": "slug",
+     "etiket": "Sayfa adresi (kısa ad)",
+     "tur": "string",
+     "zorunlu": false,
+     "desen": [
+      "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "Yalnızca küçük harf (Türkçe karakter olmadan), rakam ve tire kullanın."
+     ]
+    },
+    {
+     "ad": "okumaSuresi",
+     "etiket": "Okuma süresi (dakika)",
+     "tur": "number",
+     "zorunlu": false,
+     "deger_turu": "int",
+     "min": 1
+    },
+    {
+     "ad": "seoBaslik",
+     "etiket": "Arama motoru başlığı",
+     "tur": "string",
+     "zorunlu": false
+    },
+    {
+     "ad": "seoAciklama",
+     "etiket": "Arama motoru açıklaması",
+     "tur": "text",
+     "zorunlu": false
+    }
+   ]
+  }
+ },
+ "secenekler": {
+  "ikonlar": [
+   "Rocket",
+   "FlaskConical",
+   "FileText",
+   "Users",
+   "Award",
+   "Building2",
+   "Bell",
+   "Zap",
+   "MessageSquare",
+   "Layers",
+   "CheckCircle2",
+   "Clock",
+   "Briefcase",
+   "Calculator",
+   "Landmark",
+   "Scale",
+   "ShieldCheck",
+   "TrendingUp",
+   "PiggyBank",
+   "Receipt",
+   "Lightbulb",
+   "Handshake",
+   "Globe",
+   "Target",
+   "BookOpen",
+   "GraduationCap",
+   "Leaf",
+   "Factory",
+   "Coins",
+   "BadgePercent"
+  ],
+  "vurguRenkleri": [
+   "navy",
+   "gold"
+  ],
+  "kapakRenkleri": [
+   "lacivert",
+   "mavi",
+   "mavi-cividi",
+   "civit",
+   "mor",
+   "camgobegi",
+   "turkuaz",
+   "zumrut",
+   "zumrut-yesil",
+   "yesil",
+   "hardal",
+   "turuncu",
+   "kirmizi"
+  ],
+  "kategoriRenkleri": [
+   "amber",
+   "mavi",
+   "zumrut",
+   "turkuaz",
+   "mor",
+   "gri"
+  ],
+  "bilgiKutusuStilleri": [
+   "info",
+   "warning",
+   "success",
+   "tip"
+  ],
+  "fotoOranlari": [
+   "1 / 1",
+   "4 / 5",
+   "3 / 4",
+   "1200 / 1700"
+  ],
+  "blokTurleri": [
+   "paragraf",
+   "baslik2",
+   "baslik3",
+   "liste",
+   "numarali",
+   "bilgiKutusu",
+   "alinti",
+   "gorsel",
+   "zenginMetin"
+  ]
+ }
+}

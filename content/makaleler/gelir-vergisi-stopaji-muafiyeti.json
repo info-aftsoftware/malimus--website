@@ -1,0 +1,80 @@
+{
+  "baslik": "4691 Kanun'da Gelir Vergisi Stopajı Muafiyeti",
+  "slug": "gelir-vergisi-stopaji-muafiyeti",
+  "ozet": "Teknoloji geliştirme bölgelerinde çalışan Ar-Ge ve destek personelinin gelir vergisi stopajı muafiyeti: kimler yararlanabilir, uygulama koşulları, bordro kaydı nasıl yapılır ve beyanname yükümlülükleri.",
+  "kategori": "teknokent",
+  "tarih": "2025-02-28",
+  "yazar": "Uzman Ekibimiz",
+  "okumaSuresi": 6,
+  "etiketler": [
+    "gelir vergisi",
+    "stopaj muafiyeti",
+    "4691",
+    "ar-ge personeli",
+    "bordro"
+  ],
+  "oneCikan": false,
+  "yayinda": true,
+  "kapakRengi": "mavi",
+  "icerik": [
+    {
+      "tur": "paragraf",
+      "metin": "4691 Sayılı Kanun kapsamında teknoloji geliştirme bölgelerinde çalışan Ar-Ge, tasarım ve destek personelinin ücretleri, belirli koşulların sağlanması hâlinde gelir vergisi stopajından muaf tutulmaktadır. Bu muafiyet hem çalışanın net gelirini artırmakta hem de işverene önemli bir işgücü maliyeti avantajı sağlamaktadır. Muafiyetin doğru uygulanabilmesi için personel sınıflandırması, çalışma belgesi ve bordro kayıt süreçlerinin usulüne uygun yürütülmesi şarttır."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Kimler Yararlanabilir?"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Ar-Ge personeli: Bölgede yürütülen Ar-Ge projelerinde aktif görev alan araştırmacı, mühendis ve teknikerler",
+        "Tasarım personeli: Bakanlıkça onaylı tasarım projelerinde çalışan tasarımcı ve mühendisler",
+        "Destek personeli: Ar-Ge ve tasarım faaliyetlerine teknik ya da idari destek sağlayan kişiler (toplam Ar-Ge personelinin %10'unu aşamaz)",
+        "Kısmi zamanlı çalışanlar: Bölgede geçirilen çalışma süresiyle orantılı biçimde muafiyetten yararlanır",
+        "Doktora öğrencisi statüsündeki araştırmacılar: Tam muafiyet kapsamında değerlendirilebilir"
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "%100 Muafiyet Koşulları"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Tam muafiyetten yararlanabilmek için çalışanın bölgede fiziken görev yapması esastır. Bununla birlikte yürürlükteki Cumhurbaşkanlığı kararnameleriyle bölge dışında geçirilen sürenin toplam çalışma süresinin %20'sini aşmaması koşuluyla tüm ücret üzerinden muafiyet uygulanabilmektedir. Uzaktan çalışma düzenlemeleri dönem dönem değişebildiğinden her takvim yılı başında güncel mevzuatın kontrol edilmesi büyük önem taşır."
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "GÜNCEL DÜZENLEME: Bölge dışı çalışma oranı %20'yi aşmadığı sürece tüm ücret üzerinden stopaj muafiyeti uygulanabilmektedir. Bu oranı aşan durumlarda muafiyet yalnızca bölgede geçirilen süreyle orantılı şekilde hesaplanır. Oran sınırı Cumhurbaşkanlığı kararnamesiyle artırılabileceğinden her dönem takip edilmelidir.",
+      "stil": "info"
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Bordro Uygulaması: Adım Adım Yöntem"
+    },
+    {
+      "tur": "numarali",
+      "maddeler": [
+        "Teknokent yönetici şirketinden güncel faaliyet belgesi alın; belgeyi her yıl başında yenileyin",
+        "Her çalışan için proje bazlı görev tanımını ve bölgedeki çalışma saatlerini belgeleyecek elektronik timesheet sistemi kurun",
+        "Muafiyet kapsamındaki ücret matrahını bordro sisteminde ayrı bir ücret kalemi olarak tanımlayın",
+        "Her ay muafiyet uyguladığınız stopaj tutarını \"ödenmeyen stopaj\" olarak muhasebe kayıtlarına yansıtın",
+        "Muhtasar ve Prim Hizmet Beyannamesi'nde muafiyet ücretlerini ilgili istisna koduyla beyan edin",
+        "Destek personeli sayısının toplam Ar-Ge personelinin %10'unu geçmediğini aylık bazda kontrol edin"
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Beyanname Düzenleme ve Bildirim Yükümlülükleri"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Gelir vergisi stopaj muafiyeti uygulanan ücretler, her ay düzenlenen Muhtasar ve Prim Hizmet Beyannamesi'nde \"istisna ücret\" olarak ayrıca gösterilmelidir. Beyannamenin eksik veya hatalı doldurulması hâlinde ilgili dönemdeki muafiyetin tamamı reddedilebilmekte ve gecikme zammıyla birlikte tarhiyat yapılabilmektedir. Yıl sonu itibarıyla tüm çalışanlara ait muafiyet hesaplamalarını içeren özet raporun hazırlanması da önerilmektedir."
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "DİKKAT — DESTEK PERSONELİ SINIRI: Muafiyetten yararlanan destek personeli sayısı, toplam Ar-Ge/tasarım personel sayısının %10'unu aşamaz. Sınırın aşıldığı ayda aşım miktarı kadar personelin muafiyeti düşer ve bu tutara karşılık gelen stopaj farkı gecikme zammıyla birlikte tahakkuk ettirilir. Bu sınır aylık olarak takip edilmelidir.",
+      "stil": "warning"
+    }
+  ]
+}

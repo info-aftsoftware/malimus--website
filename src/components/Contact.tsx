@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { TireyiKoru } from "@/components/cms/Metin";
 import { motion } from 'framer-motion';
 import {
   Phone,
@@ -13,6 +14,8 @@ import {
   Loader2,
   Navigation,
 } from 'lucide-react';
+import { Vurgulu } from '@/components/cms/Metin';
+import type { IletisimBilgileri, IletisimSayfasi } from '@/lib/icerik-turleri';
 
 /* ─── Animation Variants ─────────────────────────────────────────────────── */
 
@@ -55,33 +58,9 @@ const cardReveal = {
 
 /* ─── Constants ──────────────────────────────────────────────────────────── */
 
-const PHONE_DISPLAY = '0 533 613 3485';
-const PHONE_HREF    = 'tel:05336133485';
-const WHATSAPP_HREF = 'https://wa.me/905336133485';
-const EMAIL         = 'info@teknomusavir.com';
 const CONTACT_ENDPOINT =
   process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ??
   (process.env.NODE_ENV === 'development' ? '/api/contact/' : '/contact.php');
-const ADDRESS_L1    = 'The Meidan Plaza, Kızıltoprak Mah. Aspendos Bulvarı No:15B,';
-const ADDRESS_L2    = 'Kat:2 Daire:21, Muratpaşa / Antalya';
-const COMPANY_LEGAL_NAME = 'ARGE TEKNOMÜŞAVİR S.M. Mali Müşavirlik Ltd. Şti.';
-const DIRECTIONS_HREF =
-  'https://www.google.com/maps/dir/?api=1&destination=' +
-  encodeURIComponent('The Meidan Plaza, Kızıltoprak Mah. Aspendos Bulvarı No:15B, Muratpaşa, Antalya');
-
-const SUBJECT_OPTIONS = [
-  'Teknokent Danışmanlığı',
-  'Ar-Ge Merkezi',
-  'Genel Mali Müşavirlik',
-  'Muhasebe ve Defter Tutma',
-  'Şirket Kuruluşu',
-  'Vergi Planlaması',
-  'Beyanname ve Vergi Takibi',
-  'Bordrolama',
-  'SGK ve Personel İşlemleri',
-  'TÜBİTAK/KOSGEB',
-  'Diğer',
-] as const;
 
 /* ─── Form State Type ────────────────────────────────────────────────────── */
 
@@ -135,10 +114,21 @@ function FieldLabel({
  */
 export default function Contact({
   headingLevel = 'h2',
+  icerik,
+  iletisim,
+  ticariUnvan,
 }: {
   headingLevel?: 'h1' | 'h2';
-} = {}) {
+  icerik: IletisimSayfasi;
+  iletisim: IletisimBilgileri;
+  ticariUnvan: string;
+}) {
   const Heading = headingLevel === 'h1' ? motion.h1 : motion.h2;
+  const PHONE_DISPLAY = iletisim.telefon;
+  const PHONE_HREF = iletisim.telefonBaglantisi;
+  const WHATSAPP_HREF = iletisim.whatsappBaglantisi;
+  const EMAIL = iletisim.eposta;
+  const form_ = icerik.form;
 
   const [form,    setForm]    = useState<FormState>(INITIAL_FORM);
   const [loading, setLoading] = useState(false);
@@ -192,17 +182,15 @@ export default function Contact({
           viewport={{ once: true, margin: '-80px' }}
         >
           <motion.span variants={fadeUp} custom={0} className="badge-gold mb-4 inline-flex">
-            İletişim
+            {icerik.rozet}
           </motion.span>
 
           <Heading variants={fadeUp} custom={0.1} className="section-title mt-3">
-            Teknokent Firmanız İçin{' '}
-            <span className="gradient-text-gold">Ücretsiz Ön Görüşme</span>
+            <Vurgulu metin={icerik.baslik} sinif="gradient-text-gold" />
           </Heading>
 
           <motion.p variants={fadeUp} custom={0.2} className="section-subtitle mx-auto">
-            Vergi teşviklerinizi maksimize etmek için bugün iletişime geçin.
-            İlk görüşme tamamen ücretsizdir.
+            <TireyiKoru metin={icerik.aciklama} />
           </motion.p>
 
           <motion.div variants={fadeUp} custom={0.25} className="divider mx-auto" />
@@ -227,7 +215,7 @@ export default function Contact({
                 <span className="icon-box-navy w-10 h-10 rounded-xl text-sm">
                   <Send className="w-4 h-4" />
                 </span>
-                <h3 className="text-xl font-bold text-slate-900">Mesaj Gönderin</h3>
+                <h3 className="text-xl font-bold text-slate-900">{form_.baslik}</h3>
               </div>
 
               {/* ── Success State ── */}
@@ -243,15 +231,14 @@ export default function Contact({
                   </div>
                   <div>
                     <h4 className="text-xl font-bold text-slate-900 mb-2">
-                      Mesajınız Ulaştı!
+                      {form_.basariBasligi}
                     </h4>
                     <p className="text-slate-500 text-sm leading-relaxed max-w-xs mx-auto">
-                      En kısa sürede sizinle iletişime geçeceğiz.
-                      Ücretsiz ön görüşmeniz için teşekkür ederiz.
+                      {form_.basariMetni}
                     </p>
                   </div>
                   <button onClick={handleReset} className="btn-secondary mt-2 text-sm px-5 py-2.5">
-                    Yeni Mesaj Gönder
+                    {form_.yeniMesajButonu}
                   </button>
                 </motion.div>
 
@@ -346,8 +333,8 @@ export default function Contact({
                       style={{ appearance: 'auto' }}
                     >
                       <option value="">Konu Seçin</option>
-                      {SUBJECT_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>{opt}</option>
+                      {form_.konular.map((opt, i) => (
+                        <option key={`${opt}-${i}`} value={opt}>{opt}</option>
                       ))}
                     </select>
                   </div>
@@ -388,7 +375,7 @@ export default function Contact({
                       </>
                     ) : (
                       <>
-                        <span>Mesaj Gönder</span>
+                        <span>{form_.gonderButonu}</span>
                         <span aria-hidden="true">→</span>
                       </>
                     )}
@@ -400,7 +387,7 @@ export default function Contact({
             {/* Below-form CTA */}
             {!success && (
               <p className="text-center text-sm text-slate-500 mt-5">
-                veya doğrudan arayın{' '}
+                {form_.telefonOnMetni}{' '}
                 <a
                   href={PHONE_HREF}
                   className="font-bold text-navy-600 hover:text-gold-500 transition-colors duration-200"
@@ -463,7 +450,7 @@ export default function Contact({
                   WhatsApp
                 </p>
                 <p className="text-base font-semibold text-slate-900 group-hover:text-green-600 transition-colors duration-200">
-                  WhatsApp&apos;tan Mesaj
+                  {icerik.whatsappKartMetni}
                 </p>
               </div>
             </motion.a>
@@ -509,12 +496,12 @@ export default function Contact({
                   Adres
                 </p>
                 <p className="text-sm font-bold text-navy-800 mb-1">
-                  {COMPANY_LEGAL_NAME}
+                  {ticariUnvan}
                 </p>
                 <p className="text-sm font-semibold text-slate-900 leading-relaxed">
-                  {ADDRESS_L1}
+                  {iletisim.adresSatir1}
                   <br />
-                  {ADDRESS_L2}
+                  {iletisim.adresSatir2}
                 </p>
               </div>
             </motion.div>
@@ -532,7 +519,7 @@ export default function Contact({
                   Çalışma Saatleri
                 </p>
                 <p className="text-sm font-bold text-navy-800">
-                  Pazartesi - Cuma: 09:00 - 18:00
+                  {iletisim.calismaSaatleri}
                 </p>
               </div>
             </motion.div>
@@ -543,28 +530,28 @@ export default function Contact({
               className="relative w-full h-52 rounded-2xl overflow-hidden shadow-card"
             >
               <iframe
-                src="https://maps.google.com/maps?q=The%20Meidan%20Plaza%2C%20K%C4%B1z%C4%B1ltoprak%20Mah.%20Aspendos%20Bulvar%C4%B1%20No%3A15B%2C%20Muratpa%C5%9Fa%2C%20Antalya&hl=tr&z=16&output=embed"
+                src={iletisim.haritaGomuluBaglanti}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Ofis Konumu - The Meidan Plaza, Kızıltoprak Mah. Muratpaşa Antalya"
+                title={`Ofis Konumu - ${iletisim.haritaSorgusu}`}
                 className="absolute inset-0 w-full h-full"
               />
             </motion.div>
 
             <motion.a
               variants={cardReveal}
-              href={DIRECTIONS_HREF}
+              href={iletisim.yolTarifiBaglantisi}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl font-semibold text-sm text-white shadow-card transition-opacity hover:opacity-90"
               style={{ backgroundColor: '#0A1628' }}
             >
               <Navigation className="w-4 h-4" />
-              Google Maps ile Yol Tarifi Al
+              {icerik.yolTarifiButonu}
             </motion.a>
           </motion.div>
           {/* end right column */}

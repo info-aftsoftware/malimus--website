@@ -1,0 +1,19 @@
+{
+  "rozet": "Makaleler",
+  "baslik": "Teknokent & Ar-Ge Dünyasından [[Güncel Bilgiler]]",
+  "aciklama": "4691 ve 5746 sayılı kanunlar kapsamındaki vergi teşvikleri, SGK avantajları ve TÜBİTAK süreçlerine dair uzman rehberler.",
+  "danismaKutusu": {
+    "baslik": "Hızlı Danışma",
+    "metin": "Bu konuda uzman desteğe ihtiyacınız mı? Ekibimiz size özel çözümler sunar.",
+    "butonMetni": "Randevu Al →",
+    "butonBaglantisi": "/iletisim",
+    "altNot": "Gizlilik Garantisi"
+  },
+  "altBanner": {
+    "ustBaslik": "Uzman Danışmanlık",
+    "baslik": "Makalelerde gördüğünüz konularda",
+    "altBaslik": "size özel uzman desteği almak ister misiniz?",
+    "birincilButon": { "metin": "Hemen İletişime Geç", "baglanti": "/#iletisim" },
+    "ikincilButon": { "metin": "Hizmetlerimiz", "baglanti": "/#hizmetler" }
+  }
+}

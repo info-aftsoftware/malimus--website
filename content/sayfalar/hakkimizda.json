@@ -1,0 +1,19 @@
+{
+  "rozet": "Hakkımızda",
+  "baslik": "Teknoparkların [[Mali Dünyasına]] Derin Hakimiyet",
+  "aciklama": "Teknopark ve Ar-Ge firmalarının mali süreçlerinde mevzuat, teşvik, belge akışı ve uygulama takibini birlikte ele alan; uzmanlık ve operasyonel disiplini aynı akışta sunan bir danışmanlık yapısı kuruyoruz.",
+  "sertifikaBasligi": "Ruhsat ve Sertifikalar",
+  "firmaOzeti": {
+    "ustBaslik": "Firmamız Bir Bakışta",
+    "baslik": "ARGE TEKNOMÜŞAVİR",
+    "metin": "Teknokent ve Ar-Ge firmalarına, ekibimizin ortak birikimiyle mevzuata tam uyumlu, teşviklerden eksiksiz yararlanan bir mali yönetim sunuyoruz.",
+    "butonMetni": "Bizimle Çalışın",
+    "butonBaglantisi": "/iletisim",
+    "rozetler": [
+      { "metin": "TÜRMOB Üyesi", "ikon": "CheckCircle2" },
+      { "metin": "23 Yıl Deneyim", "ikon": "Clock" },
+      { "metin": "4691 Uzmanı", "ikon": "Building2" },
+      { "metin": "5746 Uzmanı", "ikon": "FlaskConical" }
+    ]
+  }
+}

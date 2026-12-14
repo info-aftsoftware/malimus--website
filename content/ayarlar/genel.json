@@ -1,0 +1,29 @@
+{
+  "markaAdi": "ARGE TEKNOMÜŞAVİR",
+  "markaAltBasligi": "Mali Müşavirlik",
+  "kurumAdi": "ARGE TEKNOMÜŞAVİR Mali Müşavirlik",
+  "ticariUnvan": "ARGE TEKNOMÜŞAVİR S.M. Mali Müşavirlik Ltd. Şti.",
+  "logo": "/logo.png",
+  "logoAciklamasi": "ARGE TEKNOMÜŞAVİR Mali Müşavirlik Logo",
+  "uyelikRozeti": "TÜRMOB Üyesi",
+  "istatistikler": [
+    {
+      "deger": "23",
+      "anaSayfaEtiketi": "Yıl Deneyim",
+      "hakkimizdaEtiketi": "Yıllık Mesleki Deneyim",
+      "hakkimizdaSirasi": 3
+    },
+    {
+      "deger": "50+",
+      "anaSayfaEtiketi": "Teknokent Firması",
+      "hakkimizdaEtiketi": "Hizmet Verilen Teknokent Firması",
+      "hakkimizdaSirasi": 1
+    },
+    {
+      "deger": "4M₺+",
+      "anaSayfaEtiketi": "Sağlanan Vergi Tasarrufu",
+      "hakkimizdaEtiketi": "Sağlanan Yıllık Vergi Tasarrufu",
+      "hakkimizdaSirasi": 2
+    }
+  ]
+}

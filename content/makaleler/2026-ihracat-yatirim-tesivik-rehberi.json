@@ -1,0 +1,81 @@
+{
+  "baslik": "İhracat Yapan Şirketler ve Teknokent Firmalarının Vergi Teşvikleri (2026)",
+  "slug": "2026-ihracat-yatirim-tesivik-rehberi",
+  "ozet": "Teknokent, Ar-Ge merkezi, ihracat yapan ve yatırım teşvik belgesi alan şirketler için 2026 yılında uygulanacak vergi indirimleri, kazanç istisnasları ve harcama destekleri detaylı rehberi.",
+  "kategori": "vergi",
+  "tarih": "2025-02-10",
+  "yazar": "Saadet Durukan",
+  "okumaSuresi": 8,
+  "etiketler": [
+    "ihracat",
+    "teşvik",
+    "Ar-Ge",
+    "teknokent",
+    "vergi indirimi"
+  ],
+  "oneCikan": false,
+  "yayinda": true,
+  "kapakRengi": "yesil",
+  "icerik": [
+    {
+      "tur": "baslik2",
+      "metin": "1. İhracat Yapan Şirketler İçin Teşvikler"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Sadece mal ihracatı değil, hizmet ihracatı da çok ciddi avantajlar sunmaktadır."
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "5 Puanlık Vergi İndirimi: İhracattan elde edilen kazançlara uygulanan kurumlar vergisi oranı %25 yerine %20 olarak uygulanır.",
+        "Hizmet İhracatı Kazanç İstisnası (%80): Yurt dışındaki müşterilere verilen mimarlık, mühendislik, yazılım, tasarım, veri depolama gibi hizmetlerden elde edilen kazancın %80'i vergiden istisnadır.",
+        "Kritik Şart: Bu kazancın beyanname verme tarihine kadar Türkiye'ye getirilmiş olması zorunludur."
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "2. Yazılım, Bilişim ve Teknopark Teşvikleri"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Teknoloji Geliştirme Bölgeleri (TGB) ve Ar-Ge merkezleri için kurallar daha sıkı hale geldi ancak avantajlar devam ediyor."
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Teknopark Kazanç İstisnası: Bölgede yürütülen yazılım ve Ar-Ge faaliyetlerinden elde edilen kazançlar kurumlar vergisinden istisnadır.",
+        "Geri Alınan %2'lik Fon: Yıllık 1.000.000 TL ve üzerinde istisna kazanç elde eden mükellefler, bu kazancın %2'sini girişim sermayesi yatırım fonu alımı gibi yöntemlerle yatırıma yönlendirmek zorundadır.",
+        "TÜBİTAK ve AB Destekleri: Ar-Ge projesi kapsamında alınan hibeler 5 yıl boyunca vergiye tabi olmaz."
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "3. Yatırım Teşvik Belgesi (YTB) İndirimleri"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Yeni makine alımı, fabrika inşası veya kapasite artırımı yaptıysanız:"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "İndirimli Kurumlar Vergisi: Yatırım döneminde diğer faaliyetlerden elde edilen kazançlara da uygulanabilen indirimli oranlardan yararlanabilirsiniz.",
+        "Yatırıma Katkı Tutarı: Yatırım tutarının belirli bir yüzdesi (%30'u) ödeyeceğiniz vergiden mahsup edilir."
+      ]
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "2026 yılında bu mahsup işleminin Asgari Kurumlar Vergisi (%10) engelini aşması için özel hesaplamalar yapılmalıdır. Mali müşaviriniz ile birlikte bu analizi yapınız.",
+      "stil": "warning"
+    },
+    {
+      "tur": "baslik2",
+      "metin": "4. Yeşil Dönüşüm ve Karbon Vergisi Hazırlığı"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "2026 yılı, AB ticaretiyle ilgili 'Sınırda Karbon Düzenleme Mekanizması'nın (SKDM) mali yükümlülüklerinin başladığı yıldır. Güneş enerjisi ve rüzgar enerjisi yatırımları için sağlanan teşvik belgeleri, sadece vergi indirimi değil, finansman kolaylığı da sağlamaktadır."
+    }
+  ]
+}

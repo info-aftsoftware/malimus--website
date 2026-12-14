@@ -1,0 +1,93 @@
+{
+  "rozet": "Yasal Mevzuat & Teşvikler",
+  "baslik": "İki Kanun, [[Yüzlerce Firmanın Mali Geleceği]]",
+  "aciklama": "Türkiye'de teknoloji firmaları için tasarlanmış iki temel mevzuat; onlarca vergi istisnası ve teşvik kalemi barındırıyor. Hangi teşvikten ne kadar yararlandığınız, doğru yapılanma ve uzman danışmanlıkla doğru orantılıdır.",
+  "tesvikListesiBasligi": "Teşvik Kalemleri",
+  "kanunlar": [
+    {
+      "kanunNo": "4691 Sayılı Kanun",
+      "kanunAdi": "Teknoloji Geliştirme Bölgeleri Kanunu",
+      "rozet": "Teknokent",
+      "renk": "navy",
+      "aciklama": "Teknoloji geliştirme bölgelerinde faaliyet gösteren firmalara sağlanan kapsamlı vergi teşvikleri paketi.",
+      "tesvikler": [
+        {
+          "baslik": "Kurumlar Vergisi İstisnası",
+          "aciklama": "Yazılım, tasarım ve Ar-Ge faaliyetlerinden elde edilen kazançlar kurumlar vergisinden tam istisna.",
+          "rozet": "Tam İstisna"
+        },
+        {
+          "baslik": "%100 Gelir Vergisi Stopajı Muafiyeti",
+          "aciklama": "Ar-Ge ve destek personelinin ücretleri üzerinden gelir vergisi stopajı alınmaz.",
+          "rozet": "%100"
+        },
+        {
+          "baslik": "%50 SGK İşveren Payı Desteği",
+          "aciklama": "Ar-Ge personelinin sigorta primi işveren hissesinin yarısı Hazine tarafından karşılanır.",
+          "rozet": "%50"
+        },
+        {
+          "baslik": "KDV İstisnası",
+          "aciklama": "Yurt içine teslim edilen yazılım ürünleri KDV'den istisnadır.",
+          "rozet": "İstisna"
+        },
+        {
+          "baslik": "Damga Vergisi İstisnası",
+          "aciklama": "Bölgede yürütülen faaliyetlere ilişkin düzenlenen belgeler.",
+          "rozet": "İstisna"
+        },
+        {
+          "baslik": "Gümrük Vergisi Muafiyeti",
+          "aciklama": "Ar-Ge projelerinde kullanılacak ithal malzemeler.",
+          "rozet": "Muafiyet"
+        }
+      ],
+      "butonMetni": "4691 Kapsamında Danışmanlık Al"
+    },
+    {
+      "kanunNo": "5746 Sayılı Kanun",
+      "kanunAdi": "Ar-Ge ve Tasarım Faaliyetleri Destek Kanunu",
+      "rozet": "Ar-Ge & Tasarım Merkezi",
+      "renk": "gold",
+      "aciklama": "Sanayi kuruluşları bünyesindeki Ar-Ge ve Tasarım merkezlerine tanınan geniş kapsamlı vergi ve harcama destekleri.",
+      "tesvikler": [
+        {
+          "baslik": "%100 Ar-Ge İndirimi",
+          "aciklama": "Ar-Ge harcamalarının tamamı kurumlar vergisi matrahından indirilebilir.",
+          "rozet": "%100"
+        },
+        {
+          "baslik": "%50 Artırımlı İndirim Hakkı",
+          "aciklama": "Önceki yıla göre artan Ar-Ge harcamaları için ek indirim imkânı.",
+          "rozet": "+%50"
+        },
+        {
+          "baslik": "%80-%95 GV Stopajı Muafiyeti",
+          "aciklama": "Ar-Ge personeli niteliğine göre kademeli gelir vergisi istisnası.",
+          "rozet": "%80–%95"
+        },
+        {
+          "baslik": "%50 SGK İşveren Payı Desteği",
+          "aciklama": "Ar-Ge ve destek personelinin sigorta prim desteği.",
+          "rozet": "%50"
+        },
+        {
+          "baslik": "Teknogirişim Sermayesi Desteği",
+          "aciklama": "500.000 TL'ye kadar hibe destek imkânı.",
+          "rozet": "500K TL"
+        },
+        {
+          "baslik": "Damga Vergisi İstisnası",
+          "aciklama": "Ar-Ge ve tasarım faaliyetlerine ilişkin sözleşme ve belgeler.",
+          "rozet": "İstisna"
+        }
+      ],
+      "butonMetni": "5746 Kapsamında Danışmanlık Al"
+    }
+  ],
+  "butonBaglantisi": "/iletisim",
+  "hatirlatma": {
+    "baslik": "Önemli Hatırlatma",
+    "metin": "Teknokent (4691) ve Ar-Ge Merkezi (5746) teşviklerinden **aynı anda yararlanmak yasal kısıtlamalara tabidir.** Uzman danışmanlık alarak doğru yapılanmayı belirleyin."
+  }
+}

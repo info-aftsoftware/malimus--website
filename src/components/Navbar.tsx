@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect, useCallback } from "react";
 import { Menu, X, Phone, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
+import { guvenliBaglanti } from "@/lib/icerik-yardimcilari";
+import type { GenelAyarlar, MenuAyarlari } from "@/lib/icerik-turleri";
 
 /* ─────────────────────────────────────────────────────────────── */
 /*  Types & Config                                                  */
@@ -16,17 +18,19 @@ interface NavLink {
   href: string;
 }
 
-const NAV_LINKS: NavLink[] = [
-  { label: "Ana Sayfa", href: "/" },
-  { label: "Hizmetler", href: "/hizmetler" },
-  { label: "Mevzuat", href: "/mevzuat" },
-  { label: "Makaleler", href: "/makaleler" },
-  { label: "Hakkımızda", href: "/hakkimizda" },
-  { label: "İletişim", href: "/iletisim" },
-];
+/** Menü adresleri sabittir (sayfa yapısına bağlıdır); yalnızca etiketler panelden değişir. */
+function navLinks(m: MenuAyarlari["ustMenu"]): NavLink[] {
+  return [
+    { label: m.anaSayfa, href: "/" },
+    { label: m.hizmetler, href: "/hizmetler" },
+    { label: m.mevzuat, href: "/mevzuat" },
+    { label: m.makaleler, href: "/makaleler" },
+    { label: m.hakkimizda, href: "/hakkimizda" },
+    { label: m.iletisim, href: "/iletisim" },
+  ];
+}
 
-const PHONE_DISPLAY = "0 533 613 3485";
-const PHONE_HREF = "tel:05336133485";
+const NAV_LINK_COUNT = 6;
 
 
 /* ─────────────────────────────────────────────────────────────── */
@@ -67,7 +71,7 @@ const footerBlockVariants: Variants = {
     y: 0,
     opacity: 1,
     transition: {
-      delay: NAV_LINKS.length * 0.055 + 0.1,
+      delay: NAV_LINK_COUNT * 0.055 + 0.1,
       duration: 0.25,
       ease: "easeOut" as const,
     },
@@ -99,11 +103,27 @@ const backdropVariants: Variants = {
 /*  Component                                                      */
 /* ─────────────────────────────────────────────────────────────── */
 
-export default function Navbar() {
-  const pathname = usePathname();
+export interface NavbarProps {
+  genel: GenelAyarlar;
+  ustMenu: MenuAyarlari["ustMenu"];
+  telefon: string;
+  telefonBaglantisi: string;
+}
 
+export default function Navbar({
+  genel,
+  ustMenu,
+  telefon,
+  telefonBaglantisi,
+}: NavbarProps) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const NAV_LINKS = navLinks(ustMenu);
+  const PHONE_DISPLAY = telefon;
+  const PHONE_HREF = telefonBaglantisi;
+  const CTA_HREF = guvenliBaglanti(ustMenu.butonBaglantisi || "/iletisim");
 
   /* ─── Scroll → shadow / blur ─────────────────────────────── */
   useEffect(() => {
@@ -186,22 +206,23 @@ export default function Navbar() {
                          focus-visible:outline-none focus-visible:ring-2
                          focus-visible:ring-gold-500 focus-visible:ring-offset-2
                          rounded-lg py-1"
-              aria-label="Ana sayfaya git – ARGE TEKNOMÜŞAVİR Mali Müşavirlik"
+              aria-label={`Ana sayfaya git – ${genel.kurumAdi}`}
             >
               <Image
-                src="/logo.png"
-                alt="ARGE TEKNOMÜŞAVİR Mali Müşavirlik Logo"
+                src={genel.logo}
+                alt={genel.logoAciklamasi}
                 width={280}
                 height={140}
                 className="flex-shrink-0 h-11 w-auto sm:h-12"
                 priority
               />
-              <span className="ml-3 hidden flex-col leading-tight sm:flex">
-                <span className="text-[15px] font-extrabold tracking-tight text-navy-800">
-                  ARGE TEKNOMÜŞAVİR
+              {/* Marka adı mobilde de görünür; dar ekranlarda yazı boyutu küçülür. */}
+              <span className="ml-2.5 flex min-w-0 flex-col leading-tight sm:ml-3">
+                <span className="whitespace-nowrap text-[13px] font-extrabold tracking-tight text-navy-800 min-[360px]:text-[14px] sm:text-[15px]">
+                  {genel.markaAdi}
                 </span>
-                <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-600">
-                  Mali Müşavirlik
+                <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-600 min-[360px]:text-[11px] sm:text-[12px] sm:tracking-[0.18em]">
+                  {genel.markaAltBasligi}
                 </span>
               </span>
             </Link>
@@ -278,10 +299,10 @@ export default function Navbar() {
 
               {/* CTA – navigates to dedicated appointment page */}
               <Link
-                href="/iletisim"
+                href={CTA_HREF}
                 className="btn-primary !text-[13px] !px-5 !py-2.5 !rounded-lg"
               >
-                Randevu Al
+                {ustMenu.butonMetni}
               </Link>
             </div>
 
@@ -437,11 +458,11 @@ export default function Navbar() {
 
                   {/* CTA */}
                   <Link
-                    href="/iletisim"
+                    href={CTA_HREF}
                     onClick={() => setMobileOpen(false)}
                     className="btn-primary w-full !text-sm !py-3 !rounded-xl justify-center"
                   >
-                    Randevu Al
+                    {ustMenu.butonMetni}
                   </Link>
                 </motion.div>
               </div>

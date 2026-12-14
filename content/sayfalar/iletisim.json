@@ -1,0 +1,28 @@
+{
+  "rozet": "İletişim",
+  "baslik": "Teknokent Firmanız İçin [[Ücretsiz Ön Görüşme]]",
+  "aciklama": "Vergi teşviklerinizi maksimize etmek için bugün iletişime geçin. İlk görüşme tamamen ücretsizdir.",
+  "form": {
+    "baslik": "Mesaj Gönderin",
+    "konular": [
+      "Teknokent Danışmanlığı",
+      "Ar-Ge Merkezi",
+      "Genel Mali Müşavirlik",
+      "Muhasebe ve Defter Tutma",
+      "Şirket Kuruluşu",
+      "Vergi Planlaması",
+      "Beyanname ve Vergi Takibi",
+      "Bordrolama",
+      "SGK ve Personel İşlemleri",
+      "TÜBİTAK/KOSGEB",
+      "Diğer"
+    ],
+    "gonderButonu": "Mesaj Gönder",
+    "basariBasligi": "Mesajınız Ulaştı!",
+    "basariMetni": "En kısa sürede sizinle iletişime geçeceğiz. Ücretsiz ön görüşmeniz için teşekkür ederiz.",
+    "yeniMesajButonu": "Yeni Mesaj Gönder",
+    "telefonOnMetni": "veya doğrudan arayın"
+  },
+  "whatsappKartMetni": "WhatsApp'tan Mesaj",
+  "yolTarifiButonu": "Google Maps ile Yol Tarifi Al"
+}

@@ -1,0 +1,92 @@
+{
+  "baslik": "Teknokentlerde Kurumlar Vergisi İstisnası: Kapsam ve Uygulama",
+  "slug": "teknokentlerde-kurumlar-vergisi-istisnasi",
+  "ozet": "4691 Sayılı Kanun kapsamında teknokentlerde faaliyet gösteren firmaların kurumlar vergisi muafiyeti, istisna kapsamındaki faaliyetler, gelir ayrıştırma yükümlülüğü ve pratik uygulama rehberi.",
+  "kategori": "vergi",
+  "tarih": "2025-03-12",
+  "yazar": "Uzman Ekibimiz",
+  "okumaSuresi": 8,
+  "etiketler": [
+    "4691",
+    "kurumlar vergisi",
+    "istisna",
+    "teknokent"
+  ],
+  "oneCikan": true,
+  "yayinda": true,
+  "kapakRengi": "lacivert",
+  "icerik": [
+    {
+      "tur": "paragraf",
+      "metin": "4691 Sayılı Teknoloji Geliştirme Bölgeleri Kanunu, teknokentlerde faaliyet gösteren firmalara kurumlar vergisi muafiyeti başta olmak üzere kapsamlı vergisel teşvikler sunmaktadır. Bu muafiyetin doğru ve eksiksiz uygulanabilmesi için yasal çerçevenin net olarak anlaşılması, gelir ayrıştırmasının usulüne uygun yapılması ve yaygın uygulama hatalarından kaçınılması kritik önem taşımaktadır."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "4691 Sayılı Kanun'un 3. Maddesi: İstisnanın Hukuki Çerçevesi"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Kanunun Geçici 2. Maddesi ve akabinde kalıcı hüküm hâline gelen düzenlemeye göre; teknoloji geliştirme bölgesinde faaliyette bulunan mükelleflerin münhasıran bu bölgedeki yazılım, Ar-Ge ve tasarım faaliyetlerinden elde ettikleri kazançlar 31/12/2028 tarihine kadar kurumlar vergisinden tamamen muaftır. Muafiyet oranı %100'dür; belirli koşulların sağlanması hâlinde bölge içi faaliyetlerden elde edilen kazancın tamamı vergi matrahından çıkarılmaktadır. Uygulama süresi Cumhurbaşkanlığı kararnameleriyle uzatılabileceğinden güncel mevzuat takibi büyük önem taşır."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "İstisna Kapsamındaki Faaliyetler"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Yazılım geliştirme: Mobil uygulama, web platformu, kurumsal yazılım, gömülü sistem, SaaS ve PaaS ürünleri",
+        "Ar-Ge faaliyetleri: Yeni ürün veya süreç geliştirme, prototipleme ve TÜBİTAK projesine dayanan kazançlar",
+        "Teknolojik tasarım: Bakanlık onaylı tasarım projelerinden kaynaklanan kazançlar",
+        "Lisans ve kullanım hakkı gelirleri: Bölgede geliştirilen ürünlerin lisanslama gelirleri",
+        "Yazılım ihracatı: Ürün bölgede üretilmek şartıyla yurt dışına yapılan teknoloji ürünü teslimleri"
+      ]
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Gelir Ayrıştırma Yükümlülüğü"
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "ÖNEMLİ: 4691 kapsamındaki muafiyetten yararlanabilmek için teknokent içi faaliyetlere ait gelir ve giderler, bölge dışı faaliyetlerden kesinlikle ayrıştırılmalıdır. Ayrı hesap açılmadan uygulanan istisna vergi incelemesinde kabul görmeyebilir ve cezalı tarhiyata yol açabilir.",
+      "stil": "info"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "Gelir ayrıştırması için iki temel yöntem kullanılmaktadır. Birinci yöntemde her gelir ve gider kalemi doğrudan ilgili faaliyet koluna atanır; proje bazlı muhasebe sistemi kurulması bu yaklaşımın temelidir. İkinci yöntemde ortak giderler (kira, yönetim, paylaşılan personel vb.) önceden belirlenen bir dağıtım anahtarı (gelir oranı veya çalışan sayısı) üzerinden paylaştırılır. Her iki yöntemde de dönemler arası tutarlılık ve belgelendirme zorunludur."
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Pratik Hesaplama Örneği"
+    },
+    {
+      "tur": "paragraf",
+      "metin": "XYZ Teknoloji A.Ş., 2024 yılında 8.000.000 TL teknokent yazılım geliri ve 2.000.000 TL bölge dışı danışmanlık geliri elde etmiştir. Teknokent faaliyetlerine atfedilen giderler 4.500.000 TL, bölge dışı faaliyetlere atfedilen giderler ise 1.200.000 TL'dir."
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "Hesaplama Sonucu:\n• Teknokent kazancı: 8.000.000 − 4.500.000 = 3.500.000 TL → %100 KV MUAFİYETİ\n• Bölge dışı kazanç: 2.000.000 − 1.200.000 = 800.000 TL → %25 kurumlar vergisine tabi\n• Ödenecek kurumlar vergisi: 800.000 × %25 = 200.000 TL\n• Teknokent istisnasıyla sağlanan yıllık tasarruf: 3.500.000 × %25 = 875.000 TL",
+      "stil": "success"
+    },
+    {
+      "tur": "baslik2",
+      "metin": "Sık Yapılan Hatalar ve Vergi Riskleri"
+    },
+    {
+      "tur": "liste",
+      "maddeler": [
+        "Bölge içi ve bölge dışı faaliyetler için ayrı muhasebe hesabı açılmaması",
+        "Gider paylaştırma oranlarının belgelenememesi veya dönemler arası tutarsız uygulanması",
+        "Bölge dışında geliştirilen ya da tamamlanan yazılımların muaf kazanç olarak beyan edilmesi",
+        "Teknik personelin bölge dışında geçirdiği sürelerin kayıt altına alınmaması (timesheet eksikliği)",
+        "Kira, faiz veya komisyon gibi istisna kapsamı dışındaki gelirlere muafiyet uygulanması",
+        "İdari personel giderlerinin tamamının teknokent faaliyetlerine yüklenerek orantısız avantaj sağlanmaya çalışılması"
+      ]
+    },
+    {
+      "tur": "bilgiKutusu",
+      "metin": "VERGİ DENETİM UYARISI: Teknokent istisnası, Vergi Müfettişleri tarafından en sık incelenen konular arasındadır. Bölge dışında sunulan hizmetlerin muaf tutulması ve gider paylaştırmasının gerçeği yansıtmaması hâlinde %50 vergi ziyaı cezası ile gecikme faizi uygulanabilmektedir. Her proje için ayrıntılı timesheet, görev tanımı ve lokasyon kayıtları tutulması zorunludur.",
+      "stil": "warning"
+    }
+  ]
+}
