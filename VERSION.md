@@ -51,6 +51,13 @@
   V1 testinden kalan ilgisiz görsel (`public/uploads/adsiz-tasarim-1-.png`) depodan çıkarıldı.
 - Hostinger PHP 8.3 (kod 8.1 ve 8.4'te test edildi; 8.3 uyumlu). FTPS: `fr-int-web973.hstgr.io` (sertifika `*.hstgr.io`).
 
+### Yayın yöntemi: sunucu tarafı çekme (14 Aralık 2026)
+- Hostinger, GitHub Actions'ın bazı bulut IP'lerinden gelen FTP/SSH bağlantılarını ağ düzeyinde düşürüyor
+  (tanı: aynı gün iki çalıştırıcıdan biri engellendi). FTP yükleme kaldırıldı; GitHub'da secret yok.
+- `deploy.yml` → "Hostinger'a yükle" işi, sunucudaki `yayin-cek.php`'nin (cron, her dakika; GitHub App
+  contents:read + actions:read) derlemeyi çekip yayınlamasını `surum.json` üzerinden bekler. Panel durumu
+  değişmeden çalışır. FTP-Deploy-Action artık kullanılmıyor.
+
 ### Kullanıcı hesabı yönetimi (14 Aralık 2026) — canlıya geçiş öncesi son geliştirme
 - **Giriş kullanıcı adı + şifre** ile (e-posta ile giriş kaldırıldı). Oturum, CSRF, köken denetimi,
   hız sınırı ve oturum sabitleme önlemi aynen korundu. Kullanıcı adları büyük/küçük harfe duyarsız

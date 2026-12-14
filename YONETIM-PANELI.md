@@ -100,9 +100,9 @@ doğrulama ve yayın durur.
    - "Where can this app be installed": Only on this account.
 3. App'i **yalnızca bu depoya** kurun (Only select repositories). Kurulum adresindeki sayı = `kurulum_id`.
 4. App sayfasından **private key** üretin (.pem); bilgisayarda bırakmadan doğrudan sunucuya yükleyin.
-5. Settings → Secrets and variables → Actions → **Repository secrets**:
-   `FTP_SERVER` (FTP sunucusunun **adı** — TLS sertifikasındaki adla aynı olmalı; IP adresi
-   sertifika doğrulamasından geçmez), `FTP_USERNAME`, `FTP_PASSWORD`.
+5. **Secret gerekmez.** Yayın FTP ile değil, sunucunun derlemeyi çekmesiyle yapılır (bkz. Hostinger 2a).
+   Hostinger bazı bulut IP aralıklarından (GitHub Actions) gelen FTP/SSH bağlantılarını engellediği için
+   FTP yöntemi kaldırıldı; `FTP_*` secret'ları tanımlanmaz.
 6. Aynı sayfada **Variables** → `YONETICILER` = geliştiricilerin GitHub kullanıcı adları
    (App'in bot kullanıcısı **eklenmez**; o yalnızca içerik değiştirebilir).
 7. Settings → Actions → General → Workflow permissions: **Read repository contents**;
@@ -125,6 +125,11 @@ doğrulama ve yayın durur.
    - `github-app.pem` (izin 600)
    - `cms-api-veri/` klasörü (izin 700)
    - `panel-kullanici.php` (hesap yönetimi için; web'e yüklenmez)
+2a. **Yayın çekme betiği:** `yayin-cek.php` aynı üst klasöre (600). hPanel → Gelişmiş → Cron İşleri →
+   her dakika: `/opt/alt/php83/usr/bin/php /home/<hesap>/domains/<alan-adi>/yayin-cek.php >/dev/null 2>&1`.
+   Betik "Hostinger'a yükle" işi süren başarılı `main` derlemesini GitHub App ile (contents:read +
+   actions:read) HTTPS üzerinden indirir, doğrular, yerleştirir ve sonucu `public_html/surum.json`'a yazar;
+   Actions işi bu dosyayı bekler. Günlük: `cms-api-veri/yayin/gunluk.log`. Elle deneme: `--kuru`.
 3. SSH ile müşteri hesabını oluşturma — bkz. **Panel hesapları** bölümü (şifre kurulum anında üretilir).
 4. HTTPS zorunlu (çerez `__Host-` önekli ve Secure).
 5. FTP hesabı yalnızca `public_html`'i görsün (ayar dosyası ve anahtar FTP ile erişilemesin).
@@ -187,7 +192,8 @@ php panel-kullanici.php --ayar=./cms-api-config.php ekle <kullanici_adi> "<Ad So
   Daha eski bir derleme (ör. eski çalışmanın "Re-run" edilmesi) bunun üzerine yüklenmez.
 - Yükleme başarısızsa bir kez otomatik yeniden denenir. Yine başarısızsa panel
   "yükleme tamamlanamadı; site kısmen güncellenmiş olabilir" gösterir. Yapılacaklar:
-  1. **Tamamla:** Actions → ilgili çalışma → **Re-run failed jobs** (aynı derleme yeniden yüklenir; artifact 3 gün saklanır).
+  1. **Tamamla:** Actions → ilgili çalışma → **Re-run failed jobs** (sunucu aynı derlemeyi yeniden çeker; artifact 3 gün saklanır).
+     Sunucuda yarıda kalan yerleştirme, sonraki cron çalışmasında kendiliğinden tamamlanır.
   2. **Geri al:** Actions → Siteyi yayınla → **Run workflow** → `geri_al` = önceki sağlam commit
      (canlıdaki işaret dosyası veya son başarılı çalışmanın commit'i). Bu commit derlenip yüklenir.
   3. Geri almadan sonra `main` hâlâ sorunlu commit'i içerir; bir sonraki panel kaydı onu yeniden
