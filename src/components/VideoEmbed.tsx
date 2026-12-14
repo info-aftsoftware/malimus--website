@@ -74,8 +74,7 @@ export default function VideoEmbed({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={thumb}
-            alt=""
-            aria-hidden="true"
+            alt={`${title} — YouTube video kapak görseli`}
             loading="lazy"
             onError={() =>
               setThumb(`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`)

@@ -15,12 +15,12 @@
     "mevzuatBasligi": "Mevzuat",
     "iletisimBasligi": "İletişim",
     "mevzuatBaglantilari": [
-      { "etiket": "4691 Sayılı Kanun", "baglanti": "/mevzuat" },
-      { "etiket": "5746 Sayılı Kanun", "baglanti": "/mevzuat" },
-      { "etiket": "SGK Teşvikleri", "baglanti": "/mevzuat" },
-      { "etiket": "KDV İstisnası", "baglanti": "/mevzuat" },
-      { "etiket": "Damga Vergisi", "baglanti": "/mevzuat" },
-      { "etiket": "KOSGEB Destekleri", "baglanti": "/mevzuat" }
+      { "etiket": "4691 Sayılı Kanun", "baglanti": "/mevzuat/#kanun-4691" },
+      { "etiket": "5746 Sayılı Kanun", "baglanti": "/mevzuat/#kanun-5746" },
+      { "etiket": "SGK Teşvikleri", "baglanti": "/mevzuat/#kanun-4691" },
+      { "etiket": "KDV İstisnası", "baglanti": "/mevzuat/#kanun-4691" },
+      { "etiket": "Damga Vergisi", "baglanti": "/mevzuat/#kanun-4691" },
+      { "etiket": "KOSGEB Destekleri", "baglanti": "/hizmetler/#hizmet-5" }
     ],
     "yolTarifiMetni": "Yol tarifi al →",
     "whatsappButonu": "WhatsApp'tan Yaz",

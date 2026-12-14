@@ -19,15 +19,14 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
   RewriteRule ^randevu/?$ /iletisim/ [L,R=301]
+  # Yazım düzeltmesi (14.12.2026): eski makale adresi yeni adrese yönlenir.
+  RewriteRule ^makaleler/2026-ihracat-yatirim-tesivik-rehberi/?$ /makaleler/2026-ihracat-yatirim-tesvik-rehberi/ [L,R=301]
 
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
+  # Sondaki "/" yalnızca gerçekten var olan sayfalara eklenir (sayfa/index.html). Olmayan sayfa
+  # ve dosyalar gerçek HTTP 404 döndürür (ErrorDocument 404 → 404.html).
   RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
   RewriteRule ^(.+)$ /$1/ [L,R=301]
-
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /404.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>

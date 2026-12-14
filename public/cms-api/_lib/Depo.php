@@ -418,42 +418,65 @@ final class Depo
 
     /* ── Yayın durumu ───────────────────────────────────────────────── */
 
-    /** @return array<string,mixed> */
+    /**
+     * Kaydın GERÇEK yayın durumu. "Canlıda" kararı GitHub'dan değil SUNUCUDAN verilir:
+     * public_html/.yayin-surumu (yayın betiğinin en son yazdığı işaret) bu kaydı içeriyorsa canlıdadır.
+     * Henüz canlıda değilse: derleme (GitHub Actions) + sunucunun yayın kaydı (cms-api-veri/yayin/durum.json).
+     *   derleniyor → yayinlaniyor (derleme bitti, sunucu çekiyor) → canlida
+     *   basarisiz (derleme/doğrulama; canlı site değişmedi) | yukleme_basarisiz (sunucu reddetti)
+     * @return array<string,mixed>
+     */
     public function yayinDurumu(?string $commit, bool $ilerle = true): array
     {
         if ($commit === null || !preg_match('/^[0-9a-f]{40}$/', $commit)) {
             return ['durum' => 'yok'];
         }
+        $canli = self::canliSurum();
+        $yanit = ['commit' => substr($commit, 0, 7), 'canli' => $canli === null ? null : substr($canli, 0, 7)];
+        if ($canli !== null && ($canli === $commit || $this->gh->iceriyor($commit, $canli) === true)) {
+            return $yanit + ['durum' => 'canlida', 'dahaYeniKayitla' => $canli !== $commit];
+        }
+        $c = $this->gh->calismalar($commit)[0] ?? null; // en yeni çalışma önce gelir
+        if ($c === null) {
+            $durum = 'bekliyor';
+        } elseif ($c['durum'] !== 'completed') {
+            $durum = 'derleniyor';
+        } elseif ($c['sonuc'] === 'success') {
+            $kayit = self::sunucuKaydi($c['kimlik'] . '-' . $c['deneme']);
+            $durum = match ($kayit) {
+                'hata' => 'yukleme_basarisiz',
+                'atlandi' => 'atlandi',
+                default => 'yayinlaniyor',
+            };
+        } elseif ($c['sonuc'] === 'cancelled' || $c['sonuc'] === 'skipped') {
+            $durum = 'atlandi'; // bekleyen derleme, daha yeni bir kayıtla değiştirildi
+        } else {
+            $durum = 'basarisiz';
+        }
         $bas = $this->bas();
-        $calismalar = $this->gh->calismalar($commit);
-        $durum = 'bekliyor';
-        $son = null;
-        foreach ($calismalar as $c) { // en yeni çalışma önce gelir
-            $son = $c;
-            if ($c['durum'] !== 'completed') {
-                $durum = 'yayinlaniyor';
-                break;
-            }
-            $durum = $c['sonuc'] === 'success' ? 'canlida' : ($c['sonuc'] === 'cancelled' || $c['sonuc'] === 'skipped' ? 'atlandi' : 'basarisiz');
-            break;
-        }
-        if ($durum === 'basarisiz' && $son !== null) {
-            // Doğrulama/derleme mi, yükleme mi başarısız? Derleme başarısızsa canlı site hiç
-            // değişmemiştir; yükleme yarıda kaldıysa site kısmen güncellenmiş olabilir.
-            foreach ($this->gh->isler($son['kimlik'] ?? 0) as $is) {
-                if ($is['ad'] === "Hostinger'a yükle" && $is['sonuc'] === 'failure') {
-                    $durum = 'yukleme_basarisiz';
-                }
-            }
-        }
-        $yanit = ['durum' => $durum, 'commit' => substr($commit, 0, 7), 'enGuncel' => $bas === $commit];
-        if ($durum === 'atlandi' && $ilerle && $bas !== null && $bas !== $commit) {
-            // Bekleyen yayın, daha yeni bir kayıt gelince iptal edilir; yeni kayıt bu değişikliği
-            // de içerir. Durum o kaydın yayınından izlenir.
+        if ($durum === 'atlandi' && $ilerle && $bas !== $commit) {
+            // Yeni kayıt bu değişikliği de içerir; durum o kaydın yayınından izlenir.
             $yeni = $this->yayinDurumu($bas, false);
             $yeni['dahaYeniKayitla'] = true;
             return $yeni;
         }
-        return $yanit;
+        return $yanit + ['durum' => $durum === 'atlandi' ? 'yayinlaniyor' : $durum];
     }
+
+    /** Canlı sitedeki sürüm (yayın betiğinin en son yazdığı işaret: public_html/.yayin-surumu). */
+    private static function canliSurum(): ?string
+    {
+        $s = trim((string) @file_get_contents(dirname(__DIR__, 2) . '/.yayin-surumu'));
+        return preg_match('/^[0-9a-f]{40}$/', $s) ? $s : null;
+    }
+
+    /** Sunucu yayın betiğinin bu çalışma denemesi için kaydı: canlida | hata | atlandi | null (işlenmedi). */
+    private static function sunucuKaydi(string $anahtar): ?string
+    {
+        $d = @json_decode((string) @file_get_contents(Api::ayar()['veri_klasoru'] . '/yayin/durum.json'), true);
+        $k = is_array($d) ? ($d['islenen'][$anahtar] ?? null) : null;
+        $s = is_array($k) ? ($k['sonuc'] ?? null) : $k;
+        return is_string($s) ? $s : null;
+    }
+
 }

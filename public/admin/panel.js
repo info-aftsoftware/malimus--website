@@ -2503,8 +2503,9 @@
   }
 
   /* ─── Yayın durumu göstergesi ──────────────────────────────────────────
-     "GitHub'a kaydedildi" ile "canlı sitede" ayrı gösterilir. Yayın (GitHub Actions)
-     doğrulamadan geçemezse canlı site önceki hâliyle çalışmaya devam eder. */
+     "GitHub'a kaydedildi" ile "canlı sitede" ayrı gösterilir. "Canlıda" bilgisi sunucudan gelir
+     (canlı sitedeki sürüm işareti). Derleme doğrulamadan geçemezse canlı site önceki hâliyle
+     çalışmaya devam eder. */
   var yayinZamanlayici = null;
   function yayinGostergesi(tur, metin) {
     var el = document.getElementById("arge-yayin-durumu");
@@ -2539,7 +2540,7 @@
           if (v.durum === "yukleme_basarisiz") {
             yayinGostergesi(
               "hata",
-              "⚠ Kaydedildi ancak siteye yükleme tamamlanamadı; site kısmen güncellenmiş olabilir. Lütfen geliştiriciye hemen bildirin (yükleme yeniden başlatılmalı).",
+              "⚠ Kaydedildi ancak sunucu yayını tamamlayamadı. Canlı site önceki hâliyle çalışıyor. Lütfen geliştiriciye bildirin.",
             );
             return;
           }
@@ -2556,8 +2557,10 @@
             v.dahaYeniKayitla
               ? "✓ Kaydedildi (GitHub'a). Değişiklik, daha yeni bir kayıtla birlikte yayınlanıyor…"
               : v.durum === "yayinlaniyor"
-                ? "✓ Kaydedildi (GitHub'a). Site yayınlanıyor…"
-                : "✓ Kaydedildi (GitHub'a). Yayın sırası bekleniyor…",
+                ? "✓ Kaydedildi. Derleme tamamlandı; sunucu siteyi güncelliyor…"
+                : v.durum === "derleniyor"
+                  ? "✓ Kaydedildi (GitHub'a). Site derleniyor…"
+                  : "✓ Kaydedildi (GitHub'a). Yayın sırası bekleniyor…",
           );
           yayinZamanlayici = setTimeout(sor, 6000);
         },

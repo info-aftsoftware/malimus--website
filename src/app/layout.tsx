@@ -120,9 +120,9 @@ export default function RootLayout({
   const genel = genelAyarlar();
   const menu = menuAyarlari();
   const iletisim = iletisimBilgileri();
-  const hizmetBaglantilari = hizmetlerSayfasi().hizmetler.map((h) => ({
+  const hizmetBaglantilari = hizmetlerSayfasi().hizmetler.map((h, i) => ({
     etiket: h.kisaAd?.trim() || h.baslik,
-    baglanti: "/hizmetler",
+    baglanti: `/hizmetler/#hizmet-${i + 1}`, // Services.tsx kart kimliği
   }));
 
   return (

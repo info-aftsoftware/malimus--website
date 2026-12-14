@@ -101,7 +101,7 @@ export default function MakaleFiltresi({
       {/* ════════════════════════════════════════════════════════════════
           CATEGORY FILTER BAR
       ════════════════════════════════════════════════════════════════ */}
-      <div className="bg-white border-b border-slate-100 shadow-sm sticky top-0 z-20">
+      <div className="bg-white border-b border-slate-100 shadow-sm sticky top-16 z-20">
         <div className="section-container">
           <nav
             aria-label="Makale kategorileri"

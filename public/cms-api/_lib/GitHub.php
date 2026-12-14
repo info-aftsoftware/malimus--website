@@ -315,9 +315,23 @@ final class GitHubIstemcisi
                 'ad' => (string) ($c['name'] ?? ''),
                 'adres' => (string) ($c['html_url'] ?? ''),
                 'kimlik' => (int) ($c['id'] ?? 0),
+                'deneme' => (int) ($c['run_attempt'] ?? 1),
             ];
         }
         return $liste;
+    }
+
+    /**
+     * $yeni commit'i $eski commit'ini içeriyor mu (aynı veya daha ileri)? Bilinmiyorsa null.
+     */
+    public function iceriyor(string $eski, string $yeni): ?bool
+    {
+        $y = $this->depo('GET', '/compare/' . self::sha($eski) . '...' . self::sha($yeni) . '?per_page=1');
+        if ($y['durum'] !== 200) {
+            return null;
+        }
+        $d = (string) ($y['veri']['status'] ?? '');
+        return $d === 'identical' || $d === 'ahead';
     }
 
     /**

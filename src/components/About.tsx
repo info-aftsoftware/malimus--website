@@ -161,7 +161,7 @@ function ProfileCopy({
             {name}
           </h3>
           <p className="mt-1.5 text-sm font-medium text-slate-500">{title}</p>
-          <div className="mt-5 max-w-2xl space-y-4 text-justify text-[0.96rem] leading-relaxed text-slate-600 [hyphens:auto] [text-justify:inter-word]">
+          <div className="mt-5 max-w-2xl space-y-4 text-left md:text-justify text-[0.96rem] leading-relaxed text-slate-600 [hyphens:auto] [text-justify:inter-word]">
             {children}
           </div>
         </div>

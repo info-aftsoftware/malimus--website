@@ -9,7 +9,7 @@ export function generateMetadata(): Metadata {
 
 export default function HizmetlerPage() {
   return (
-    <main className="min-h-screen bg-white pt-24">
+    <main className="min-h-screen bg-white pt-16">
       <Services headingLevel="h1" icerik={hizmetlerSayfasi()} />
     </main>
   );

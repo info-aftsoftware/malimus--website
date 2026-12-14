@@ -2,23 +2,27 @@
 # GitHub Free ile çalışır. GitHub'da HİÇBİR secret yoktur (FTP kullanılmaz; Hostinger bazı bulut
 # IP aralıklarından gelen FTP/SSH bağlantılarını engellediği için yayın sunucu tarafından çekilir).
 #
-# İKİ AYRI İŞ:
-#   derle    → kapsam denetimi, bağımlılık kurulumu, içerik doğrulama, derleme ve yayın denetimi.
-#              Sonuç (out/ + .htaccess + .yayin-surumu) "site" artifact'i olarak saklanır (3 gün).
-#   yayinla  → ("Hostinger'a yükle") yalnızca main'de; sunucunun sonucunu surum.json'dan bekler.
+# BU WORKFLOW YALNIZCA DERLER. Yeşil sonuç = derleme başarılı (henüz "canlıda" demek değil).
+#   derle → kapsam denetimi, bağımlılık kurulumu, içerik doğrulama, derleme ve yayın denetimi.
+#           Sonuç (out/ + .htaccess + .yayin-surumu) "site" artifact'i olarak saklanır (3 gün).
+#   GitHub, Hostinger'a HİÇ bağlanmaz (Hostinger bazı AWS runner IP'lerini engelliyor; bu yüzden
+#   önceki "Hostinger'a yükle" bekleme işi rastgele takılıyordu).
 #   Sunucu (domains/teknomusavir.com/yayin-cek.php, cron her dakika, GitHub App: contents:read +
-#   actions:read, yalnızca bu depo): çalışmanın main/push|workflow_dispatch/bu depo olduğunu ve
-#   derlemenin başarılı olduğunu doğrular; zip'i denetler (yol kaçışı, sembolik bağ, gizli dosya,
-#   zorunlu .htaccess'ler); commit main geçmişinde olmalı; dosyaları geçici adla yazıp yerleştirir;
-#   .yayin-surumu EN SON yazılır.
+#   actions:read, yalnızca bu depo) main'deki EN YENİ BAŞARILI çalışmayı çeker: main/push|
+#   workflow_dispatch/bu depo olduğunu doğrular; zip'i denetler (yol kaçışı, sembolik bağ, gizli
+#   dosya, zorunlu .htaccess'ler); commit main geçmişinde olmalı; dosyaları geçici adla yazıp
+#   yerleştirir; .yayin-surumu EN SON yazılır.
+#   GERÇEK YAYIN DURUMU: yönetim paneli (sunucudaki .yayin-surumu + yayın günlüğü) ve
+#   https://teknomusavir.com/surum.json. Normal süre: kayıttan 1–3 dakika sonra canlıda.
 #
 # EŞ ZAMANLI YAYIN VE SÜRÜM SIRASI
-#   - "concurrency: yayin" → aynı anda tek çalışma; sunucuda ayrıca kilit (flock).
+#   - "concurrency: yayin" → aynı anda tek derleme; bekleyen eski derleme yenisiyle değiştirilir.
+#     Sunucuda ayrıca kilit (flock). Sunucu her zaman en yeni başarılı derlemeyi yayınlar.
 #   - Canlıdaki .yayin-surumu'ndan ESKİ derleme yüklenmez (geri alma hariç); ayrık geçmiş reddedilir.
 #
 # YARIDA KALAN / BAŞARISIZ YAYIN
 #   - Sunucuda yarıda kalan yayın, sonraki cron çalışmasında tamamlanır (işaret en son yazılır).
-#   - Reddedilen yayın: Actions → bu çalışma → "Re-run failed jobs".
+#   - Derleme hatası: düzeltip yeniden gönderin veya Actions → "Re-run failed jobs".
 #   - Önceki sürüme dönmek için: Actions → "Siteyi yayınla" → Run workflow → "geri_al" alanına
 #     canlıdaki son sağlam commit'i (veya daha eski bir main commit'ini) yazın. Ayrıntı: YONETIM-PANELI.md.
 #
@@ -151,8 +155,15 @@ jobs:
 
       # Derleme, sonunda güvenlik yapılandırmasını da doğrular (scripts/yayin-dogrula.mjs):
       # yükleme klasöründeki .htaccess eksik/zayıfsa site yüklenmez.
+      # next/font derleme sırasında Google Fonts'tan indirir; ağ hatasında 3 kez denenir.
       - name: Siteyi derle
-        run: pnpm build
+        run: |
+          for i in 1 2 3; do
+            pnpm build && exit 0
+            echo "::warning::Derleme $i. denemede başarısız; yeniden deneniyor."
+            sleep 20
+          done
+          exit 1
 
       - name: Hostinger .htaccess dosyasını ve sürüm işaretini ekle
         env:
@@ -170,41 +181,3 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 3
-
-  yayinla:
-    name: Hostinger'a yükle
-    needs: derle
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    # FTP YOK, secret YOK. Hostinger sunucusu (cron, her dakika: yayin-cek.php) bu iş sürerken
-    # "site" derlemesini GitHub App ile HTTPS üzerinden kendisi çeker, doğrular ve yayınlar.
-    # Bu iş yalnızca sunucunun sonucunu https://teknomusavir.com/surum.json üzerinden bekler;
-    # panel "Canlı sitede" durumunu bu işin sonucundan okur.
-    permissions: {}
-    steps:
-      - name: Sunucunun derlemeyi yayınlamasını bekle
-        env:
-          HEDEF: ${{ needs.derle.outputs.commit }}
-          CALISMA: ${{ github.run_id }}
-          DENEME: ${{ github.run_attempt }}
-        run: |
-          set -euo pipefail
-          for i in $(seq 1 100); do   # ~17 dk (cron her dakika)
-            j=$(curl -fsS --proto '=https' --max-time 15 -H 'Cache-Control: no-cache' \
-                 "https://teknomusavir.com/surum.json?c=${CALISMA}-${DENEME}-${i}" 2>/dev/null || true)
-            if [ -n "$j" ] && [ "$(jq -r '.son.calisma // empty' <<<"$j")" = "$CALISMA" ] \
-               && [ "$(jq -r '.son.deneme // empty' <<<"$j")" = "$DENEME" ]; then
-              sonuc=$(jq -r '.son.sonuc' <<<"$j"); mesaj=$(jq -r '.son.mesaj // ""' <<<"$j" | tr -d '\r\n' | cut -c1-200)
-              case "$sonuc" in
-                canlida)
-                  [ "$(jq -r '.commit' <<<"$j")" = "$HEDEF" ] || { echo "::error::Sunucu farklı bir commit bildirdi."; exit 1; }
-                  echo "✓ Canlı sürüm: ${HEDEF:0:7}"; exit 0 ;;
-                atlandi) echo "::notice::Canlıda daha yeni bir sürüm var; bu eski derleme yüklenmedi."; exit 0 ;;
-                hata) echo "::error::Sunucu yayını reddetti: $mesaj"; echo "::error::Canlı site önceki hâliyle çalışıyor. Düzeltip 'Re-run failed jobs' ile yeniden deneyin."; exit 1 ;;
-              esac
-            fi
-            sleep 10
-          done
-          echo "::error::Sunucu 17 dakika içinde yanıt vermedi (cron çalışmıyor olabilir). Canlı site değişmemiş olabilir; sunucudaki yayin-cek günlüğünü kontrol edin."
-          exit 1

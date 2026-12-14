@@ -9,7 +9,7 @@ export function generateMetadata(): Metadata {
 
 export default function MevzuatPage() {
   return (
-    <main className="min-h-screen bg-navy-50 pt-24">
+    <main className="min-h-screen bg-navy-50 pt-16">
       <Mevzuat headingLevel="h1" icerik={mevzuatSayfasi()} />
     </main>
   );

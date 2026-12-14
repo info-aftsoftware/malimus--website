@@ -7,7 +7,6 @@ import {
   Info,
   Building2,
   FlaskConical,
-  Percent,
   AlertCircle,
 } from "lucide-react";
 import { SatirIci, Vurgulu, TireyiKoru } from "@/components/cms/Metin";
@@ -130,10 +129,6 @@ function IncentiveItem({ incentive, accent }: IncentiveItemProps) {
                 : "bg-gold-100 text-gold-700 border border-gold-200",
             ].join(" ")}
           >
-            {/* Rozet metni zaten "%" içeriyorsa (ör. %100) simge tekrar gösterilmez. */}
-            {!incentive.badge.includes("%") && (
-              <Percent size={8} strokeWidth={3} aria-hidden />
-            )}
             {incentive.badge}
           </span>
         </div>
@@ -160,13 +155,14 @@ function LawCard({ card, listHeading, ctaHref }: LawCardProps) {
 
   return (
     <motion.article
+      id={card.id}
       variants={cardEntryVariants}
       whileHover={{
         y: -7,
         transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] },
       }}
       className={[
-        "group relative flex flex-col overflow-hidden rounded-3xl",
+        "group relative flex flex-col overflow-hidden rounded-3xl scroll-mt-24",
         "border bg-white shadow-card hover:shadow-card-hover",
         "transition-shadow duration-300",
         isNavy ? "border-navy-100" : "border-gold-100",
@@ -335,7 +331,8 @@ export default function Mevzuat({
 }) {
   const Heading = headingLevel === "h1" ? motion.h1 : motion.h2;
   const lawCards: LawCardData[] = icerik.kanunlar.map((k, i) => ({
-    id: `kanun-${i}`,
+    // Bağlantı çapası: "4691 Sayılı Kanun" → #kanun-4691 (altbilgi bağlantıları kullanır).
+    id: `kanun-${k.kanunNo.match(/\d+/)?.[0] ?? i + 1}`,
     lawNumber: k.kanunNo,
     lawTitle: k.kanunAdi,
     badge: k.rozet,

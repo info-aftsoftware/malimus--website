@@ -65,7 +65,8 @@ collections:
     identifier_field: baslik
     # Kategori, makalede değişmeyen kimliğiyle saklanır (ör. "tubitak"); liste özeti ilişkili
     # adı gösteremediği için kategori burada yer almaz. Kategoriye göre süzme sitede yapılır.
-    summary: "{{baslik}} · {{tarih | date('DD.MM.YYYY')}}"
+    # "yayinda" kapalıysa listede başa "TASLAK" yazılır.
+    summary: "{{yayinda | ternary('', 'TASLAK · ')}}{{baslik}} · {{tarih | date('DD.MM.YYYY')}}"
     sortable_fields:
       - { field: tarih, label: Tarih, default_sort: desc }
       - { field: baslik, label: Başlık }

@@ -9,7 +9,7 @@ export function generateMetadata(): Metadata {
 
 export default function IletisimPage() {
   return (
-    <main className="min-h-screen bg-white pt-24">
+    <main className="min-h-screen bg-white pt-16">
       <Contact
         headingLevel="h1"
         icerik={iletisimSayfasi()}

@@ -198,7 +198,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: makale.tarihISO,
       authors: [makale.yazar],
       tags: makale.etiketler,
-      url: `${SITE_URL}/makaleler/${makale.slug}`,
+      url: `${SITE_URL}/makaleler/${makale.slug}/`,
     },
     twitter: {
       card: "summary_large_image",
@@ -251,7 +251,7 @@ export default async function MakaleDetayPage({ params }: Props) {
     inLanguage: "tr-TR",
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/makaleler/${makale.slug}`,
+      "@id": `${SITE_URL}/makaleler/${makale.slug}/`,
     },
     publisher: {
       "@type": "Organization",

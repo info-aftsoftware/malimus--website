@@ -71,13 +71,14 @@ function ServiceCard({ service, linkText, linkHref }: ServiceCardProps) {
 
   return (
     <motion.article
+      id={`hizmet-${service.id}`}
       variants={cardEntryVariants}
       whileHover={{
         y: -6,
         transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] },
       }}
       className={[
-        "group relative flex flex-col gap-5 overflow-hidden",
+        "group relative flex flex-col gap-5 overflow-hidden scroll-mt-24",
         "rounded-2xl border border-slate-100 bg-white p-7",
         "shadow-card hover:shadow-card-hover transition-shadow duration-300",
         "cursor-default",
